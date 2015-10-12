@@ -107,6 +107,8 @@ _**Deploying the nZEDb code from GitHub:**_
 
 `chown –R www:www nZEDb`
 
+Enable Apache in /etc/rc.conf and then start it
+
 `service apache24 start`
 
 ## PART TWO – THE SQL DATABASE
