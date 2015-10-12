@@ -109,7 +109,7 @@ _**Deploying the nZEDb code from GitHub:**_
 
 Enable Apache in /etc/rc.conf and then start it
 
-`service apache24 start`
+`sysrc apache24_enable=YES; service apache24 start`
 
 ## PART TWO – THE SQL DATABASE
 
