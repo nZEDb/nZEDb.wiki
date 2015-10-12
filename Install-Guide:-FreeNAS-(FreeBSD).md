@@ -139,6 +139,8 @@ Make the following changes:
 
 * Set `key_buffer_size` to 256M
 
+Start the MySQL server then execute the following program to install the necessary tables
+
 `/usr/local/bin/mysql_secure_installation`
 
 * `Set root password? [Y/n] = Y (and set accordingly)`
