@@ -85,6 +85,8 @@ nZEDb.conf should have the following:
 
 `    <Directory "/usr/local/www/nZEDb/www">`
 
+`         DirectoryIndex index.php`
+
 `        Options FollowSymLinks`
 
 `        AllowOverride All`
