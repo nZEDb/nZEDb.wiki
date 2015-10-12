@@ -97,7 +97,7 @@ nZEDb.conf should have the following:
 
 `</VirtualHost>`
 
-Comment out default site in `/usr/local/etc/apache24/httpd.conf`
+Comment out default site in `/usr/local/etc/apache24/httpd.conf` and uncomment `LoadModule rewrite_module libexec/apache24/mod_rewrite.so`
 
 _**Deploying the nZEDb code from GitHub:**_
 
