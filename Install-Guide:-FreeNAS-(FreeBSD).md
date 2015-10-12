@@ -107,7 +107,7 @@ _**Deploying the nZEDb code from GitHub:**_
 
 `chown –R www:www nZEDb`
 
-`service lighttpd start`
+`service apache24 start`
 
 ## PART TWO – THE SQL DATABASE
 
