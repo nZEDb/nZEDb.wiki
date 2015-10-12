@@ -153,7 +153,6 @@ Start the MySQL server then execute the following program to install the necessa
 
 * `Reload privilege tables now? [Y/n] = Y`
 
-service mysql-server start
 
 **_Adding SQL user and table:_**
 
@@ -165,7 +164,7 @@ service mysql-server start
 
 `GRANT ALL on nzedb.* TO 'nzedb';`
 
-quit
+`quit`
 
 ## PART THREE – SETUP NZEDB
 
@@ -173,7 +172,7 @@ quit
 
 * Click the Pre-flight checklist button to proceed
 
-* Step 1 should show everything as OK except for mod rewrite for lighttpd, which is a warning that can be ignored it steps above were followed
+* Step 1 should show everything as OK except for mod rewrite for httpd, which is a warning that can be ignored it steps above were followed
 
 * Step 2 is the SQL setup, fill in the required information and, if done correctly, should connect to the database on the second FreeNAS jail
 
