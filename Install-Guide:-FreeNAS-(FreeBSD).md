@@ -166,6 +166,8 @@ Start the MySQL server then execute the following program to install the necessa
 
 `GRANT ALL on nzedb.* TO 'nzedb';`
 
+`GRANT FILE ON *.* TO 'nzedb';`
+
 `quit`
 
 ## PART THREE – SETUP NZEDB
