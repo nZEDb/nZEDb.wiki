@@ -127,9 +127,9 @@ Enable Apache in /etc/rc.conf and then start it
 
 **_Configuring MariaDB:_**
 
-`cd /usr/local/share/mysql`
+`cd /var/db/mysql/`
 
-`cp my-small.cnf my.cnf`
+`cp /usr/local/share/mysql/my-small.cnf my.cnf`
 
 `nano my.cnf`
 
