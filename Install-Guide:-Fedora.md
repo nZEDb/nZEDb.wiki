@@ -29,7 +29,7 @@ max_execution_time = 300    (>120 is recommended)
 
 ### MariaDB
 Initial configuration below to get you started. Use MySQLtuner.pl to tune the database once running.
-* vi /etc/my.cnf.d/server.cnf
+* vi /etc/my.cnf.d/mariadb-server.cnf
 
 Under [server]
 ```
