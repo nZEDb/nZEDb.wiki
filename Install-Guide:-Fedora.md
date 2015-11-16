@@ -19,10 +19,10 @@ Cython MySQL
 * vi /etc/php.ini
 
 ```
-memory_limit = 1024M   (1G minimum, 2G if system has RAM)
-post_max_size = 64M    (used when doing large import/exports)
+memory_limit = 1024M   # (1G minimum, 2G if system has RAM)
+post_max_size = 64M    # (used when doing large import/exports)
 date.timezone = Europe/YourCountry
-max_execution_time = 300    (>120 is recommended)
+max_execution_time = 300    # (>120 is recommended)
 ```
 
 **Note**: the timezone settings of system, php, and mysql must match.
@@ -35,7 +35,7 @@ Under [server]
 ```
 group_concat_max_len=8192
 innodb_file_per_table=1
-max_allowed_packet=128M   (For dumping large tables)
+max_allowed_packet=128M   # (For dumping large tables)
 ```
 
 * systemctl restart mariadb.service
