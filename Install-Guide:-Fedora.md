@@ -111,8 +111,8 @@ Create nZEDb VirtualHost config
 ```
 
 
-* systemctl restart httpd.service
-* systemctl enable httpd.service
+* systemctl restart httpd
+* systemctl enable httpd
 
 Open up the firewall for http & https ports. Be sure to edit the Permanent Configuration.
 * firewall-config
