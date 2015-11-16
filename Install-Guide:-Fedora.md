@@ -152,6 +152,7 @@ As root:
 and add..
 
 `extension=/usr/lib64/php/extensions/simple_php_yenc_decode.so`
+after the extension_dir lines
 
 ### Install php-opcache stats page (optional)
 * cd /var/www/nZEDb/www/admin
