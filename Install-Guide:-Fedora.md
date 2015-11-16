@@ -234,8 +234,8 @@ create database nzedb;
 use nzedb;
 grant all privileges on nzedb.* to nzedb@'localhost' identified by 'YourPasswordHere';
 grant all privileges on nzedb.* to nzedb@'127.0.0.1' identified by 'YourPasswordHere';
-GRANT FILE on *.* to nzedb@'localhost';      (used when loading tables from system files)
-GRANT RELOAD on *.* to nzedb@'localhost';    (used when optimising DB)
+GRANT FILE on *.* to nzedb@'localhost';     #  (used when loading tables from system files)
+GRANT RELOAD on *.* to nzedb@'localhost';   #  (used when optimising DB)
 flush privileges;
 exit
 ```
