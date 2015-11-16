@@ -38,11 +38,11 @@ innodb_file_per_table=1
 max_allowed_packet=128M   # (For dumping large tables)
 ```
 
-* systemctl restart mariadb.service
-* systemctl enable mysqld.service
+* systemctl restart mariadb
+* systemctl enable mysqld
 
 If you're planning to use the "Table Per Group" feature the number of open file limit must be increased.
-* vi /etc/my.cnf.d/server.cnf
+* vi /etc/my.cnf.d/mariadb-server.cnf
 
 Under [server]
 ```
