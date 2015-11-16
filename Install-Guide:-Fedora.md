@@ -118,10 +118,10 @@ Open up the firewall for http & https ports. Be sure to edit the Permanent Confi
 * firewall-config
 
 ### Configure memcached (optional)
-* yum install memcached    (done above)
+* dnf install memcached    (done above)
 * vi /etc/sysconfig/memcached   (configure as desired)
-* systemctl start memcached.service
-* systemctl enable memcached.service
+* systemctl start memcached
+* systemctl enable memcached
 * echo stats | nc localhost 11211   (test)
 
 Enable memcache in /var/www/nZEDb/config.php
@@ -133,7 +133,7 @@ See kevinlekiller's git page: [simple_php_yenc_decode](https://github.com/kevinl
 This extension speeds up yEnc decoding approx 400x. Should you not successfully be able to use this perferred option, yydecode is a good alternative.
 
 As root:
-* yum install boost-regex boost-devel swig gcc-c++
+* dnf install boost-regex boost-devel swig gcc-c++
 
 git clone & compile
 * git clone https://github.com/kevinlekiller/simple_php_yenc_decode.git
