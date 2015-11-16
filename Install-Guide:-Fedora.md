@@ -22,7 +22,7 @@ Cython MySQL
 memory_limit = 1024M   # (1G minimum, 2G if system has RAM)
 post_max_size = 64M    # (used when doing large import/exports)
 date.timezone = Europe/YourCountry
-max_execution_time = 300    # (>120 is recommended)
+max_execution_time = 300    # (>=120 is recommended)
 ```
 
 **Note**: the timezone settings of system, php, and mysql must match.
