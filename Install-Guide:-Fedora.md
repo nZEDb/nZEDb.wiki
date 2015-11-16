@@ -134,6 +134,7 @@ This extension speeds up yEnc decoding approx 400x. Should you not successfully 
 
 As root:
 * dnf install boost-regex boost-devel swig gcc-c++
+* useradd -c nzedb -d /var/www/nZEDb nzedb  
 
 git clone & compile
 * git clone https://github.com/kevinlekiller/simple_php_yenc_decode.git
