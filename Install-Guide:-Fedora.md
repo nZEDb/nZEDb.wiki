@@ -1,14 +1,16 @@
-A quick install guide for those familiar with Fedora & RPM based distros. This document was prepared using Fedora 19 with Apache & MariaDB. It describes installing under a separately mounted filesystem in this case called /var/www. As nZEDb can generate a heavy I/O load it's generally a good idea to have it on a dedicated disk. If using an extX filesystem it should have at least 8M inodes.
+A quick install guide for those familiar with Fedora & RPM based distros. This document was prepared using Fedora 23 with Apache & MariaDB. It describes installing under a separately mounted filesystem in this case called /var/www. As nZEDb can generate a heavy I/O load it's generally a good idea to have it on a dedicated disk. If using an extX filesystem it should have at least 8M inodes.
 
 The installation example is started using the root user, later changes to a specific nzedb user.
 
 ### Package Installation
 Install development packages (useful for compiling stuff later on)
-* yum groupinstall "Development Tools" "Development Libraries"
+* dnf groupinstall "Development Tools" "Development Libraries"
 
 Install general packages needed by nZEDb.
-* yum install yasm lame php-pear-MDB2-Driver-mysql php-devel php php-pear php-gd php-mysql php-curl git tmux MySQL-python tmux MySQL-python python-sqlalchemy Cython python-setuptools p7zip php-memcached php-opcache
+* dnf install yasm lame php-pear-MDB2-Driver-mysql php-devel php php-pear php-gd php-mysql php-curl git  p7zip php-memcached php-opcache
 
+Generally the python version of the scripts are no longer support (optional below).
+* dnf install MySQL-python MySQL-python python-sqlalchemy Cython python-setuptools
 Cython MySQL
 * python -m easy_install --upgrade cymysql
 
