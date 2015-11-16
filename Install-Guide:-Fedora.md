@@ -203,7 +203,7 @@ Check the installed MariaDB plugins
 If the Sphinx engine is not present use this once to load the dynamic module 
 * MariaDB [(none)]> INSTALL SONAME 'ha_sphinx';
 
-... to be continued ...
+... refer to the separate sphinx directory for installation info ...
 
 
 ## Create nzedb user-id & git pull the source
