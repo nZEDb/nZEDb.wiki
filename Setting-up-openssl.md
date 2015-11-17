@@ -1,4 +1,3 @@
-# Prerequisites:
 You require a certificate bundle to verify remote server certificates for authenticity. Most computers will already have these in the /etc/ssl/certs/ folder.  
 You can download pre-made bundles or find instructions to create your own bundle here: http://curl.haxx.se/docs/caextract.html
 
