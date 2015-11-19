@@ -76,7 +76,7 @@ systemctl daemon-reload
 
 Ensure apache is listening on the IP and port you expect
 * vi /etc/httpd/conf/httpd.conf  
-* Listen 192.168.x.x:80
+* Listen 10.x.x.x:80
 
 Create nZEDb VirtualHost config
 
