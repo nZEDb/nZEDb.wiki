@@ -7,7 +7,9 @@ Install development packages (useful for compiling stuff later on)
 * dnf groupinstall "Development Tools" "Development Libraries"
 
 Install general packages needed by nZEDb.
-* dnf install yasm lame php-pear-MDB2-Driver-mysql php-devel php php-pear php-gd php-mysql php-curl git  p7zip php-memcached php-opcache tmux
+* dnf install yasm lame php-pear-MDB2-Driver-mysql php-devel php php-pear php-gd php-mysql php-curl git  p7zip php-memcached php-opcache tmux perl-Text-Template
+
+Note: perl-Text-Template is for mysqltuner.
 
 The python version of the scripts are no longer supported (these below were needed).
 * dnf install MySQL-python MySQL-python python-sqlalchemy Cython python-setuptools
