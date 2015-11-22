@@ -7,7 +7,7 @@ Install development packages (useful for compiling stuff later on)
 * dnf groupinstall "Development Tools" "Development Libraries"
 
 Install general packages needed by nZEDb.
-* dnf install yasm lame php-pear-MDB2-Driver-mysql php-devel php php-pear php-gd php-mysql php-curl git p7zip php-mbstring 
+* dnf install yasm lame php-pear-MDB2-Driver-mysql php-devel php php-pear php-gd php-mysql php-curl git p7zip php-mbstring php-mcrypt 
 
 Optionally:
 * dnf install php-memcached php-opcache tmux perl-Text-Template
