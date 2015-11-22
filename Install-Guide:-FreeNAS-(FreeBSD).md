@@ -79,43 +79,43 @@ Update the following settings:
 
         # Everything below this should not be changed unless noted.
         location ~* \.(?:css|eot|gif|gz|ico|inc|jpe?g|js|ogg|oga|ogv|mp4|m4a|mp3|png|svg|ttf|txt|woff|xml)$ {
-        expires max;
-        add_header Pragma public;
-        add_header Cache-Control "public, must-revalidate, proxy-revalidate";
+            expires max;
+            add_header Pragma public;
+            add_header Cache-Control "public, must-revalidate, proxy-revalidate";
         }
 
-    location / {
-        try_files $uri $uri/ @rewrites;
-    }
+        location / {
+            try_files $uri $uri/ @rewrites;
+        }
 
-    location ^~ /covers/ {
+        location ^~ /covers/ {
         # This is where the nZEDb covers folder should be in.
-        root /usr/local/www/nZEDb/resources;
-    }
+            root /usr/local/www/nZEDb/resources;
+        }
 
-    location @rewrites {
-        rewrite ^/([^/\.]+)/([^/]+)/([^/]+)/? /index.php?page=$1&id=$2&subpage=$3 last;
-        rewrite ^/([^/\.]+)/([^/]+)/?$ /index.php?page=$1&id=$2 last;
-        rewrite ^/([^/\.]+)/?$ /index.php?page=$1 last;
-    }
+        location @rewrites {
+            rewrite ^/([^/\.]+)/([^/]+)/([^/]+)/? /index.php?page=$1&id=$2&subpage=$3 last;
+            rewrite ^/([^/\.]+)/([^/]+)/?$ /index.php?page=$1&id=$2 last;
+            rewrite ^/([^/\.]+)/?$ /index.php?page=$1 last;
+        }
 
-    location /admin {
-    }
+        location /admin {
+        }
 
-    location /install {
-    }
+        location /install {
+        }
 
-    location ~ \.php$ {
-        include /usr/local/etc/nginx/fastcgi_params;
+        location ~ \.php$ {
+            include /usr/local/etc/nginx/fastcgi_params;
 
-        # Uncomment the following line and comment the .sock line if you want to use TCP.
-        fastcgi_pass 127.0.0.1:9000;
-        #fastcgi_pass unix:/var/run/php5-fpm.sock;
+            # Uncomment the following line and comment the .sock line if you want to use TCP.
+            fastcgi_pass 127.0.0.1:9000;
+            #fastcgi_pass unix:/var/run/php5-fpm.sock;
 
-        # The next two lines should go in your fastcgi_params
-        fastcgi_index index.php;
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-    }
+            # The next two lines should go in your fastcgi_params
+            fastcgi_index index.php;
+            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        }
     }
 
 `service nginx restart`
