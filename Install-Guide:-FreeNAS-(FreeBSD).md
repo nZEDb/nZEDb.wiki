@@ -32,7 +32,7 @@ _Regardless of whether you're a Novice or FreeNAS Guru, do not be intimidated by
 
 `sysrc php_fpm_enable=YES`
 
-`service php_fpm start`
+`service php-fpm start`
 
 **_Installing Optional Prerequisites:_**
 
