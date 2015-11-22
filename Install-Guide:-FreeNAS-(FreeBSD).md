@@ -30,6 +30,10 @@ _Regardless of whether you're a Novice or FreeNAS Guru, do not be intimidated by
 
 `php go-pear.phar`
 
+`sysrc php_fpm_enable=YES`
+
+`service php_fpm start`
+
 **_Installing Optional Prerequisites:_**
 
 `pkg install –y unrar p7zip ffmpeg mediainfo screen coreutils yydecode`
