@@ -67,7 +67,7 @@ Update the following settings:
 
 
 
-server {
+> server {
     # Change these settings to match your machine.
     listen 80 default_server;
     server_name localhost;
