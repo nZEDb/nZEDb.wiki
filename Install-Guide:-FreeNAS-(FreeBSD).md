@@ -116,10 +116,11 @@ Update the following settings:
         fastcgi_index index.php;
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
     }
-}
+    }
 
+`service nginx restart`
 
-
+`service php-fpm restart`
 
 _**Deploying the nZEDb code from GitHub:**_
 
