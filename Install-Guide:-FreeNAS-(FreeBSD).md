@@ -6,21 +6,19 @@ _Regardless of whether you're a Novice or FreeNAS Guru, do not be intimidated by
 
 **_Installing Base Prerequisites:_**
 
-`pkg remove -y sqlite3`
+`pkg remove -y sqlite3 gmake-lite`
 
 `pkg upgrade -y`
 
-`pkg install -y nano git wget python py27-setuptools`
+`portsnap fetch && portsnap extract`
+
+`pkg install -y nano git wget python py27-setuptools gmake libxml2-2.9.3`
 
 `ln -s /usr/local/bin/git /usr/bin/git`
-
-`portsnap fetch && portsnap extract`
 
 `cd /usr/ports/www/nginx && make clean install`
 
 **_Installing PHP Prerequisites:_**
-
-
 
 `cd /usr/local/ports/lang/php56 && make clean install`
 
