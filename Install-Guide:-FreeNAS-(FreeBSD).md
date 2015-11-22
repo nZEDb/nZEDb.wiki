@@ -58,58 +58,65 @@ Update the following settings:
 
 **_Configure Web Server:_**
 
-`nano /usr/local/etc/apache24/Includes/php.conf`
+`cd /usr/local/etc/nginx`
 
-php.conf should contain the following:
+`nano nginx.conf` # remove server segment and replace with `include nzedb.conf;`
 
-`<FilesMatch "\.php$">`
+`nano nzedb.conf`
 
-`    SetHandler application/x-httpd-php`
+server {
+    # Change these settings to match your machine.
+    listen 80 default_server;
+    server_name localhost;
 
-`</FilesMatch>`
+    # These are the log locations, you should not have to change these.
+    access_log /var/log/nginx-access.log;
+    error_log /var/log/nginx-error.log;
 
-`<FilesMatch "\.phps$">`
+    # This is the root web folder for nZEDb, you shouldn't have to change this.
+    root /usr/local/www/nZEDb/www/;
+    index index.html index.htm index.php;
 
-`    SetHandler application/x-httpd-php-source`
+    # Everything below this should not be changed unless noted.
+    location ~* \.(?:css|eot|gif|gz|ico|inc|jpe?g|js|ogg|oga|ogv|mp4|m4a|mp3|png|svg|ttf|txt|woff|xml)$ {
+        expires max;
+        add_header Pragma public;
+        add_header Cache-Control "public, must-revalidate, proxy-revalidate";
+    }
 
-`</FilesMatch>`
+    location / {
+        try_files $uri $uri/ @rewrites;
+    }
 
-`nano /usr/local/etc/apache24/Includes/nZEDb.conf`
+    location ^~ /covers/ {
+        # This is where the nZEDb covers folder should be in.
+        root /usr/local/www/nZEDb/resources;
+    }
 
-nZEDb.conf should have the following:
+    location @rewrites {
+        rewrite ^/([^/\.]+)/([^/]+)/([^/]+)/? /index.php?page=$1&id=$2&subpage=$3 last;
+        rewrite ^/([^/\.]+)/([^/]+)/?$ /index.php?page=$1&id=$2 last;
+        rewrite ^/([^/\.]+)/?$ /index.php?page=$1 last;
+    }
 
-`ServerAdmin ABC` where ABC is an email address
+    location /admin {
+    }
 
-`ServerName XYZ` where XYZ is either `localhost` or the name of the server
+    location /install {
+    }
 
-`<VirtualHost *:80>`
+    location ~ \.php$ {
+        include /usr/local/etc/nginx/fastcgi_params;
 
-`    DocumentRoot "/usr/local/www/nZEDb/www"`
+        # Uncomment the following line and comment the .sock line if you want to use TCP.
+        fastcgi_pass 127.0.0.1:9000;
+        #fastcgi_pass unix:/var/run/php5-fpm.sock;
 
-
-`    LogLevel warn`
-
-`    ServerSignature Off`
-
-`    ErrorLog /var/log/httpd-error.log`
-
-`    <Directory "/usr/local/www/nZEDb/www">`
-
-`         DirectoryIndex index.php`
-
-`        Options FollowSymLinks`
-
-`        AllowOverride All`
-
-`        Require all granted`
-
-`    </Directory>`
-
-`    Alias /covers /usr/local/www/nZEDb/resources/covers`
-
-`</VirtualHost>`
-
-Comment out default site in `/usr/local/etc/apache24/httpd.conf` and uncomment `LoadModule rewrite_module libexec/apache24/mod_rewrite.so`
+        # The next two lines should go in your fastcgi_params
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+}
 
 _**Deploying the nZEDb code from GitHub:**_
 
