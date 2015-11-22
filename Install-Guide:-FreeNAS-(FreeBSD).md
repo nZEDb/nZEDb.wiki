@@ -64,6 +64,9 @@ Update the following settings:
 
 `nano nzedb.conf`
 
+
+
+
 server {
     # Change these settings to match your machine.
     listen 80 default_server;
@@ -117,6 +120,9 @@ server {
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
     }
 }
+
+
+
 
 _**Deploying the nZEDb code from GitHub:**_
 
