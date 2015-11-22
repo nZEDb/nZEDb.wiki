@@ -64,28 +64,25 @@ Update the following settings:
 
 `nano nzedb.conf`
 
+    server {
+        # Change these settings to match your machine.
+        listen 80 default_server;
+        server_name localhost;
 
+        # These are the log locations, you should not have to change these.
+        access_log /var/log/nginx-access.log;
+        error_log /var/log/nginx-error.log;
 
+        # This is the root web folder for nZEDb, you shouldn't have to change this.
+        root /usr/local/www/nZEDb/www/;
+        index index.html index.htm index.php;
 
-> server {
-    # Change these settings to match your machine.
-    listen 80 default_server;
-    server_name localhost;
-
-    # These are the log locations, you should not have to change these.
-    access_log /var/log/nginx-access.log;
-    error_log /var/log/nginx-error.log;
-
-    # This is the root web folder for nZEDb, you shouldn't have to change this.
-    root /usr/local/www/nZEDb/www/;
-    index index.html index.htm index.php;
-
-    # Everything below this should not be changed unless noted.
-    location ~* \.(?:css|eot|gif|gz|ico|inc|jpe?g|js|ogg|oga|ogv|mp4|m4a|mp3|png|svg|ttf|txt|woff|xml)$ {
+        # Everything below this should not be changed unless noted.
+        location ~* \.(?:css|eot|gif|gz|ico|inc|jpe?g|js|ogg|oga|ogv|mp4|m4a|mp3|png|svg|ttf|txt|woff|xml)$ {
         expires max;
         add_header Pragma public;
         add_header Cache-Control "public, must-revalidate, proxy-revalidate";
-    }
+        }
 
     location / {
         try_files $uri $uri/ @rewrites;
