@@ -7,7 +7,7 @@ There are several ways to reduce this happening. Firstly ensure all 3rd party ap
 
 Below example commands for *nix users finding hung post-processing scripts. These examples assume you're using the PHP versions of the multi-threaded PP scripts. They're recommended over the python versions.
 
-Note: These commands no longer output the ID of the release in process.
+Note: Not every command outputs the release ID in process.
 
 **List PHP PP-Additional processes**
 ```
