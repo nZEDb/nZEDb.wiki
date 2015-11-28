@@ -13,7 +13,6 @@ Note: These commands no longer output the ID of the release in process.
 ```
 ps aux | grep -v grep | grep -i nzedb | sed -e 's/:/ /g' | sort -nk9,10 | grep ProcessAdditional.php
 ```
-The last field is the release ID number.
 
 **PID of first PHP PP-Additional process running longer than 5 minutes**
 ```
