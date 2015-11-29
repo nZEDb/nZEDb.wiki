@@ -247,5 +247,4 @@ exit
 
 ## Initial test
 
-Point your browser to the defined IP/hostname. You should be automatically redirected to the install script.
-Walk through the Pre-Flight checks and correct any possible issues. Follow the onscreen instructions.
+Point your browser to the defined IP|hostname/install (e.g. http://10.1.1.1/install). You should be automatically redirected to walk through the Pre-Flight checks and correct any possible issues. Follow the onscreen instructions.
