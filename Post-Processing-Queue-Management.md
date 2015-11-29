@@ -14,15 +14,24 @@ SELECT passwordstatus, count(*) FROM releases WHERE haspreview = -1 GROUP BY pas
 ## Various SQL Queries for the Post-Processing Queues
 
 ### NFO
+
+const NFO_FAILED = -9; // We failed to get a NFO after admin set max retries.
+const NFO_UNPROC = -1; // Release has not been processed yet.
+const NFO_NONFO  =  0; // Release has no NFO.
+const NFO_FOUND  =  1; // Release has an NFO.
+
 _Count Queued_
 ```
-> SELECT nfostatus,COUNT(*) FROM releases WHERE nfostatus IN ( -6, -5, -4, -3, -2 ) group by nfostatus;
+> SELECT nfostatus,COUNT(*) FROM releases WHERE nfostatus between -8 and -1 group by nfostatus;
 ```
  
 _Find Queued_
 ```
-> SELECT ID,nfostatus,guid,searchname FROM releases WHERE nfostatus IN ( -6, -5, -4, -3, -2 );
+> SELECT ID,nfostatus,guid,searchname FROM releases WHERE nfostatus between -8 and -1;
 ```
+_Clear Queued_
+```
+> update releases set nfostatus = -9 where nfostatus between -8 and -1;
 
 
 ### Audio
