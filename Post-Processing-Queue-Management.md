@@ -1,5 +1,7 @@
 Post-Processing attempts up to 6 times for each release, prioritising new releases over the ones it has tried previously. Should there be many thousands queued for post-processing it may appear that the releases are not being processed, however this is seldom the case.
 
+Note: Some of this SQL may be out of date. Use with care.
+
 This SQL query provides a simple overview:
 
 ```
@@ -14,18 +16,14 @@ SELECT passwordstatus, count(*) FROM releases WHERE haspreview = -1 GROUP BY pas
 ### NFO
 _Count Queued_
 ```
-> SELECT nfostatus,COUNT(*) FROM releases WHERE nfostatus IN ( -6, -5, -4, -3, -2, -1 ) group by nfostatus;
+> SELECT nfostatus,COUNT(*) FROM releases WHERE nfostatus IN ( -6, -5, -4, -3, -2 ) group by nfostatus;
 ```
  
 _Find Queued_
 ```
-> SELECT ID,nfostatus,guid,searchname FROM releases WHERE nfostatus IN ( -6, -5, -4, -3, -2, -1 );
+> SELECT ID,nfostatus,guid,searchname FROM releases WHERE nfostatus IN ( -6, -5, -4, -3, -2 );
 ```
 
-_Clear Queued_
-```
-> update releases set nfostatus = 0 WHERE nfostatus < 0;
-```
 
 ### Audio
 _Count Queued_
