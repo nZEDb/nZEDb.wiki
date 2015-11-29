@@ -15,10 +15,12 @@ SELECT passwordstatus, count(*) FROM releases WHERE haspreview = -1 GROUP BY pas
 
 ### NFO
 
+```
 const NFO_FAILED = -9; // We failed to get a NFO after admin set max retries.
 const NFO_UNPROC = -1; // Release has not been processed yet.
 const NFO_NONFO  =  0; // Release has no NFO.
 const NFO_FOUND  =  1; // Release has an NFO.
+```
 
 _Count Queued_
 ```
@@ -32,7 +34,7 @@ _Find Queued_
 _Clear Queued_
 ```
 > update releases set nfostatus = -9 where nfostatus between -8 and -1;
-
+```
 
 ### Audio
 _Count Queued_
