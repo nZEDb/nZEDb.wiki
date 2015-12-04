@@ -60,7 +60,7 @@ _Count Queued_
 
 _Find Queued_
 ```
-> SELECT id,passwordstatus,name from releases WHERE nzbstatus = 1 AND categoryid BETWEEN 5000 AND 5999 AND categoryid != 5070 AND videos_id = 0 AND tv_episodes_id BETWEEN -3 AND 0 AND size > 1048576;
+> SELECT id, passwordstatus, name from releases WHERE nzbstatus = 1 AND categoryid BETWEEN 5000 AND 5999 AND categoryid != 5070 AND videos_id = 0 AND tv_episodes_id BETWEEN -3 AND 0 AND size > 1048576;
 ```
 
 _Clear Queued_
