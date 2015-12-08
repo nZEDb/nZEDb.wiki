@@ -53,6 +53,14 @@ _Clear Queued_
 ```
 
 ### TV
+const PROCESS_TVDB   =  0;   // Process TVDB First
+const PROCESS_TVMAZE = -1;   // Process TVMaze Second
+const PROCESS_TMDB   = -2;   // Process TMDB Third
+const PROCESS_TRAKT  = -3;   // Process Trakt Fourth
+const PROCESS_IMDB   = -4;   // Process IMDB Fifth
+const PROCESS_TVRAGE = -5;   // Process TvRage Sixth
+const NO_MATCH_FOUND = -6;   // Failed All Methods
+const FAILED_PARSE   = -100; // Failed Parsing
 _Count Queued_
 ```
 > SELECT COUNT(*) FROM releases WHERE nzbstatus = 1 AND categoryid BETWEEN 5000 AND 5999 AND categoryid != 5070 AND videos_id = 0 AND tv_episodes_id BETWEEN -3 AND 0 AND size > 1048576;
