@@ -69,8 +69,8 @@ mysql hard nofile 32384
 
 The systemd start scripts should also be adjusted
 ```
-vi /etc/systemd/system/mariadb.service
-.include /lib/systemd/system/mariadb.service
+mkdir /etc/systemd/system/mariadb.service.d/
+vi /etc/systemd/system/mariadb.service.d/limits.conf
 [Service]
 LimitNOFILE=24576
 
