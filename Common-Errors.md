@@ -6,7 +6,7 @@ ERROR 1064 (42000) at line 12182: You have an error in your SQL syntax; check th
 e manual that corresponds to your MariaDB server version for the right syntax to
 use near '*/' at line 1
 ```
-Until the bug is fixed upstream one work-around is to delete this line (in this case 12182) from the dump file, import the database and manually insert the trigger with:
+Until the bug is fixed upstream, one work-around is to delete this line (in this case 12182) from the dump file, import the database and manually insert the trigger with:
 ```
 CREATE TRIGGER insert_MD5 BEFORE INSERT ON release_comments FOR EACH ROW SET NEW.text_hash = MD5(NEW.text);
 ```
