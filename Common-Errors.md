@@ -1,6 +1,6 @@
-### Export/Import issues with mariadb 10.0.21
+### Import issue with mariadb 10.0.21
 
-A recent issue with mariadb imports throws this error:
+A recent issue with mariadb import throws this error:
 ```
 ERROR 1064 (42000) at line 12182: You have an error in your SQL syntax; check th
 e manual that corresponds to your MariaDB server version for the right syntax to
