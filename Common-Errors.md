@@ -10,7 +10,7 @@ Until the bug is fixed upstream, one work-around is to delete the line (in this 
 ```
 CREATE TRIGGER insert_MD5 BEFORE INSERT ON release_comments FOR EACH ROW SET NEW.text_hash = MD5(NEW.text);
 ```
-Depending on available RAM you'll probably need to use a "low-level" editor like vim if the SQL dump file is larger than say 10G. This bug has been seen on Ubuntu 14.04.3 LTS and Fedora 23.
+Depending on available RAM, you'll probably need to use a "low-level" editor like vim if the SQL dump file is larger than say 10G. This bug has been seen on Ubuntu 14.04.3 LTS and Fedora 23.
 
 
 ### Lock Wait Timeout
