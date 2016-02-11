@@ -29,6 +29,16 @@ ps aux | grep -v grep | grep -i nzedb | sed -e 's/:/ /g' | sort -nk9,10 | grep "
 ps aux | grep -v grep | grep -i nzedb | sed -e 's/:/ /g' | sort -nk9,10 | grep -m1 "switch.php php  pp_nfo" | awk -v min=$( date +%M ) -v hour=$( date +%H ) '{if (hour > $9) min=min+60} {if ((min - $10) > 5) print $2}'
 ```
 
+**PID of first PP 7ZA process running longer than 5 minutes**
+```
+ps aux | grep -v grep | grep nzedb | sed -e 's/:/ /g' | sort -nk9,10 | grep -m1 7za | awk -v min=$( date +%M ) -v hour=$( date +%H ) '{if (hour > $9) min=min+60} {if ((min - $10) > 5) print $2}'
+```
+
+**PID of first PP amazon (and XXX) process running longer than 5 minutes**
+```
+ps aux | grep -v grep | grep nzedb | sed -e 's/:/ /g' | sort -nk9,10 | grep -m1 "postprocess.php amazon" | awk -v min=$( date +%M ) -v hour=$( date +%H ) '{if (hour > $9) min=min+60} {if ((min - $10) > 5) print $2}'
+```
+
 **Displaying details about a particular release**
 
 An example SQL query 
