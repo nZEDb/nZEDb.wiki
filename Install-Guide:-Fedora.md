@@ -67,6 +67,12 @@ mysql soft nofile 24576
 mysql hard nofile 32384
 ```
 
+or all users:
+```
+* soft nofile 24576
+* hard nofile 32384
+```
+
 The systemd start scripts should also be adjusted
 ```
 mkdir /etc/systemd/system/mariadb.service.d/
