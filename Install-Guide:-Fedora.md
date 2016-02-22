@@ -57,7 +57,7 @@ open_files_limit=24576
 Increase the total system limit and call "sysctl -p" after this edit:
 ```
 vi /etc/sysctl.conf
-fs.file-max = 512000
+fs.file-max = 256000
 ```
 
 Also increase the open files limit for mysql user:
