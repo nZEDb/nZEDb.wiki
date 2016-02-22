@@ -44,7 +44,7 @@ max_allowed_packet=128M   # (For dumping large tables)
 ```
 
 * systemctl restart mariadb
-* systemctl enable mysqld
+* systemctl enable mariabdb
 
 If you're planning to use the "Table Per Group" feature the number of open file limit must be increased.
 * vi /etc/my.cnf.d/mariadb-server.cnf
@@ -76,6 +76,10 @@ LimitNOFILE=24576
 
 systemctl daemon-reload
 ```
+
+* systemctl restart mariadb
+
+Check the mariadb logs following the final restart. Mariadb will throw a warning message if it cannot use the configured number of open files.
 
 ### Apache
 
