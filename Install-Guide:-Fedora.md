@@ -67,7 +67,7 @@ mysql soft nofile 24576
 mysql hard nofile 32384
 ```
 
-or all users:
+or for all users:
 ```
 * soft nofile 24576
 * hard nofile 32384
