@@ -199,7 +199,7 @@ make && make install && make distclean
 
 ```
 cd ~/ffmpeg_sources
-git clone --depth 1 http://git.chromium.org/webm/libvpx.git
+git clone https://chromium.googlesource.com/webm/libvpx
 cd libvpx
 ./configure --prefix="$HOME/ffmpeg_build" --disable-examples
 make && make install && make clean
