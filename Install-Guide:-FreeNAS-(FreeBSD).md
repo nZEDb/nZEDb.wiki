@@ -1,4 +1,4 @@
-NOTE: This guide implies you have a working FreeNAS 9.3 instance running with at least two standard jails – one for the web application and one for the SQL database. Both jails should be setup to allow you to SSH into them as opposed to going through the FreeNAS first. Anything appearing `like this` can be considered commands that can be entered directly into the command line prompt.
+NOTE: This guide implies you have a working FreeNAS 9.3 instance running with at least two standard jails – one for the web application and one for the SQL database. Anything appearing `like this` can be considered commands that can be entered directly into the command line prompt.
 
 _Regardless of whether you're a Novice or FreeNAS Guru, do not be intimidated by these instructions! I worked tirelessly (and with loads of coffee) to make these instructions as easy as possible to the point where you should be able to copy and paste most (figure 95%) of what is written here :)_
 
@@ -6,49 +6,33 @@ _Regardless of whether you're a Novice or FreeNAS Guru, do not be intimidated by
 
 **_Installing Base Prerequisites:_**
 
-`pkg remove -y sqlite3 gmake-lite`
-
 `pkg upgrade -y`
 
 `portsnap fetch && portsnap extract`
 
-`pkg install -y nano git wget python py27-setuptools gmake libxml2-2.9.3`
-
-`ln -s /usr/local/bin/git /usr/bin/git`
-
-`cd /usr/ports/www/nginx && make clean install`
+`pkg install -y nano git nginx`
 
 **_Installing PHP Prerequisites:_**
 
-`cd /usr/ports/lang/php56 && make clean install`
+`pkg install –y php56-curl php56-mcrypt php56-ctype php56-dba php56-exif php56-filter php56-gd php56-hash php56-iconv php56-json php56-mbstring php56-openssl php56-posix php56-session php56-simplexml php56-sockets php56-zlib php56-xml php56-pdo_mysql`
 
-`pkg install –y php56-curl php56-mcrypt php56-ctype php56-dba php56-exif php56-filter php56-gd php56-hash php56-iconv php56-json php56-mbstring php56-openssl php56-pdo php56-posix php56-session php56-simplexml php56-sockets php56-zlib php56-xml php56-mysql php56-pdo_mysql`
-
-`cd /media`
-
-`wget http://pear.php.net/go-pear.phar`
-
-`php go-pear.phar`
+`make install clean -C /usr/ports/devel/pear`
 
 `sysrc php_fpm_enable=YES`
 
-`service php-fpm start`
-
 **_Installing Optional Prerequisites:_**
 
-`pkg install –y unrar p7zip ffmpeg mediainfo screen coreutils yydecode`
+`pkg install –y unrar p7zip ffmpeg mediainfo screen yydecode`
 
 **_Configure PHP options:_**
 
-`cd /usr/local/etc`
+`cp /usr/local/etc/php.ini-production /usr/local/etc/php.ini`
 
-`cp php.ini-production php.ini`
-
-`nano php.ini`
+`nano /usr/local/etc/php.ini`
 
 Update the following settings:
 
-* Set `date.timezone` to your timezone (refer to http://ca3.php.net/manual/en/timezones.php) – e.g. `America/New_York`
+* Set `date.timezone` to your timezone (refer to http://php.net/manual/en/timezones.php) – e.g. `America/New_York`
 
 * Set `memory_limit` to 1024M or more (depending on system resources available)
 
@@ -58,11 +42,9 @@ Update the following settings:
 
 **_Configure Web Server:_**
 
-`cd /usr/local/etc/nginx`
+`nano /usr/local/etc/nginx/nginx.conf` # remove server segment and replace with `include nzedb.conf;`
 
-`nano nginx.conf` # remove server segment and replace with `include nzedb.conf;`
-
-`nano nzedb.conf`
+`nano /usr/local/etc/nginx/nzedb.conf`
 
     server {
         # Change these settings to match your machine.
@@ -75,7 +57,7 @@ Update the following settings:
 
         # This is the root web folder for nZEDb, you shouldn't have to change this.
         root /usr/local/www/nZEDb/www/;
-        index index.html index.htm index.php;
+        index index.php;
 
         # Everything below this should not be changed unless noted.
         location ~* \.(?:css|eot|gif|gz|ico|inc|jpe?g|js|ogg|oga|ogv|mp4|m4a|mp3|png|svg|ttf|txt|woff|xml)$ {
@@ -99,12 +81,6 @@ Update the following settings:
             rewrite ^/([^/\.]+)/?$ /index.php?page=$1 last;
         }
 
-        location /admin {
-        }
-
-        location /install {
-        }
-
         location ~ \.php$ {
             include /usr/local/etc/nginx/fastcgi_params;
 
@@ -118,41 +94,29 @@ Update the following settings:
         }
     }
 
-`service nginx restart`
+`service nginx start`
 
-`service php-fpm restart`
+`service php-fpm start`
 
 _**Deploying the nZEDb code from GitHub:**_
 
-`cd /usr/local/www`
+`git clone https://github.com/nZEDb/nZEDb.git /usr/local/www/nZEDb`
 
-`git clone https://github.com/nZEDb/nZEDb.git`
-
-`chown –R www:www nZEDb`
-
-Enable Apache in /etc/rc.conf and then start it
-
-`sysrc apache24_enable=YES; service apache24 start`
+`chown –R www:www /usr/local/www/nZEDb`
 
 ## PART TWO – THE SQL DATABASE
 
 **_Installing Prerequisites:_**
 
-`pkg install –y mariadb55-server mariadb55-client nano`
+`pkg install –y mariadb101-server`
 
 `sysrc mysql_enable=YES`
 
-`service mysql-server start`
-
-`service mysql-server stop`
-
 **_Configuring MariaDB:_**
 
-`cd /var/db/mysql/`
+`cp /usr/local/share/mysql/my-small.cnf /var/db/mysql/my.cnf`
 
-`cp /usr/local/share/mysql/my-small.cnf my.cnf`
-
-`nano my.cnf`
+`nano /var/db/mysql/my.cnf`
 
 Make the following changes:
 
@@ -163,6 +127,8 @@ Make the following changes:
 * Set `key_buffer_size` to 256M
 
 Start the MySQL server then execute the following program to install the necessary tables
+
+`service mysql-server start`
 
 `/usr/local/bin/mysql_secure_installation`
 
