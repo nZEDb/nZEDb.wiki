@@ -14,7 +14,7 @@ _Regardless of whether you're a Novice or FreeNAS Guru, do not be intimidated by
 
 **_Installing PHP Prerequisites:_**
 
-`pkg install –y php56-curl php56-mcrypt php56-ctype php56-dba php56-exif php56-filter php56-gd php56-hash php56-iconv php56-json php56-mbstring php56-openssl php56-posix php56-session php56-simplexml php56-sockets php56-zlib php56-xml php56-pdo_mysql`
+`pkg install -y php56-curl php56-mcrypt php56-ctype php56-dba php56-exif php56-filter php56-gd php56-hash php56-iconv php56-json php56-mbstring php56-openssl php56-posix php56-session php56-simplexml php56-sockets php56-zlib php56-xml php56-pdo_mysql`
 
 `make install clean -C /usr/ports/devel/pear`
 
@@ -22,7 +22,7 @@ _Regardless of whether you're a Novice or FreeNAS Guru, do not be intimidated by
 
 **_Installing Optional Prerequisites:_**
 
-`pkg install –y unrar p7zip ffmpeg mediainfo screen yydecode`
+`pkg install -y unrar p7zip ffmpeg mediainfo screen yydecode`
 
 **_Configure PHP options:_**
 
@@ -108,7 +108,7 @@ _**Deploying the nZEDb code from GitHub:**_
 
 **_Installing Prerequisites:_**
 
-`pkg install –y mariadb101-server`
+`pkg install -y mariadb100-server`
 
 `sysrc mysql_enable=YES`
 
