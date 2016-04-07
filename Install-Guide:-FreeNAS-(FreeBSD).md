@@ -102,7 +102,7 @@ _**Deploying the nZEDb code from GitHub:**_
 
 `git clone https://github.com/nZEDb/nZEDb.git /usr/local/www/nZEDb`
 
-`chown –R www:www /usr/local/www/nZEDb`
+`chown -R www:www /usr/local/www/nZEDb`
 
 ## PART TWO – THE SQL DATABASE
 
@@ -145,7 +145,7 @@ Start the MySQL server then execute the following program to install the necessa
 
 **_Adding SQL user and table:_**
 
-`mysql –u root –p`
+`mysql -u root -p`
 
 `CREATE USER 'nzedb' IDENTIFIED BY 'PASSWORD';` (Replace PASSWORD with whatever you want)
 
