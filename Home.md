@@ -1,6 +1,6 @@
 ![nZEDb logo](https://raw.githubusercontent.com/nZEDb/nZEDb/0.x/www/themes/shared/img/logo.png)
 
-nZEDb is a fork of newznab plus : https://github.com/anth0/nnplus
+nZEDb is a fork of newznab plus: https://github.com/anth0/nnplus
 
 Chat:  [irc.synirc.net #nZEDb](http://forums.nzedb.com/index.php?action=chat)
 
