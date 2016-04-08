@@ -47,7 +47,7 @@ Basic Sequential runs update_binaries, backfill and update releases_sequentially
 The use this mode, you first need to copy this file to user_threaded.sh
 
 ```
-misc/update/nix/screen/sequential/threaded.sh
+cp misc/update/nix/screen/sequential/threaded.sh misc/update/nix/screen/sequential/user_threaded.sh
 ```
 
-It is the same script that is used for screen threaded. This mode allow complete customisation of the individual processes called, suitable for advanced users. Copying it to user_threaded.sh will prevent it from being overwritten during nZEDb software updates.
+This is the same script that is used for screen threaded. This mode allows complete customisation of the individual processes called and is suitable for advanced users. user_threaded.sh will not be overwritten during nZEDb software updates.
