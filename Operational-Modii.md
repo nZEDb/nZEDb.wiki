@@ -8,7 +8,6 @@ There are five different ways to run the nZEDb engine.
 
 <br>
 ***
-<br>
 
 **Screen Sequential**
 
@@ -28,9 +27,8 @@ This mode is similar to above, however it sequentially invokes the various scrip
 
 <br>
 ***
-<br>
 
-The tmux modii are set via the web interface Site-Edit -> Tmux-Settings. They can be called using
+The tmux mode is set via the web interface Site-Edit -> Tmux-Settings. Start tmux with:
 
 ```
 cd misc/update/nix/tmux/ && php start.php
