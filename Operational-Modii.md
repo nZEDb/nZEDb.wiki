@@ -6,7 +6,6 @@ There are five different ways to run the nZEDb engine.
 4. tmux Basic Sequential
 5. tmux Complete Sequential
 
-<br>
 
 ***
 
@@ -27,7 +26,9 @@ misc/update/nix/screen/sequential/threaded.sh
 This mode is similar to above, however it sequentially invokes the various scripts with multi-processing enabled. The number of threads used for each function can be set in Site-Edit (at the bottom).
 
 <br>
+
 ***
+
 ** tmux Modii**
 
 The desired tmux mode is set via the web interface Site-Edit -> Tmux-Settings. Beginners should stay with the installation defult. Start the selected nZEDb tmux mode with:
