@@ -23,12 +23,12 @@ misc/update/nix/screen/sequential/simple.sh
 misc/update/nix/screen/sequential/threaded.sh
 ```
 
-This mode is similar to above, however it sequentially invokes the various scripts with multi-processing (threading). The number of threads used for each part can be set in Site-Edit (at the bottom).
+This mode is similar to above, however it sequentially invokes the various scripts with multi-processing enabled. The number of threads used for each function can be set in Site-Edit (at the bottom).
 
 <br>
 ***
 
-The tmux mode is set via the web interface Site-Edit -> Tmux-Settings. Start the selected nZEDb tmux mode with:
+The desired tmux mode is set via the web interface Site-Edit -> Tmux-Settings. Beginners should stay with the installation defult. Start the selected nZEDb tmux mode with:
 
 ```
 cd misc/update/nix/tmux/ && php start.php
@@ -44,10 +44,10 @@ Basic Sequential runs update_binaries, backfill and update releases_sequentially
 
 **tmux Complete Sequential**
 
-The use this mode, you first need to copy this file to user_threaded.sh
+To use this mode, you first need to copy this file to user_threaded.sh
 
 ```
 cp misc/update/nix/screen/sequential/threaded.sh misc/update/nix/screen/sequential/user_threaded.sh
 ```
 
-This is the same script that is used for screen threaded. This mode allows complete customisation of the individual processes called and is suitable for advanced users. user_threaded.sh will not be overwritten during nZEDb software updates.
+This is the same script that is used for screen threaded. This mode allows complete customisation of how/when individual nZEDb functions are called and is suitable for advanced users. user_threaded.sh will not be overwritten during nZEDb software updates.
