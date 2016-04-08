@@ -1,4 +1,4 @@
-![nZEDb logo](https://raw.github.com/nZEDb/nZEDb/master/www/themes/shared/img/logo.png)
+![nZEDb logo](https://github.com/nZEDb/nZEDb/blob/0.x/www/themes/shared/img/logo.png)
 ### Welcome to the nZEDb wiki!  
 
 nZEDb is a fork of the open source usenet indexer newznab plus : https://github.com/anth0/nnplus
