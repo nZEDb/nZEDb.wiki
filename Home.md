@@ -2,9 +2,7 @@
 
 nZEDb is a fork of the open source usenet indexer newznab plus : https://github.com/anth0/nnplus
 
-Chat:  [irc.synirc.net #nZEDb](http://forums.nzedb.com/index.php?action=chat)
-
-Forums: [forums.nzedb.com](http://forums.nzedb.com)
+Chat:  [irc.synirc.net #nZEDb](http://forums.nzedb.com/index.php?action=chat)   Forums: [forums.nzedb.com](http://forums.nzedb.com)
 
 * [Getting Started Guide](https://github.com/nZEDb/nZEDb/wiki/Getting-started-guide)
 * [Install Guides](https://github.com/nZEDb/nZEDb/wiki/Install-Guides)
