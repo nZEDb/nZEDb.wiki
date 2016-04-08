@@ -12,4 +12,4 @@ If you want to use Linux and you are just starting to use Linux, Ubuntu 14.04 se
 * [Windows with IIS and FastCGI](https://github.com/nZEDb/nZEDb/wiki/Windows-IIS-with-FastCGI)
 * [FreeNAS/FreeBSD](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-FreeNAS-(FreeBSD))
 
-**April 2016**: nZEDb is changing to use [composer](https://getcomposer.org/doc/00-intro.md) to manage php software installation. At the moment fresh installs from dev should not use the git command to clone/pull nZEDb. Rather follow the instructions [here.](https://github.com/nZEDb/nZEDb/blob/dev/docs/Installing.md)
+**April 2016**: nZEDb is migrating to [composer](https://getcomposer.org/doc/00-intro.md) to manage php software installation. At the moment fresh installs from dev should not use the git command to clone/pull nZEDb. Rather follow the instructions [here.](https://github.com/nZEDb/nZEDb/blob/dev/docs/Installing.md)
