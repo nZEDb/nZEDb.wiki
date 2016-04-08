@@ -227,7 +227,7 @@ If the Sphinx engine is not present use this once to load the dynamic module
 ... refer to the separate sphinx directory for installation info ...
 
 
-## Create nzedb user-id & git pull the source
+## Create nzedb user-id & git pull the source (procedure about to change)
 
 It is strongly recommended that you run nZEDb as a non-root user.
 * useradd -c nzedb -d /var/www/nZEDb nzedb
@@ -237,6 +237,8 @@ It is strongly recommended that you run nZEDb as a non-root user.
 * git clone https://github.com/nZEDb/nZEDb.git
 * cd ~
 * mv /tmp/.b* . && mv /tmp/.v* .   (moves dot files back)
+
+**April 2016**: nZEDb is changing to use [composer](https://getcomposer.org/doc/00-intro.md) to manage php software installation. At the moment fresh installs from dev should not use the git command to pull nZEDb. Rather follow the instructions [here.](https://github.com/nZEDb/nZEDb/blob/dev/docs/Installing.md)
 
 Certain directories need to be read/writable to both the nzedb user and apache. One way is to make these directories world writeable. For this see the other install guides. Alternatively you can open the home directory of the nzedb user to group members and add the apache user to the nzedb group.
 
