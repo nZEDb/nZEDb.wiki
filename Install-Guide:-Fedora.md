@@ -190,7 +190,13 @@ Once nZEDB is up & running you point to this unrar version in Site -> Edit
 
 ### ffmpeg
 
-Download latest tarball from http://ffmpeg.org or the static build here: http://johnvansickle.com/ffmpeg/
+It's better to use the latest version possible. Here two options below:
+
+Easiest option with automatic updates
+* dnf config-manager --add-repo=http://negativo17.org/repos/fedora-handbrake.repo
+* dnf install ffmpeg
+
+Second option is to download the latest tarball from http://ffmpeg.org or the static build here: http://johnvansickle.com/ffmpeg/
 
 * wget http://ffmpeg.org/releases/ffmpeg-2.0.1.tar.bz2
 * bunzip2 ffmpeg-2.0.1.tar.bz2
