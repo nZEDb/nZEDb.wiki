@@ -29,7 +29,7 @@ This mode is similar to above, however it sequentially invokes the various scrip
 
 <br>
 
-** tmux Modii**
+**tmux Modii**
 
 The desired tmux mode is set via the web interface Site-Edit -> Tmux-Settings. Beginners should stay with the installation defult. Start the selected nZEDb tmux mode with:
 
