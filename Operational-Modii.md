@@ -27,7 +27,7 @@ This mode is similar to above, however it sequentially invokes the various scrip
 
 ***
 
-<p>
+<br>
 
 ** tmux Modii**
 
