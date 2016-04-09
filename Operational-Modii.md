@@ -14,13 +14,13 @@ There are five different ways to run the nZEDb engine.
 This mode is well suited to smaller systems (e.g. ARM based) or installations that will index up to five groups.
 
 ```
-misc/update/nix/screen/sequential/simple.sh
+cd misc/update/nix/screen/sequential/ && ./simple.sh
 ```
 
 **Screen Threaded**
 
 ```
-misc/update/nix/screen/sequential/threaded.sh
+cd misc/update/nix/screen/sequential/ && ./start.sh
 ```
 
 This mode is similar to above, however it sequentially invokes the various scripts with multi-processing enabled. The number of threads used for each function can be set in Site-Edit (at the bottom).
