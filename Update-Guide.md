@@ -10,6 +10,6 @@ nZEDb is changing rapidly. Before updating, make a backup!
 
 1. Stop the running scripts.
 2. From the nZEDb root directory
-* ??? composer command goes here ???
+* _??? composer command goes here ???_
 * php cli/update_db.php true
 * rm -f smarty/templates_c/* 
