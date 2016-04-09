@@ -6,10 +6,10 @@ nZEDb is changing rapidly. Before updating, make a backup!
 * php cli/update_db.php true
 * rm -f libs/smarty/templates_c/*
 
-**April 2016**: nZEDb is migrating to [composer](https://getcomposer.org/doc/00-intro.md) for php software installation. At the moment updates for the dev branch should NOT use git pull nZEDb for updates. Instead:
+**April 2016**: nZEDb is migrating to [composer](https://getcomposer.org/doc/00-intro.md) for php software installation. After the initial update for the dev branch (to bring in v0.6.0-dev), you should NOT use git pull nZEDb for updates. Instead:
 
 1. Stop the running scripts.
 2. From the nZEDb root directory
-* _??? composer command goes here ???_
+* composer update
 * php cli/update_db.php true
-* rm -f libs/smarty/templates_c/* 
+* rm -f app/libraries/smarty/templates_c/*
