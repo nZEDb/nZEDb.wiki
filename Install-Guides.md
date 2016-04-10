@@ -12,6 +12,8 @@ If you want to use Linux and you are just starting to use Linux, Ubuntu 14.04 se
 * [Windows with IIS and FastCGI](https://github.com/nZEDb/nZEDb/wiki/Windows-IIS-with-FastCGI)
 * [FreeNAS/FreeBSD](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-FreeNAS-(FreeBSD))
 
+In general do not attempt to download and use the zip files automatically produced by github.
+
 **April 2016**: nZEDb is migrating to [composer](https://getcomposer.org/doc/00-intro.md) for php software installation. If you wish to install a STABLE release (0.x) follow these guides above. 
 
 Those wishing to install the DEVELOPMENT branch, do not use git to clone/pull nZEDb. Rather => [here.](https://github.com/nZEDb/nZEDb/blob/dev/docs/Installing.md)
