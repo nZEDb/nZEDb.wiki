@@ -16,7 +16,7 @@ If you're relatively new to Linux, Ubuntu 14.04 server is recommended.
 
 ***
 
-**April 2016**: nZEDb is migrating to [composer](https://getcomposer.org/doc/00-intro.md) for php software installation. If you wish to install a STABLE release (0.x) follow these guides above. 
+**April 2016**: nZEDb is migrating to [composer](https://getcomposer.org/doc/00-intro.md) for php software installation. If you wish to install a STABLE release (0.x) follow the guides above. 
 
 Those wishing to install the DEVELOPMENT branch, do not use git to clone/pull nZEDb. Rather [read here](https://github.com/nZEDb/nZEDb/blob/dev/docs/Installing.md)
 
