@@ -1,6 +1,6 @@
 New nZEDb users should install the stable 0.x branch. The development branch is for experienced users who intend to contribute source updates. 
 
-If you're relatively new to Linux Ubuntu 14.04 server is recommended.
+If you're relatively new to Linux, Ubuntu 14.04 server is recommended.
 
 ## Install Guides
 
