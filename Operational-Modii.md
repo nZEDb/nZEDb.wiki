@@ -9,7 +9,7 @@ There are five different ways to run the nZEDb engine.
 
 ***
 
-**Screen Sequential**
+### Screen Sequential
 
 This mode is well suited to smaller systems (e.g. ARM based) or installations that will index up to five groups.
 
@@ -17,7 +17,7 @@ This mode is well suited to smaller systems (e.g. ARM based) or installations th
 cd misc/update/nix/screen/sequential/ && ./simple.sh
 ```
 
-**Screen Threaded**
+### Screen Threaded
 
 ```
 cd misc/update/nix/screen/sequential/ && ./start.sh
