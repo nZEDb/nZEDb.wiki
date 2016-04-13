@@ -27,17 +27,19 @@ This mode is similar to above, however it sequentially invokes the various scrip
 
 ***
 
-## tmux Modii
+### tmux General
+
+nZEDb supplies a tmux.conf definition that is compatible with screen, namely use of CNTL-a instead on CNTL-b. Should you need another configuration, this configuration will need to be overridden.
+
+NOTE: nZEDb currently does not function with tmux version v2.1 and higher (the tmux server process segfaults).
+
+### tmux Modii
 
 The desired tmux mode is set via the web interface Site-Edit -> Tmux-Settings. Beginners should stay with the installation defaults. Start the selected nZEDb tmux mode with:
 
 ```
 cd misc/update/nix/tmux/ && php start.php
 ```
-
-nZEDb supplies a tmux.conf definition that is compatible with screen, namely use of CNTL-a instead on CNTL-b. Should you need another configuration, this configuration will need to be overridden.
-
-NOTE: nZEDb currently does not function with tmux version v2.1 and higher (the tmux server process segfaults).
 
 **tmux Sequential Disabled**
 
