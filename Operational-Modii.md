@@ -32,7 +32,7 @@ This mode is similar to above, however it sequentially invokes the various scrip
 
 nZEDb supplies a tmux.conf definition that is compatible with screen, namely use of CNTL-a instead on CNTL-b. Should you want another setup, this file will need to be changed.
 
-**NOTE**: nZEDb currently does not function with tmux version v2.1 and higher (the tmux server process segfaults). Use therefore v2.0 or lower.
+**NOTE**: nZEDb currently does not function with tmux version v2.1 and higher. Use v2.0 or lower.
 
 ### tmux Modii
 
