@@ -23,7 +23,8 @@ cd misc/update/nix/screen/sequential/ && ./simple.sh
 cd misc/update/nix/screen/sequential/ && ./start.sh
 ```
 
-This mode is similar to above, however it sequentially invokes the various scripts with multi-processing enabled. The number of threads used for each function is set in Site-Edit (at the bottom).
+This mode is similar to above, however it sequentially invokes the various scripts with multi-processing enabled. The number of threads used for each function is set in Site-Edit (at the bottom). The script threaded.sh works "as-is", changing it may lead to breaking it!
+
 
 ***
 
@@ -57,4 +58,4 @@ To use this mode, you first need to copy this file to user_threaded.sh
 cp misc/update/nix/screen/sequential/threaded.sh misc/update/nix/screen/sequential/user_threaded.sh
 ```
 
-This is the same script that is used for screen threaded. This mode allows complete customisation of how/when individual nZEDb functions are called and is suitable for advanced users. user_threaded.sh will not be overwritten during nZEDb software updates.
+This is the same script that is used for screen threaded. The script threaded.sh works "as-is", changing it may lead to breaking it! This mode allows complete customisation of how/when individual nZEDb functions are called and is suitable for advanced users. user_threaded.sh will not be overwritten during nZEDb software updates.
