@@ -20,10 +20,12 @@ cd misc/update/nix/screen/sequential/ && ./simple.sh
 ### Screen Threaded
 
 ```
-cd misc/update/nix/screen/sequential/ && ./start.sh
+cd misc/update/nix/screen/threaded/ && ./start.sh
 ```
 
 This mode is similar to above, however it sequentially invokes the various scripts with multi-processing enabled. The number of threads used for each function is set in Site-Edit (at the bottom). 
+
+You can also call the misc/update/nix/screen/sequential/threaded.sh script directly, via screen and using tmux (see below).
 
 
 ***
