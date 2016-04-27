@@ -23,7 +23,7 @@ cd misc/update/nix/screen/sequential/ && ./simple.sh
 cd misc/update/nix/screen/sequential/ && ./start.sh
 ```
 
-This mode is similar to above, however it sequentially invokes the various scripts with multi-processing enabled. The number of threads used for each function is set in Site-Edit (at the bottom). The script threaded.sh works "as-is", changing it may lead to breaking it.
+This mode is similar to above, however it sequentially invokes the various scripts with multi-processing enabled. The number of threads used for each function is set in Site-Edit (at the bottom). 
 
 
 ***
