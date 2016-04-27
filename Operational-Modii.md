@@ -17,6 +17,8 @@ This mode is well suited to smaller systems (e.g. ARM based) or installations th
 cd misc/update/nix/screen/sequential/ && screen sh simple.sh
 ```
 
+There is also a more advanced screen sequential script provided by wally73, simple-expanded.sh
+
 ### Screen Threaded
 
 ```
