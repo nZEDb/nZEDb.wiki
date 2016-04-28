@@ -22,10 +22,7 @@ Those wishing to install the DEVELOPMENT branch, do not use git to clone/pull nZ
 
 ***
 
-**API Keys**
-
 The default API keys are over-used. Request new keys for your installation. Important for basic functionality are the TMDB, trakt and fanart.tv keys.
-
 
 ***
 
