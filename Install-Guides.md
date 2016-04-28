@@ -22,4 +22,7 @@ Those wishing to install the DEVELOPMENT branch, do not use git to clone/pull nZ
 
 ***
 
+**API Keys**
+The default API keys are over-used. Request new keys for your installation. Important for basic functionality are the TMDB, trakt and fanart.tv keys.
+
 In general do not download and use the zip files automatically produced by github, that's not supported. By using git/composer to install, you'll be able to manage updates (rollbacks etc) far easier.
