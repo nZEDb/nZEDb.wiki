@@ -1,5 +1,5 @@
 ## Install Composer  
-Now it is time to [install Composer](https://getcomposer.org/doc/00-intro.md#downloading-the-composer-executable).  We recommend the global method, as we do not provide the composer.phar file in our repo.
+Now it is time to [install Composer](https://getcomposer.org/doc/00-intro.md#downloading-the-composer-executable "Composer web site").  We recommend the global method, as we do not provide the composer.phar file in our repo.
 
  	**NOTE** Commands below assume you followed the packagist instructions and renamed
  	composer.phar to composer.
