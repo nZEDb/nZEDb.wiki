@@ -10,15 +10,14 @@ If you're relatively new to Linux, Ubuntu 14.04 server is recommended.
 * [Fedora](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-Fedora)
 * [OS X](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-OS-X)
 * [Ubuntu 12.04+](https://github.com/nZEDb/nZEDb_Misc/blob/master/Guides/Installation/Ubuntu/Guide.md)
+* [Ubuntu 14.04](https://raw.githubusercontent.com/nZEDb/nZEDb/0.x/docs/Ubuntu-14.04.2-Install.txt)  
 * [Windows](https://github.com/nZEDb/nZEDb/wiki/install-Guide:-Windows)
 * [Windows with IIS and FastCGI](https://github.com/nZEDb/nZEDb/wiki/Windows-IIS-with-FastCGI)
 * [FreeNAS/FreeBSD](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-FreeNAS-(FreeBSD))
 
 ***
 
-**April 2016**: nZEDb is migrating to [composer](https://getcomposer.org/doc/00-intro.md) for php software installation. If you wish to install a STABLE release (0.x) follow the guides above. 
-
-Those wishing to install the DEVELOPMENT branch, do not use git to clone/pull nZEDb. Rather [read here](https://github.com/nZEDb/nZEDb/blob/dev/docs/Installing.md)
+**May 2016**: nZEDb is migrating to [composer](https://github.com/nZEDb/nZEDb/wiki/Installing-Composer) for php software installation. If you wish to install a STABLE release (0.x) follow the guides above. 
 
 ***
 
