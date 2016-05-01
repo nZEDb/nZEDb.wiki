@@ -4,14 +4,14 @@ Now it is time to [install Composer](https://getcomposer.org/doc/00-intro.md#dow
  	**NOTE** Commands below assume you followed the packagist instructions and renamed
  	composer.phar to composer.
 
-### Either:
-	1) If you will not be working on the code (most people), run this command:  
+Either:  
+  1) If you will not be working on the code (most people), run this command:  
 ```bash
-	composer create-project --no-dev --keep-vcs nzedb/nzedb  
+	composer create-project --no-dev --keep-vcs --prefer-source nzedb/nzedb  
 ```
 This will install the latest _stable_ branch of the project.  
 or:  
-	2) Run:
+  2) Run:
 ```bash
 	composer create-project --stability dev --keep-vcs --prefer-source nzedb/nzedb
 ```
