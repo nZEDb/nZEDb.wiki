@@ -227,8 +227,7 @@ If the Sphinx engine is not present use this once to load the dynamic module
 Refer to the separate sphinx directory (misc/sphinxsearch) for further installation steps.
 
 
-## Create nzedb user-id & git pull the source (procedure about to change)
-
+## Create nzedb user-id & install composer
 It is strongly recommended that you run nZEDb as a non-root user.
 * useradd -c nzedb -d /var/www/nZEDb nzedb
 * dnf install composer
