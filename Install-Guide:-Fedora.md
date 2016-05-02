@@ -240,7 +240,7 @@ As root user:
 * chgrp apache /var/www/nZEDb/resources/nzb
 * chgrp apache /var/www/nZEDb/libs/smarty/templates_c
 
-## Use Composer to install nzedb PHP dependancies
+## Use Composer to install nZEDb PHP dependencies
 * su - nzedb
 * composer install
 
