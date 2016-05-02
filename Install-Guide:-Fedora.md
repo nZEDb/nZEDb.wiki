@@ -231,7 +231,11 @@ Refer to the separate sphinx directory (misc/sphinxsearch) for further installat
 
 It is strongly recommended that you run nZEDb as a non-root user.
 * useradd -c nzedb -d /var/www/nZEDb nzedb
+* dnf install composer
 * su - nzedb
+
+
+* May 2016: THIS BELOW NOW OBSOLETE
 * mv .b* .v* /tmp/     (Hack: move the .bash* files away for git clone)
 * cd /var/www
 * git clone https://github.com/nZEDb/nZEDb.git
