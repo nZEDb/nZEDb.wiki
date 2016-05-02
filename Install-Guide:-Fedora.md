@@ -232,17 +232,6 @@ Refer to the separate sphinx directory (misc/sphinxsearch) for further installat
 It is strongly recommended that you run nZEDb as a non-root user.
 * useradd -c nzedb -d /var/www/nZEDb nzedb
 * dnf install composer
-* su - nzedb
-
-
-* May 2016: THIS BELOW NOW OBSOLETE
-* mv .b* .v* /tmp/     (Hack: move the .bash* files away for git clone)
-* cd /var/www
-* git clone https://github.com/nZEDb/nZEDb.git
-* cd ~
-* mv /tmp/.b* . && mv /tmp/.v* .   (moves dot files back)
-
-**April 2016**: nZEDb is changing to use [composer](https://getcomposer.org/doc/00-intro.md) to manage php software installation. At the moment fresh installs from dev should not use the git command to pull nZEDb. Rather follow the instructions [here.](https://github.com/nZEDb/nZEDb/blob/dev/docs/Installing.md)
 
 Certain directories need to be read/writable to both the nzedb user and apache. One way is to make these directories world writeable. For this see the other install guides. Alternatively you can open the home directory of the nzedb user to group members and add the apache user to the nzedb group.
 
@@ -251,6 +240,10 @@ As root user:
 * usermod -a -G nzedb apache
 * chgrp apache /var/www/nZEDb/resources/nzb
 * chgrp apache /var/www/nZEDb/libs/smarty/templates_c
+
+## Use Composer to install nzedb PHP dependancies
+* su - nzedb
+* composer install
 
 ## Create nZEDb Database and grant user access
 This step is optional as the installer can create the database for you. This method below is useful if you have other applications using the same database.
