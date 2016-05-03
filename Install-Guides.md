@@ -10,7 +10,7 @@ If you're relatively new to Linux, Ubuntu 14.04 server is recommended.
 * [Fedora](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-Fedora)
 * [OS X](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-OS-X)
 * [Ubuntu 12.04+](https://github.com/nZEDb/nZEDb_Misc/blob/master/Guides/Installation/Ubuntu/Guide.md)
-* [Ubuntu 14.04](https://raw.githubusercontent.com/nZEDb/nZEDb/0.x/docs/Ubuntu-14.04.2-Install.txt)  
+* [Ubuntu 14.04](https://raw.githubusercontent.com/nZEDb/nZEDb/0.x/docs/Ubuntu-14.04.2-Install.md)  
 * [Windows](https://github.com/nZEDb/nZEDb/wiki/install-Guide:-Windows)
 * [Windows with IIS and FastCGI](https://github.com/nZEDb/nZEDb/wiki/Windows-IIS-with-FastCGI)
 * [FreeNAS/FreeBSD](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-FreeNAS-(FreeBSD))
