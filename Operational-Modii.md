@@ -62,4 +62,4 @@ To use this mode, you first need to copy this file to user_threaded.sh
 cp misc/update/nix/screen/sequential/threaded.sh misc/update/nix/screen/sequential/user_threaded.sh
 ```
 
-This is the same script that may be used for screen threaded. The script threaded.sh works "as-is", changing it may lead to breaking it. This mode allows complete customisation of how/when individual nZEDb functions are called and is suitable for advanced users. user_threaded.sh will not be overwritten during nZEDb software updates.
+The script threaded.sh works "as-is", changing it may lead to breaking it. This mode allows complete customisation of how/when individual nZEDb functions are called and is suitable for advanced users. user_threaded.sh will not be overwritten during nZEDb software updates.
