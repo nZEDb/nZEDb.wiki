@@ -27,8 +27,6 @@ cd misc/update/nix/screen/threaded/ && screen sh start.sh
 
 This mode is similar to above, however it sequentially invokes the various scripts with multi-processing enabled. The number of threads used for each function is set in Site-Edit (at the bottom). 
 
-You can also call the misc/update/nix/screen/sequential/threaded.sh script directly, via screen and using tmux (see below).
-
 
 ***
 
@@ -36,7 +34,7 @@ You can also call the misc/update/nix/screen/sequential/threaded.sh script direc
 
 nZEDb supplies a tmux.conf definition that is compatible with screen, namely use of CNTL-a instead on CNTL-b. Should you want another setup, this file will need to be changed.
 
-**NOTE**: nZEDb currently does not function with tmux version v2.1 and higher. Use v2.0 or lower.
+**NOTE**: nZEDb currently does not function with tmux version v2.1 and v2.2. Use v2.0 or lower. 
 
 ### tmux Modii
 
