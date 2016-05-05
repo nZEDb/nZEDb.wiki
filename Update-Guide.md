@@ -1,5 +1,7 @@
 nZEDb is changing rapidly. Before updating, make a backup!
 
+Before every update read the ReleaseNotes file in nZED's root directory.
+
 1. Stop the running scripts.
 2. From the nZEDb root directory
 * git pull
