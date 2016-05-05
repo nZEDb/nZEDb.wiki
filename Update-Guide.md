@@ -10,4 +10,6 @@ nZEDb is changing rapidly. Before updating, make a backup!
 
 1. Stop the running scripts.
 2. From the nZEDb root directory
+
 * ./zed update nzedb
+* rm -f ~/resources/smarty/templates_c/*
