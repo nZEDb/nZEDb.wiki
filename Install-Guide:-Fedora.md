@@ -238,7 +238,7 @@ As root user:
 * chmod g+rx /var/www/nZEDb
 * usermod -a -G nzedb apache
 * chgrp apache /var/www/nZEDb/resources/nzb
-* chgrp apache /var/www/nZEDb/libs/smarty/templates_c
+* chgrp apache /var/www/nZEDb/resources/smarty/templates_c
 
 ## Use Composer to install nZEDb PHP dependencies
 * su - nzedb
