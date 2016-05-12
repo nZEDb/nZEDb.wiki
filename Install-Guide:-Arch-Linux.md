@@ -34,7 +34,7 @@ Set `error_reporting` to `E_ALL` (remove `& ~E_DEPRECATED & ~E_STRICT`)
 
 Set `log_errors` to `On`
 
-Set `error_log` to `php-errors.log` (remove the leading `;`)
+Set `error_log` to `/var/log/nginx/php-errors.log` (remove the leading `;`)
 
 Remove the leading `;` from these lines:
 
@@ -200,7 +200,7 @@ Add your username to nginx's group:
 
 `git clone https://github.com/nZEDb/nZEDb.git`
 
-`sudo chmod -R 777 /srv/http/nZEDb/libs/smarty/templates_c/`
+`sudo chmod -R 777 /srv/http/nZEDb/resources/smarty/templates_c/`
 
 `sudo chmod -R 777 /srv/http/nZEDb/resources/`
 
