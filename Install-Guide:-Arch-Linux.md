@@ -203,7 +203,9 @@ Add your username to nginx's group:
 
 `sudo chmod -R 777 /srv/http/nZEDb/www/`
 
-execute `composer install` in you nZEDb directory
+Install and execute composer in you nZEDb directory
+
+`sudo pacman -S php-composer && sudo composer install`
 
 (You can set 664 to most files and 775 to folders after the install otherwise MySQL's LOAD FILE will fail since it 's a different group than http.)
 
