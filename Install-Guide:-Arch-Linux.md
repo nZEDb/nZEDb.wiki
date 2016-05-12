@@ -1,4 +1,4 @@
-This guide was written using Arch 218 (2016-05-11).
+This guide was updated on 2016-05-11.
 
 The nano text editor will be used extensively, please read [this](https://wiki.archlinux.org/index.php/Nano#Usage) page for command usage.
 
