@@ -42,6 +42,8 @@ Remove the leading `;` from these lines:
 `zend_extension=opcache.so`,  `extension=pdo_mysql.so`, `extension=sockets.so`, 
 `extension=zip.so`
 
+Install php-pear from the AUR (https://aur.archlinux.org/packages/php-pear/)
+
 Set your include_path to the following:
 `include_path = ".:/php/includes:/usr/share/pear"`
 
