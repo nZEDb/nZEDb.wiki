@@ -198,7 +198,8 @@ Add your username to nginx's group:
 
 `sudo chmod 775 /srv/http/`
 
-`git clone https://github.com/nZEDb/nZEDb.git`
+[Install Composer](https://getcomposer.org/doc/00-intro.md#downloading-the-composer-executable).
+We recommend the global method, as we do not provide the composer.phar file in our repo.
 
 `sudo chmod -R 777 /srv/http/nZEDb/resources/smarty/templates_c/`
 
@@ -207,10 +208,6 @@ Add your username to nginx's group:
 `sudo chmod -R 777 /srv/http/nZEDb/www/`
 
 `sudo chmod 777 /srv/http/nZEDb/nzedb/config/ `
-
-Install and execute composer in you nZEDb directory
-
-`sudo pacman -S php-composer && sudo composer install`
 
 (You can set 664 to most files and 775 to folders after the install otherwise MySQL's LOAD FILE will fail since it 's a different group than http.)
 
