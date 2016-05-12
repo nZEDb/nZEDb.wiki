@@ -1,4 +1,4 @@
-This guide was written using Arch 218 (2015-02-15).
+This guide was written using Arch 218 (2016-05-11).
 
 The nano text editor will be used extensively, please read [this](https://wiki.archlinux.org/index.php/Nano#Usage) page for command usage.
 
@@ -51,6 +51,8 @@ Save / close the file.
 Enable / start MySQL:
 
 `sudo systemctl enable mysqld.service`
+
+`mysql_install_db --user=mysql --basedir=/usr --datadir=/var/lib/mysql`
 
 `sudo systemctl start mysqld.service`
 
