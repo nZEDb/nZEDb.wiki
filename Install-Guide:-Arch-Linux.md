@@ -203,6 +203,8 @@ Add your username to nginx's group:
 
 `sudo chmod -R 777 /srv/http/nZEDb/www/`
 
+`sudo chmod 777 /srv/http/nZEDb/nzedb/config/ `
+
 Install and execute composer in you nZEDb directory
 
 `sudo pacman -S php-composer && sudo composer install`
