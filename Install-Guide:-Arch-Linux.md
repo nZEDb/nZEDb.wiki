@@ -42,7 +42,8 @@ Remove the leading `;` from these lines:
 `zend_extension=opcache.so`,  `extension=pdo_mysql.so`, `extension=sockets.so`, 
 `extension=zip.so`
 
-Add `:/usr/bin/` to the end of `open_basedir`
+Set your include_path to the following:
+`include_path = ".:/php/includes:/usr/share/pear"`
 
 Save / close the file.
 
