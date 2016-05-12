@@ -39,8 +39,8 @@ Set `error_log` to `php-errors.log` (remove the leading `;`)
 Remove the leading `;` from these lines:
 
 `extension=dba.so`, `extension=exif.so`, `extension=gd.so`, `extension=iconv.so`,
-`zend_extension=opcache.so`, `extension=openssl.so`, `extension=pdo_mysql.so`,
-`extension=posix.so`, `extension=sockets.so`, `extension=zip.so`
+`zend_extension=opcache.so`,  `extension=pdo_mysql.so`, `extension=sockets.so`, 
+`extension=zip.so`
 
 Add `:/usr/bin/` to the end of `open_basedir`
 
