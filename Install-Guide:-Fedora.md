@@ -259,6 +259,6 @@ flush privileges;
 exit
 ```
 
-## Initial test
+## Last Steps
 
-Point your browser to the defined IP|hostname/install (e.g. http://10.1.1.1/install). You should be automatically redirected to walk through the Pre-Flight checks and correct any possible issues. Follow the onscreen instructions.
+Finally, read up on [this](https://github.com/nZEDb/nZEDb_Misc/blob/master/Guides/Installation/Ubuntu/Guide.md#step-12-setting-up-nzedb) page to finish up.
