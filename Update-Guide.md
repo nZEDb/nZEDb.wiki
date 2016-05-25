@@ -9,6 +9,9 @@ Before every update read the ReleaseNotes file in nZED's root directory.
 * ./zed update nzedb
 * rm -f resources/smarty/templates_c/*
 
+
+
+
 Update procedure for older installations before v.0.6.0:
 
 1. Stop the running scripts.
