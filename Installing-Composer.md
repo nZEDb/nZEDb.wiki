@@ -5,12 +5,12 @@ We recommend the global method, as we do not provide the composer.phar file in o
 Either:  
   1) If you will not be working on the code (most people), run this command:  
 ```bash
-	composer create-project --no-dev --keep-vcs --prefer-source nzedb/nzedb  
+	composer create-project --no-dev --keep-vcs --prefer-source nzedb/nzedb nZEDb  
 ```
 This will install the latest _stable_ branch of the project.  
 or:  
   2) Run:
 ```bash
-	composer create-project --stability dev --keep-vcs --prefer-source nzedb/nzedb
+	composer create-project --stability dev --keep-vcs --prefer-source nzedb/nzedb nZEDb
 ```
 This installs the **_development_** branch at the latest commit.
