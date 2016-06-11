@@ -6,12 +6,15 @@ Before every update read the ReleaseNotes file in nZED's root directory.
 
 1. Stop the running scripts.
 2. From the nZEDb root directory
+
 * ./zed update nzedb
 
 If you've not made any local changes and see the error message 
+
 * error: Your local changes to the following files would be overwritten by merge: Aborting
 
 You may need to reset to the desired branch. E.g. for 0.x
+
 * git reset --hard origin/0.x
 
 <br><br>
