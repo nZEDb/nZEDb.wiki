@@ -1,6 +1,6 @@
-nZEDb is changing rapidly. Before updating, make a backup!
+**Before updating read the ReleaseNotes file in nZED's root directory.**
 
-Before every update read the ReleaseNotes file in nZED's root directory.
+It's advisable to do a backup of the filesystem and database also.
 
 **May 2016** nZEDb has migrated to [composer](https://getcomposer.org/doc/00-intro.md) for php software installation. After updating to the v0.6.0 (or higher) release, you should NOT use git pull nZEDb for updates. Instead:
 
