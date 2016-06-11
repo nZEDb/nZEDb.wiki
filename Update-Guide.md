@@ -6,9 +6,7 @@ It's advisable to do a backup of the filesystem and database also.
 
 1. Stop the running scripts.
 2. From the nZEDb root directory
-```
- ./zed update nzedb
-```
+``` ./zed update nzedb ```
 
 If you've not made any local changes and see the error message <br>
 _error: Your local changes to the following files would be overwritten by merge: Aborting_
