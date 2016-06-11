@@ -13,7 +13,7 @@ Before every update read the ReleaseNotes file in nZED's root directory.
 If you've not made any local changes and see the error message <br>
 _error: Your local changes to the following files would be overwritten by merge: Aborting_
 
-You may need to reset to the desired branch. E.g. for 0.x
+You may need to reset to the desired branch. e.g. for 0.x
 
 ```
 git reset --hard origin/0.x
@@ -24,6 +24,9 @@ Update procedure for older installations before v.0.6.0:
 
 1. Stop the running scripts.
 2. From the nZEDb root directory
-* git pull
-* php cli/update_db.php true
-* rm -f resources/smarty/templates_c/*
+
+```
+git pull
+php cli/update_db.php true
+rm -f resources/smarty/templates_c/*
+```
