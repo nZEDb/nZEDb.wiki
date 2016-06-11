@@ -11,7 +11,8 @@ Before every update read the ReleaseNotes file in nZED's root directory.
 ```
 
 If you've not made any local changes and see the error message 
-"_error: Your local changes to the following files would be overwritten by merge: Aborting_"
+
+_error: Your local changes to the following files would be overwritten by merge: Aborting_
 
 You may need to reset to the desired branch. E.g. for 0.x
 
