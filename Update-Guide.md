@@ -8,7 +8,7 @@ It's advisable to do a backup of the filesystem and database also.
 2. From the nZEDb root directory
 3. ``` ./zed update nzedb ```
 
-If you've not made any local changes and see the error message <br>
+If you've not made any local changes and see the error message: 
 _error: Your local changes to the following files would be overwritten by merge: Aborting_
 
 You may need to reset to the desired branch. e.g. for 0.x
