@@ -25,4 +25,4 @@ The default API keys are over-used. Request new keys for your installation. Impo
 
 ***
 
-In general do not download and use the zip files automatically produced by github, that's not supported. By using git/composer to install, you'll be able to manage updates (rollbacks etc) far easier.
+Note: Do not download and use the zip files automatically produced by github, that's not supported. By using git/composer to install, you'll be able to manage updates (rollbacks etc) far easier.
