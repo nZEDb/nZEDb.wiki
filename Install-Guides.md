@@ -17,7 +17,7 @@ Our 'official' installation is currently Ubuntu 14.04 server and is very strongl
 
 ***
 
-**June 2016**: nZEDb has migrated to [composer](https://github.com/nZEDb/nZEDb/wiki/Installing-Composer) for php software installation. Most of the guides above are now outdated. In general instead of "git clone", use "composer install" to download nZEDb and dependencies (using the official Ubuntu guide as a reference).
+**June 2016**: nZEDb has migrated to [composer](https://github.com/nZEDb/nZEDb/wiki/Installing-Composer) for php software installation. Some of the guides above are now outdated. In general instead of "git clone", use "composer install" to download nZEDb and dependencies.
 
 ***
 
