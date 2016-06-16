@@ -14,7 +14,7 @@ It's advisable to do a backup of the filesystem and database.
 If you've not made local changes and see: <br>
 _error: Your local changes to the following files would be overwritten by merge: Aborting_
 
-You may need to reset to the desired branch. e.g. for 0.x
+You may need to set the desired branch.   e.g. for 0.x
 
 ```
 git reset --hard origin/0.x
