@@ -9,6 +9,7 @@ It's advisable to do a backup of the filesystem and database.
 1. Stop the running scripts.
 2. From the nZEDb root directory
 3. ``` ./zed update nzedb ```
+
 done.
 
 ***
