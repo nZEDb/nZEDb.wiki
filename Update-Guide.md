@@ -2,6 +2,8 @@
 
 It's advisable to do a backup of the filesystem and database also.
 
+***
+
 **May 2016** nZEDb has migrated to [composer](https://getcomposer.org/doc/00-intro.md) for php software installation. After updating to the v0.6.0 (or higher) release, you should NOT use git pull nZEDb for updates. Instead:
 
 1. Stop the running scripts.
@@ -16,7 +18,6 @@ You may need to reset to the desired branch. e.g. for 0.x
 ```
 git reset --hard origin/0.x
 ```
-<br>
 <hr>
 Update procedure for older installations before v.0.6.0:
 
