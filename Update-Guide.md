@@ -11,7 +11,7 @@ It's advisable to do a backup of the filesystem and database.
 3. ``` ./zed update nzedb ```
 
 That's it.
-<br>
+<p>
 If you've not made local changes and see: <br>
 _error: Your local changes to the following files would be overwritten by merge: Aborting_
 
@@ -21,7 +21,7 @@ You may need to reset to the desired branch. e.g. for 0.x
 git reset --hard origin/0.x
 ```
 <hr>
-**Earlier Installs** for installations before v.0.6.0:
+**Earlier Installs** for versions prior to v.0.6.0:
 
 1. Stop the running scripts.
 2. From the nZEDb root directory
