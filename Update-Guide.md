@@ -20,7 +20,7 @@ You may need to reset to the desired branch. e.g. for 0.x
 git reset --hard origin/0.x
 ```
 <hr>
-Update procedure for older installations before v.0.6.0:
+**Earlier Installs** for installations before v.0.6.0:
 
 1. Stop the running scripts.
 2. From the nZEDb root directory
