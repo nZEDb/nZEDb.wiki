@@ -1,5 +1,5 @@
 {{Use British English}}
-=Ubuntu {{{1}}} Install Guide
+== Ubuntu {{{1}}} Install Guide
 
 This guide was designed for Ubuntu {{{1}}}  and derivatives (Linux Mint/Elementary OS/etc.), using this guide on Debian or other Linux Distributions may/may not work.
 
