@@ -1,1 +1,1 @@
-{{00-intro.rest}}
+{{00-intro}}
