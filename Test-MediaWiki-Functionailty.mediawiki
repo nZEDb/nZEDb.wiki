@@ -1,1 +1,1 @@
-{{Test-MediaWiki-Functionailty-2}}
+{Test-MediaWiki-Functionailty-2}
