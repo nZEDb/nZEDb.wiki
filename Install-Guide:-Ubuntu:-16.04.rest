@@ -1,15 +1,15 @@
 .. include:: Install-Guide:-Ubuntu:-16.04:-00-intro.rest
 
-.. include:: Guides/Install/Ubuntu/01-basics.rest
+.. include:: Install-Guide:-Ubuntu:-16.04:-01-basics.rest
 
-.. include:: Guides/Install/Ubuntu/02-apparmor.rest
+.. include:: Install-Guide:-Ubuntu:-16.04:-02-apparmor.rest
 
-.. include:: Guides/Install/Ubuntu/03-db.rest
+.. include:: Install-Guide:-Ubuntu:-16.04:-03-db.rest
 
-.. include:: Guides/Install/Ubuntu/04-webserver.rest
+.. include:: Install-Guide:-Ubuntu:-16.04:-04-webserver.rest
 
-.. include:: Guides/Install/Ubuntu/05-php.rest
+.. include:: Install-Guide:-Ubuntu:-16.04:-05-php.rest
 
-.. include:: Guides/Install/Ubuntu/06-nzedb.rest
+.. include:: Install-Guide:-Ubuntu:-16.04:-06-nzedb.rest
 
-.. include:: Guides/Install/indexing.rest
+.. include:: Guides:-indexing.rest

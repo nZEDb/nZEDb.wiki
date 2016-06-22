@@ -1,39 +1,46 @@
+.. _Apparmor: http://en.wikipedia.org/wiki/AppArmor
+
+.. _tutorial: http://www.cyberciti.biz/faq/ubuntu-linux-howto-disable-apparmor-commands/
+
+
+.. sectnum::
+
+**Apparmor [Mandatory]**
+
+ Apparmor_ restricts certain programs. For nZEDb, it stops us from using the SQL's LOAD DATA commands.  You can read more on Apparmor_.
+
+
+ .. sectnum::
+
+ **You have two options:**
+
+
   .. sectnum::
 
-  **Apparmor [Mandatory]**
+  **Disabling Apparmor**
 
-        Apparmor restricts certain programs. For nZEDb, it stops us from using the MySQL LOAD DATA commands.  You can read more on Apparmor_.
+   .. code:: bash
 
-        .. _Apparmor: http://en.wikipedia.org/wiki/AppArmor
-
-        You have two options:
-
-          1. Disabling Apparmor
-
-              .. code:: bash
-
-                sudo apt-get purge apparmor
-
-                sudo update-rc.d apparmor disable
+    sudo apt-get purge apparmor
+    sudo update-rc.d apparmor disable
 
 
-          2. Making Apparmor ignore MySQL
+  .. sectnum::
 
-              .. code:: bash
+  **Making Apparmor ignore MySQL**
 
-                sudo apt-get install apparmor-utils
+   .. code:: bash
 
-                sudo aa-complain /usr/sbin/mysqld
+    sudo apt-get install apparmor-utils
+    sudo aa-complain /usr/sbin/mysqld
 
-            If this does not work, try this AppArmor tutorial_.
-
-            .. _tutorial: http://www.cyberciti.biz/faq/ubuntu-linux-howto-disable-apparmor-commands/
+   If this does not work, try this AppArmor tutorial_.
 
 
-      .. sectnum::
+ .. sectnum::
 
-        **You MUST reboot your server after doing this!**
+ **You MUST reboot your server after doing this!**
 
-        .. code:: bash
+ .. code:: bash
 
-          sudo reboot
+  sudo reboot

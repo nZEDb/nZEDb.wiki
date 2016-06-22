@@ -1,59 +1,56 @@
+.. sectnum::
+
+**Pre-requisites**
+
+
+ .. sectnum::
+
+ **Updating your operating system**
+
+
   .. sectnum::
 
-  **Pre-requisites**
+  Update all of your sources:
+
+   .. code:: bash
+
+    sudo apt-get update
 
 
-    .. sectnum::
+  .. sectnum::
 
-    **Updating your operating system**
+  Upgrade your applications:
 
+   .. code:: bash
 
-      .. sectnum::
-
-      Update all of your sources:
-
-      .. code:: bash
-
-        sudo apt-get update
-      ..
+    sudo apt-get upgrade
 
 
-      .. sectnum::
+  .. sectnum::
 
-      Upgrade your applications:
+  **Optional:** Upgrade some other stuff (like the kernel).
 
-      .. code:: bash
+   .. code:: bash
 
-        sudo apt-get upgrade
-      ..
-
-
-      .. sectnum::
-
-      **Optional:** Upgrade some other stuff (like the kernel).
-
-      .. code:: bash
-
-        sudo apt-get dist-upgrade
-      ..
+    sudo apt-get dist-upgrade
 
 
-      .. sectnum::
+  .. sectnum::
 
-      You must reboot your server now.
+  You must reboot your server now.
 
-      .. code:: bash
+   .. code:: bash
 
-        sudo reboot
-
-
-    .. sectnum::
+    sudo reboot
 
 
-    **Installing software dependencies**
+ .. sectnum::
 
-      These programs will be used later to install additional software.  They might already be installed on your operating system.
 
-      .. code:: bash
+ **Installing software dependencies**
 
-        sudo apt-get install software-properties-common git
+  These programs will be used later to install additional software.  They might already be installed on your operating system.
+
+  .. code:: bash
+
+   sudo apt-get install software-properties-common git

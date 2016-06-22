@@ -3,138 +3,143 @@
 .. _MySQL: http://dev.mysql.com/doc/refman/5.6/en/features.html
 
 .. _Percona: http://www.percona.com/software/percona-server/feature-comparison
+.. sectnum::
 
-  .. sectnum::
+**Database**
 
-  **Installing an SQL Database server and client**
 
-    You have multiple choices when it comes to a database server and client. You will need to do some research to figure out which is the best for you. Our current minimum requirement is for a DBMS compatible with MySQL 5.5 (the instructions below will all meet this requirement by default), however newer (stable) implementations are generally considered better and more efficient.
+ .. sectnum::
 
-    If you do not understand the choices, or are just not sure which is best for you, we recommend MariaDB_ as the simplest one to set up for the performance it provides.
+ **Installing an SQL Database server and client**
 
-    .. NOTE::
+  You have multiple choices when it comes to a database server and client. You will need to do some research to figure out which is the best for you. Our current minimum requirement is for a DBMS compatible with MySQL 5.5 (the instructions below will all meet this requirement by default), however newer (stable) implementations are generally considered better and more efficient.
 
-      Only install one of the following three to avoid issues.
+  If you do not understand the choices, or are just not sure which is best for you, we recommend MariaDB_ as the simplest one to set up for the performance it provides.
 
-    ..
+ .. NOTE:: Only install one of the following three to avoid issues.
 
-  * MariaDB_ (recommended):
 
-  .. code:: bash
-
-    sudo apt-get install mariadb-server mariadb-client libmysqlclient-dev
-
-  * MySQL_:
+ * MariaDB_ (recommended):
 
   .. code:: bash
 
-    sudo apt-get install mysql-server mysql-client libmysqlclient-dev
+   sudo apt-get install mariadb-server mariadb-client libmysqlclient-dev
 
-  * Percona_:
-
-    Add the repo key:
+ * MySQL_:
 
   .. code:: bash
 
-    sudo apt-key adv --keyserver keys.gnupg.net --recv-keys 1C4CBDCDCD2EFD2A
+   sudo apt-get install mysql-server mysql-client libmysqlclient-dev
 
-  ..
+ * Percona_:
 
-    Create a text file to put in the repo source:
 
-  .. code:: bash
+   .. sectnum::
 
-    sudo nano /etc/apt/sources.list.d/percona.list
+   **Add the repo key:**
 
-  ..
+    .. code:: bash
 
-    Paste the deb and deb-src lines, replacing VERSION with the name of your ubuntu (16.04: Xenial):
+     sudo apt-key adv --keyserver keys.gnupg.net --recv-keys 1C4CBDCDCD2EFD2A
 
-  .. code:: bash
 
-    deb http://repo.percona.com/apt VERSION main
+   .. sectnum::
 
-    deb-src http://repo.percona.com/apt VERSION main
+   **Create a text file to put in the repo source:**
 
-  ..
+    .. code:: bash
+
+     sudo nano /etc/apt/sources.list.d/percona.list
+
+
+   .. sectnum::
+
+   **Paste the deb and deb-src lines, replacing VERSION with the name of your ubuntu (16.04: Xenial):**
+
+    .. code:: bash
+
+     deb http://repo.percona.com/apt VERSION main
+     deb-src http://repo.percona.com/apt VERSION main
 
     Exit and save nano (press control+x, then type y and press Enter).
 
-    Update your packages and install percona.
+
+   .. sectnum::
+
+   **Update your packages and install percona.**
+
+   .. code:: bash
+
+     sudo apt-get update
+     sudo apt-get install percona-server-server-5.5 percona-server-client-5.5 libmysqlclient-dev
+
+
+ .. sectnum::
+
+ **Configuring Your Database Server:**
+
+  Edit my.cnf
 
   .. code:: bash
 
-    sudo apt-get update
+   sudo nano /etc/mysql/my.cnf
 
-    sudo apt-get install percona-server-server-5.5 percona-server-client-5.5 libmysqlclient-dev
+  the location can vary, type:
 
-  ..
+  .. code:: bash
 
-    .. sectnum::
+   mysqld -v --help | grep -A 1 'Default options'
 
-    **Configuring Your Database Server:**
+  to find all the possible locations:
 
-    Edit my.cnf
+  Add/change (they go under the [mysqld] section) the following:
 
-    .. code:: bash
+  * max_allowed_packet = 16M
+  * group_concat_max_len = 8192
 
-      sudo nano /etc/mysql/my.cnf
-
-    the location can vary, type:
-
-    .. code:: bash
-
-      mysqld -v --help | grep -A 1 'Default options'
-
-    to find all the possible locations:
-
-    Add/change (they go under the [mysqld] section) the following:
-
-    * max_allowed_packet = 16M
-    * group_concat_max_len = 8192
-
-    Consider raising the key_buffer_size to 256M to start. Later on you can raise this more as your database grows.
+   Consider raising the key_buffer_size to 256M to start. Later on you can raise this more as your database grows.
 
 
-    .. sectnum::
+  .. sectnum::
 
-    **[Mandatory]** Create a MySQL user.
+  **[Mandatory]** Create a MySQL user.
 
-    .. NOTE::
+  .. NOTE:: **Never** use the root user for your scripts.
 
-      **Never** use the root user for your scripts.
+  Log in to the DBMS with the root user
 
-    Log in to the DBMS with the root user
+   .. code:: bash
 
-    .. code:: bash
+    sudo mysql -u root -p nzedb
 
-      sudo mysql -u root -p nzedb
+  nzedb is the database name, you can change this if you want.
 
-    ..
+   .. code:: mysql
 
-    nzedb is the database name, you can change this if you want.
-
-    Change YourMySQLServerHostName to the hostname of the server. If your database server is local, use localhost. If remote, try the domain name or IP address.  It has been reported 127.0.0.1 does not work for the hostname.
-
-    Change YourMySQLUsername for the username you will use to connect to the DBMS in nZEDb.  Do not remove the quotes on the name / hostname / password.
-
-    .. code:: mysql
-
-      GRANT ALL ON nzedb.* TO 'YourMySQLUsername'@'YourMySQLServerHostName' IDENTIFIED BY 'SomePassword';
+    GRANT ALL ON nzedb.* TO 'YourMySQLUsername'@'YourMySQLServerHostName' IDENTIFIED BY 'SomePassword';
 
 
-    .. sectnum::
+  .. sectnum::
 
-    **[Mandatory]** Add the FILE permission to your Db user.
+  **[Mandatory]** Add the FILE permission to your Db user.
 
-    The ALL permissions does not actually grant them all, you **must** add FILE as well:
+   The ALL permissions does not actually grant them all, you **must** add FILE as well:
 
-    .. code:: mysql
+   .. code:: mysql
 
-      GRANT FILE ON *.* TO 'YourMySQLUsername'@'YourMySQLServerHostName';
+    GRANT FILE ON *.* TO 'YourMySQLUsername'@'YourMySQLServerHostName';
 
-    Exit from the MySQL console:
+  Change YourMySQLServerHostName to the hostname of the server. If your database server is local, use localhost. If remote, try the domain name or IP address.
 
-    .. code:: mysql
+  .. warning:: It has been reported 127.0.0.1 does not work for the hostname.
 
-      quit;
+  Change YourMySQLUsername for the username you will use to connect to the DBMS in nZEDb.  Do not remove the quotes on the name / hostname / password.
+
+
+  .. sectnum::
+
+  **Exit from the MySQL console:**
+
+  .. code:: mysql
+
+   quit;
