@@ -1,6 +1,6 @@
 .. contents::
 
-.. include:: Guides/Install/Ubuntu/00-intro.rst
+.. include:: Guides/Install/Ubuntu/Install-Guide:-Ubuntu:-16.04:-00-intro.rst
 
 .. include:: Guides/Install/Ubuntu/01-basics.rst
 
