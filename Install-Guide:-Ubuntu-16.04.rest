@@ -1,5 +1,3 @@
-.. header:: Ubuntu 16.04 Install Guide
-
 .. contents::
 
 .. include:: Guides/Install/Ubuntu/00-intro.rst
