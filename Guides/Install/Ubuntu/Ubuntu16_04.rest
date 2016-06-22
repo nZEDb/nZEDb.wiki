@@ -1,0 +1,19 @@
+.. header:: Ubuntu 16.04 Install Guide
+
+.. contents::
+
+.. include:: ../../../Install-Guide:-Ubuntu:-16.04:-00-intro.rest
+
+.. include:: 01-basics.rest
+
+.. include:: 02-apparmor.rest
+
+.. include:: 03-db.rest
+
+.. include:: 04-webserver.rest
+
+.. include:: 05-php.rest
+
+.. include:: 06-nzedb.rest
+
+.. include:: ../indexing.rest
