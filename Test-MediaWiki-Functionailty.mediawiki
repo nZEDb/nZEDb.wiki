@@ -1,1 +1,3 @@
-{{00-intro}}
+Trying to embed text from another page.
+
+{{Test-MediaWiki-Functionailty-2}}

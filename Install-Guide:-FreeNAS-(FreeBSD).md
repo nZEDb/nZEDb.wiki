@@ -85,8 +85,8 @@ Update the following settings:
             include /usr/local/etc/nginx/fastcgi_params;
 
             # Uncomment the following line and comment the .sock line if you want to use TCP.
-            fastcgi_pass 127.0.0.1:9000;
-            #fastcgi_pass unix:/var/run/php5-fpm.sock;
+            # fastcgi_pass 127.0.0.1:9000;
+            fastcgi_pass unix:/var/run/php-fpm.sock;
 
             # The next two lines should go in your fastcgi_params
             fastcgi_index index.php;
