@@ -1,4 +1,5 @@
-.. _Composer: https://github.com/nZEDb/nZEDb/wiki/Installing-Composer
+.. _Composer: https://getcomposer.org/doc/00-intro.md#globally
+.. _Contributing: https://github.com/nZEDb/nZEDb/wiki/Contributing-Code-For-Beginners-to-Git(hub)
 
 .. sectnum::
 
@@ -14,16 +15,22 @@ Do **one** of the following:
 
  .. code:: bash
 
-  composer create-project --no-dev --keep-vcs --prefer-source nzedb/nzedb nZEDb
+  git clone https://github.com/nZEDb/nZEDb.git
 
- This will install the latest **stable** branch of the project.
+ This will download the latest **stable** branch of the project.
 
 **or**
 
- If you **will** be working on the code, run this:
+ If you **will** be working on the code, see the wiki page on Contributing_ Code for instructions on forking the repository and cloning locally.
 
- .. code:: bash
+.. sectnum::
 
-  composer create-project --stability dev --keep-vcs --prefer-source nzedb/nzedb nZEDb
+**Install dependencies**
 
- This installs the **development** branch at the latest commit.
+ Either way you will need to run:
+
+  .. code:: bash
+
+   composer install --prefer-source
+
+ to have all the 3rd. party libraries installed.
