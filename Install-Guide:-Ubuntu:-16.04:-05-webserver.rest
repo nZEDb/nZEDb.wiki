@@ -83,11 +83,32 @@
        sudo systemctl restart apache2
 
 
+   .. sectnum::
+
+   **Open the Web SAPI php.ini**
+
+    .. code:: bash
+
+      sudo nano /etc/php/7.0/apache2/php.ini
+
+    Change the settings (using the same settings), as described in the CLI SAPI of the PHP section above.
+
+
+   .. sectnum::
+
+  **Restart the web server**
+
+   .. code:: bash
+
+    sudo systemctl restart apache2
+
+ 
+
   .. sectnum::
 
   **Nginx**
 
-   [Optional] You might want to remove apache2 first to avoid problems
+   **[Optional]** You might want to remove apache2 first to avoid problems
 
     .. code:: bash
 
@@ -109,7 +130,7 @@
 
      .. code:: bash
 
-      sudo apt-get install -y php5-fpm
+      sudo apt-get install -y php7.0-fpm
 
 
    .. sectnum::
@@ -138,7 +159,7 @@
 
            # This is the root web folder for nZEDb, you shouldn't have to change this.
            root /var/www/nZEDb/www/;
-           index index.html index.htm index.php;
+           index index.php index.html index.htm;
 
            # Everything below this should not be changed unless noted.
            location ~* \.(?:css|eot|gif|gz|ico|inc|jpe?g|js|ogg|oga|ogv|mp4|m4a|mp3|png|svg|ttf|txt|woff|xml)$ {
@@ -173,7 +194,7 @@
 
                # Uncomment the following line and comment the .sock line if you want to use TCP.
                #fastcgi_pass 127.0.0.1:9000;
-               fastcgi_pass unix:/var/run/php5-fpm.sock;
+               fastcgi_pass unix:/var/run/php/php7.0-fpm.sock;
 
                # The next two lines should go in your fastcgi_params
                fastcgi_index index.php;
@@ -198,11 +219,22 @@
 
        .. code:: bash
 
-        sudo nano /etc/php5/fpm/pool.d/www.conf
+        sudo nano /etc/php/7.0/fpm/pool.d/www.conf
 
-       Change `listen = /var/run/php5-fpm.sock` to `listen = 127.0.0.1:9000`
+      Change `listen = /var/run/php/php7.0-fpm.sock` to `listen = 127.0.0.1:9000`
 
-       Save and exit nano.
+      Save and exit nano.
+
+
+   .. sectnum::
+
+   **Open the Web SAPI php.ini**
+
+    .. code:: bash
+
+     sudo nano /etc/php/7.0/fpm/php.ini
+
+    Change the settings (using the same settings), as described in the CLI SAPI of the PHP section above.
 
 
     .. sectnum::
