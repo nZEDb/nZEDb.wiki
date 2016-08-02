@@ -21,8 +21,8 @@
 
    .. code:: bash
 
-    sudo apt-get purge apparmor
     sudo update-rc.d apparmor disable
+    sudo apt-get purge apparmor
 
 
   .. sectnum::
