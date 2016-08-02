@@ -16,7 +16,9 @@
 
   If you do not understand the choices, or are just not sure which is best for you, we recommend MariaDB_ as the simplest one to set up for the performance it provides.
 
- .. NOTE:: Only install one of the following three to avoid issues.
+ .. WARNING:: Only install one of the following three to avoid issues.
+
+ .. NOTE:: We only give configuration instructions for MariaDb below. If you want to use the alternatives you need to have enough experience to configure them yourself.
 
 
  * MariaDB_ (recommended):
@@ -71,38 +73,33 @@
    .. code:: bash
 
      sudo apt-get update
-     sudo apt-get install percona-server-server-5.5 percona-server-client-5.5 libmysqlclient-dev
+     sudo apt-get install percona-server-server-5.6 percona-server-client-5.6 libmysqlclient-dev
 
 
  .. sectnum::
 
- **Configuring Your Database Server:**
+ **[Mandatory] Configuring Your Database Server:**
 
-  Edit my.cnf
-
-  .. code:: bash
-
-   sudo nano /etc/mysql/my.cnf
-
-  the location can vary, type:
+  Edit your server's configuration file. For MariaDb it is /etc/mysql/mariadb.conf.d/50-server.cnf. There are other configuration files that control other aspects of the database.
 
   .. code:: bash
 
-   mysqld -v --help | grep -A 1 'Default options'
-
-  to find all the possible locations:
-
-  Add/change (they go under the [mysqld] section) the following:
-
-  * max_allowed_packet = 16M
-  * group_concat_max_len = 8192
-
-   Consider raising the key_buffer_size to 256M to start. Later on you can raise this more as your database grows.
+   sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
 
 
   .. sectnum::
 
-  **[Mandatory]** Create a MySQL user.
+  **Change or add (they go under the [mysqld] section) the following:**
+
+  * max_allowed_packet = 16M
+  * group_concat_max_len = 8192
+
+   Consider raising the key_buffer_size to 256M to start. Later on, you can raise this more as your database grows.
+
+
+  .. sectnum::
+
+  **Create a MySQL user.**
 
   .. NOTE:: **Never** use the root user for your scripts.
 
@@ -110,9 +107,12 @@
 
    .. code:: bash
 
-    sudo mysql -u root -p nzedb
+    sudo mysql -u root -p
 
-  nzedb is the database name, you can change this if you want.
+
+  .. sectnum::
+
+  **Add permissions for your user:**
 
    .. code:: mysql
 
@@ -121,7 +121,7 @@
 
   .. sectnum::
 
-  **[Mandatory]** Add the FILE permission to your Db user.
+  **Add the FILE permission to your Db user.**
 
    The ALL permissions does not actually grant them all, you **must** add FILE as well:
 
