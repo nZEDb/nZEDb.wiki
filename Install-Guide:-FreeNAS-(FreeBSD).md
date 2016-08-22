@@ -149,7 +149,7 @@ Start the MySQL server then execute the following program to install the necessa
 
 `CREATE USER 'nzedb' IDENTIFIED BY 'PASSWORD';` (Replace PASSWORD with whatever you want)
 
-`CREATE DATABASE nzedb`
+`CREATE DATABASE nzedb;`
 
 `GRANT ALL on nzedb.* TO 'nzedb';`
 
