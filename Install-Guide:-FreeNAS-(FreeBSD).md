@@ -8,16 +8,14 @@ _Regardless of whether you're a Novice or FreeNAS Guru, do not be intimidated by
 
 `pkg upgrade -y`
 
-`portsnap fetch && portsnap extract`
-
-`pkg install -y nano git nginx`
+`pkg install -y nano git nginx php-composer pear`
 
 **_Installing PHP Prerequisites:_**
 
-`pkg install -y php56-curl php56-mcrypt php56-ctype php56-dba php56-exif php56-filter php56-gd php56-hash php56-iconv php56-json php56-mbstring php56-openssl php56-posix php56-session php56-simplexml php56-sockets php56-zlib php56-xml php56-pdo_mysql`
+`pkg install -y php56-curl php56-mcrypt php56-ctype php56-dba php56-exif php56-filter php56-gd php56-hash php56-iconv php56-json php56-mbstring php56-openssl php56-posix php56-session php56-simplexml php56-sockets php56-zlib php56-xml php56-pdo_mysql php56-xmlwriter`
 
-`make install clean -C /usr/ports/devel/pear`
-
+**_Enable Service Startup_**
+`sysrc nginx_enable=YES`
 `sysrc php_fpm_enable=YES`
 
 **_Installing Optional Prerequisites:_**
@@ -39,6 +37,13 @@ Update the following settings:
 * Set `max_execution_time` to 120 or more
 
 * Confirm `sessions` is enabled (should be enabled by default)
+
+* Add `listen = /var/run/php-fpm.sock` to allow PHP socket connections
+
+* Remove the ';' character (uncomment) the following listen mode permission settings:
+`listen.owner = www`
+`listen.group = www`
+`listen.mode = 0660`
 
 **_Configure Web Server:_**
 
@@ -103,6 +108,10 @@ _**Deploying the nZEDb code from GitHub:**_
 `git clone https://github.com/nZEDb/nZEDb.git /usr/local/www/nZEDb`
 
 `chown -R www:www /usr/local/www/nZEDb`
+
+`cd /usr/local/www/nZEDb ; composer install --prefer-source --no-dev`
+
+`ln -s /usr/local/bin/git /usr/bin/git`
 
 ## PART TWO – THE SQL DATABASE
 
