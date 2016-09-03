@@ -41,9 +41,9 @@ Update the following settings:
 * Add `listen = /var/run/php-fpm.sock` to allow PHP socket connections
 
 * Remove the ';' character (uncomment) the following listen mode permission settings:
-`listen.owner = www`
-`listen.group = www`
-`listen.mode = 0660`
+** `listen.owner = www`
+** `listen.group = www`
+** `listen.mode = 0660`
 
 **_Configure Web Server:_**
 
