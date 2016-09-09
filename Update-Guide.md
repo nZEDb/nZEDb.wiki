@@ -10,6 +10,8 @@ It's advisable to do a backup of the filesystem and database.
 2. From the nZEDb root directory
 3. ``` ./zed update nzedb ```
 
+From this release on-wards do not use the autopatcher.php script. It's a "no no" :)
+
 ***
 If you've not made local changes and see: <br>
 _error: Your local changes to the following files would be overwritten by merge: Aborting_
