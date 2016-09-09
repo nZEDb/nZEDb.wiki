@@ -10,7 +10,7 @@ It's advisable to do a backup of the filesystem and database.
 2. From the nZEDb root directory
 3. ``` ./zed update nzedb ```
 
-From this release on-wards do not use the autopatcher.php script. It's a "no no" :)
+From this release onwards do not use the autopatcher.php script. It's a "No No" :)
 
 ***
 If you've not made local changes and see: <br>
