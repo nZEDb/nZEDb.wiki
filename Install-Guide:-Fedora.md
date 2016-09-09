@@ -32,6 +32,12 @@ max_execution_time = 300    # (>=120 is recommended)
 
 **Note**: the timezone settings of system, php, and mysql must match.
 
+Enable opcache for php cli scripts
+```
+vi /etc/php.d/10-opcache.ini
+opcache.enable_cli=1
+```
+
 ### MariaDB
 Initial configuration below to get you started. Use MySQLtuner.pl to tune the database once running.
 * vi /etc/my.cnf.d/mariadb-server.cnf
