@@ -210,7 +210,7 @@ A: add the following line to tmux.sh
  2. Scroll down to Advanced - Threaded Settings  
  3. Click the box for Alternate NNTP Ptovider    
  4. Save Settings  
- 5. Once that is done, edit the file www/config.php  
+ 5. Once that is done, edit the file nzedb/config/config.php  
 define('NNTP_USERNAME_A', 'username');  <-- replace username with your info  
 define('NNTP_PASSWORD_A', 'password');  <-- replace password with your info  
 define('NNTP_SERVER_A', 'server');  <-- replace server with your info  
@@ -218,7 +218,7 @@ define('NNTP_PORT_A', 'port');  <-- replace port with your info
 define('NNTP_SSLENABLED_A', true);  <--or false if your not using SSL  
 
 Q. I need to change NNTP Usenet provider (USP)     
-A. You need to reset groups and truncate some tables. A script exists to handle this for you.   
+A. You need to reset groups and truncate some tables. First edit the file nzedb/config/config.php. Then use this script:   
   ```php (path to nZEDb)/misc/testing/Usenet/change_usenet_provider.php```
 
 Run the script without option for instructions.
@@ -324,7 +324,7 @@ run sudo pip-3.2 install --upgrade cymysql
 run sudo pip-3.3 install --upgrade cymysql   
 -and-   
 add define('DB_SOCKET', '/var/run/mysqld/mysqld.sock');  
-to your /var/www/nZEDb/www/config.php
+to your /var/www/nZEDb/nzedb/config/config.php
 
 Q: I noticed my update_releases did this:
 |PHP Warning:  simplexml_load_file(): compress.zlib:///var/www/nZEDb/resources/nzb/a/blaaaablaaa.nzb.gz:34: parser error : Extra content at the end of the docu
