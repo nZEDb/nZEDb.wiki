@@ -1,3 +1,10 @@
+[EDIT 28 Sept 2016]
+PHP 7 is out. nZEDb runs fine on PHP 7 so use that instead of HHVM.
+
+---
+
+
+
 HHVM can be used to run the CLI scripts, there might be some issues however as HHVM is not 100% compliant with PHP.
 
 Install HHVM: https://github.com/facebook/hhvm/wiki/Prebuilt%20Packages%20for%20HHVM
