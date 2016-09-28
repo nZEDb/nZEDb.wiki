@@ -21,11 +21,11 @@ update releases set musicinfoID = '-2' where musicinfoID IS NULL and categoryID 
 
 ### TV
 ```
-SELECT COUNT(*) from releases where rageID = -1 and categoryID BETWEEN 5000 AND 5999 and nzbstatus = 1;
+SELECT COUNT(*) from releases where videos_id = -1 and categories_id BETWEEN 5000 AND 5999 and nzbstatus = 1;
 ```
 ### Movies
 ```
-select id,name FROM releases WHERE imdbID IS NULL and categoryID BETWEEN 2000 AND 2999;
+select id,name FROM releases WHERE imdbID IS NULL and categories_id BETWEEN 2000 AND 2999;
 ```
 update example: 
 ```
