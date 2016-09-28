@@ -33,6 +33,6 @@ update releases set imdbID = 1686784 WHERE id = 3789422;
 ```
 ### Misc  
 ```
-SELECT r.ID,name FROM releases r left join category c on c.ID = r.categoryID where (r.passwordstatus between -6 and -1) and (r.haspreview = -1 and c.disablepreview = 0);
+SELECT r.ID,name FROM releases r left join categories c on c.ID = r.categories_id where (r.passwordstatus between -6 and -1) and (r.haspreview = -1 and c.disablepreview = 0);
 ```
 
