@@ -15,8 +15,8 @@ update releases set nfostatus = 1 WHERE nfostatus between -6 and -1 and nzbstatu
 
 ### Audio: 
 ```
-select ID,name from releases where musicinfoID IS NULL and categoryID BETWEEN 3000 AND 3999 and nzbstatus = 1;
-update releases set musicinfoID = '-2' where musicinfoID IS NULL and categoryID BETWEEN 3000 AND 3999 and nzbstatus = 1;
+select ID,name from releases where musicinfo_id IS NULL and categoryID BETWEEN 3000 AND 3999 and nzbstatus = 1;
+update releases set musicinfo_id = '-2' where musicinfo_id IS NULL and categories_id BETWEEN 3000 AND 3999 and nzbstatus = 1;
 ```
 
 ### TV
