@@ -263,7 +263,7 @@ composer install
 cd /var/www
 composer create-project --no-dev --keep-vcs --prefer-source nzedb/nzedb nZEDb
 ```
-See this page for the latest composer install command.
+See [this page](https://github.com/nZEDb/nZEDb/wiki/Installing-Composer) for the latest composer install command.
 
 As root user:
 
