@@ -249,14 +249,17 @@ Certain directories need to be read/writable to both the nzedb user and apache. 
 As root user:
 * chmod g+rx /var/www/nZEDb
 * usermod -a -G nzedb apache
-* chgrp apache /var/www/nZEDb/resources/nzb
-* chgrp apache /var/www/nZEDb/resources/smarty/templates_c
+
 
 ## Use Composer to install nZEDb PHP dependencies (needs testing)
 * su - nzedb
 * composer install
 * cd /var/www
 * composer create-project --no-dev --keep-vcs nzedb/nzedb
+
+As root user:
+* chgrp apache /var/www/nZEDb/resources/nzb
+* chgrp apache /var/www/nZEDb/resources/smarty/templates_c
 
 ## Create nZEDb Database and grant user access
 This step is optional as the installer can create the database for you. This method below is useful if you have other applications using the same database.
