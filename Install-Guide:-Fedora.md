@@ -4,13 +4,19 @@ The installation example is started using the root user, later changes to a spec
 
 ### Package Installation
 Install development packages (useful for compiling stuff later on)
-* dnf groupinstall "Development Tools" "Development Libraries"
+```
+dnf groupinstall "Development Tools" "Development Libraries"
+```
 
 Install general packages needed by nZEDb.
-* dnf install yasm lame php-pear-MDB2-Driver-mysql php-devel php php-pear php-gd php-mysql php-curl git p7zip php-mbstring php-mcrypt 
+```
+dnf install yasm lame php-pear-MDB2-Driver-mysql php-devel php php-pear php-gd php-mysql php-curl git p7zip php-mbstring php-mcrypt 
+```
 
 Optionally:
-* dnf install php-memcached php-opcache tmux perl-Text-Template
+```
+dnf install php-memcached php-opcache tmux perl-Text-Template
+```
 
 Note: perl-Text-Template is for mysqltuner.
 
@@ -22,7 +28,6 @@ Cython MySQL
 ### Configure PHP
 
 * vi /etc/php.ini
-
 ```
 memory_limit = 1024M   # (1G minimum, 2G if system has RAM)
 post_max_size = 64M    # (used when doing large import/exports)
@@ -39,7 +44,6 @@ http://stackoverflow.com/questions/25044817/zend-opcache-opcache-enable-cli-1-or
 https://github.com/zendtech/ZendOptimizerPlus
 
 * vi /etc/php.d/10-opcache.ini
-
 ```
 opcache.enable_cli=1
 ```
@@ -55,8 +59,10 @@ innodb_file_per_table=1
 max_allowed_packet=128M   # (For dumping large tables)
 ```
 
-* systemctl restart mariadb
-* systemctl enable mariadb
+```
+systemctl restart mariadb
+systemctl enable mariadb
+```
 
 If you're planning to use the "Table Per Group" feature the number of open file limit must be increased.
 * vi /etc/my.cnf.d/mariadb-server.cnf
@@ -95,7 +101,9 @@ LimitNOFILE=24576
 systemctl daemon-reload
 ```
 
-* systemctl restart mariadb
+```
+systemctl restart mariadb
+```
 
 Check the mariadb logs following the final restart. It will throw a warning message if it cannot use the configured number of open files.
 
@@ -137,44 +145,54 @@ Create nZEDb VirtualHost config
   </VirtualHost>
 ```
 
-
-* systemctl restart httpd
-* systemctl enable httpd
+```
+systemctl restart httpd
+systemctl enable httpd
+```
 
 Open up the firewall for http & https ports. Be sure to edit the Permanent Configuration.
 * firewall-config
 
 ### Configure memcached (optional)
-* dnf install memcached    (done above)
-* vi /etc/sysconfig/memcached   (configure as desired)
-* systemctl start memcached
-* systemctl enable memcached
-* echo stats | nc localhost 11211   (test)
+```
+dnf install memcached    (done above)
+vi /etc/sysconfig/memcached   (configure as desired)
+systemctl start memcached
+systemctl enable memcached
+echo stats | nc localhost 11211   (test)
+```
 
 Enable memcache in /var/www/nZEDb/config.php
 
 ### Custom PHP extension for FAST yEnc decodes
 
+Note: Not compatible with php 7.x 
+
 See kevinlekiller's git page: [simple_php_yenc_decode](https://github.com/kevinlekiller/simple_php_yenc_decode)
 
-This extension speeds up yEnc decoding approx 400x. Should you not successfully be able to use this perferred option, yydecode is a good alternative.
+This extension speeds up yEnc decoding approx 400x. Should you not successfully be able to use this perferred option, yydecode is a good alternative. 
 
 As root:
-* dnf install boost-regex boost-devel swig gcc-c++
-* useradd -c nzedb -d /var/www/nZEDb nzedb # for compiling & runtime  
+```
+dnf install boost-regex boost-devel swig gcc-c++
+useradd -c nzedb -d /var/www/nZEDb nzedb # for compiling & runtime  
+```
 
 git clone & compile 
-* git clone https://github.com/kevinlekiller/simple_php_yenc_decode.git
-* cd simple_php_yenc_decode/source
-* swig -php -c++ yenc_decode.i
-* g++ `` `php-config --includes` `` -fpic -c yenc_decode_wrap.cpp
-* g++ -fpic -c yenc_decode.cpp -lboost_regex
-* g++ -shared *.o -o simple_php_yenc_decode.so -lboost_regex
-
+```
+git clone https://github.com/kevinlekiller/simple_php_yenc_decode.git
+cd simple_php_yenc_decode/source
+swig -php -c++ yenc_decode.i
+g++ `` `php-config --includes` `` -fpic -c yenc_decode_wrap.cpp
+g++ -fpic -c yenc_decode.cpp -lboost_regex
+g++ -shared *.o -o simple_php_yenc_decode.so -lboost_regex
+```
 As root:
-* mkdir /usr/lib64/php/extensions
-* cp -p /var/www/nZEDb/simple_php_yenc_decode/source/simple_php_yenc_decode.so  /usr/lib64/php/extensions
-* vi /etc/php.ini    
+```
+mkdir /usr/lib64/php/extensions
+cp -p /var/www/nZEDb/simple_php_yenc_decode/source/simple_php_yenc_decode.so  /usr/lib64/php/extensions
+vi /etc/php.ini    
+```
 
 and add..
 
@@ -183,10 +201,13 @@ and add..
 after the extension_dir lines
 
 ### Install php-opcache stats page (optional)
-Best to install this after initial nZEDb install.
-* cd /var/www/nZEDb/www/admin
-* wget https://raw.github.com/rlerdorf/opcache-status/master/opcache.php
-* later browse to http://your-site/admin/opcache.php
+Best to install this after initial nZEDb installation.
+```
+cd /var/www/nZEDb/www/admin
+wget https://raw.github.com/rlerdorf/opcache-status/master/opcache.php
+```
+
+* then browse to http://your-site/admin/opcache.php
 
 
 ## Post-Processing extras (optional, strongly recommended)
