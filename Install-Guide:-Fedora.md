@@ -189,13 +189,13 @@ Best to install this after initial nZEDb install.
 * later browse to http://your-site/admin/opcache.php
 
 
-## Post-Processing extras (optional)
+## Post-Processing extras (optional, strongly recommended)
 
 ### unrar
 Download latest tarball from rarlab http://www.rarlab.com/download.htm
 
-* wget http://www.rarlab.com/rar/rarlinux-x64-5.1.0.tar.gz
-* tar -xzf rarlinux-x64-5.1.0.tar.gz 
+* wget http://www.rarlab.com/rar/rarlinux-x64-5.4.0.tar.gz
+* tar -xzf rarlinux-x64-5.4.0.tar.gz 
 * cd rar
 * sudo cp -p unrar /usr/local/bin/
 
@@ -221,13 +221,16 @@ Second option is to download the latest tarball from http://ffmpeg.org or the st
 
 ### mediainfo
 
-Get latest version from https://mediaarea.net
-* wget http://mediaarea.net/download/binary/libzen0/0.4.29/libzen0-0.4.29-1.x86_64.Fedora_19.rpm
-* wget http://mediaarea.net/download/binary/libmediainfo0/0.7.64/libmediainfo0-0.7.64-1.x86_64.Fedora_19.rpm
-* wget http://mediaarea.net/download/binary/mediainfo/0.7.64/mediainfo-0.7.64-1.x86_64.Fedora_19.rpm
-* rpm -ivh libmediainfo0-0.7.64-1.x86_64.Fedora_19.rpm libzen0-0.4.29-1.x86_64.Fedora_19.rpm mediainfo-0.7.64-1.x86_64.Fedora_19.rpm
+The version maintained in the standard fedora repo is normally fine.
+* dnf install mediainfo
 
-## Sphinx Search (optional)
+Alternatively, for the very latest version see https://mediaarea.net  e.g.
+* wget https://mediaarea.net/download/binary/mediainfo/0.7.89/mediainfo-0.7.89.x86_64.Fedora_24.rpm
+* wget https://mediaarea.net/download/binary/libmediainfo0/0.7.89/libmediainfo-0.7.89.x86_64.Fedora_24.rpm
+* wget https://mediaarea.net/download/binary/libzen0/0.4.33/libzen-0.4.33.x86_64.Fedora_24.rpm
+* rpm -ivh mediainfo-0.7.89.x86_64.Fedora_24.rpm libmediainfo-0.7.89.x86_64.Fedora_24.rpm libzen-0.4.33.x86_64.Fedora_24.rpm
+
+## Sphinx Search (optional, recommended this only be installed later)
 
 * yum install sphinx
 
