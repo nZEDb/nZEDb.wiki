@@ -214,11 +214,12 @@ wget https://raw.github.com/rlerdorf/opcache-status/master/opcache.php
 
 ### unrar
 Download latest tarball from rarlab http://www.rarlab.com/download.htm
-
-* wget http://www.rarlab.com/rar/rarlinux-x64-5.4.0.tar.gz
-* tar -xzf rarlinux-x64-5.4.0.tar.gz 
-* cd rar
-* sudo cp -p unrar /usr/local/bin/
+```
+wget http://www.rarlab.com/rar/rarlinux-x64-5.4.0.tar.gz
+tar -xzf rarlinux-x64-5.4.0.tar.gz 
+cd rar
+sudo cp -p unrar /usr/local/bin/
+```
 
 Once nZEDB is up & running you point to this unrar version in Site -> Edit
 
@@ -227,30 +228,36 @@ Once nZEDB is up & running you point to this unrar version in Site -> Edit
 It's better to use the latest version possible. Here two options below:
 
 Easiest option with automatic updates
-* dnf config-manager --add-repo=http://negativo17.org/repos/fedora-handbrake.repo
-* dnf install ffmpeg
+```
+dnf config-manager --add-repo=http://negativo17.org/repos/fedora-handbrake.repo
+dnf install ffmpeg
+```
 
 Second option is to download the latest tarball from http://ffmpeg.org or the static build here: http://johnvansickle.com/ffmpeg/
-
-* wget http://ffmpeg.org/releases/ffmpeg-2.0.1.tar.bz2
-* bunzip2 ffmpeg-2.0.1.tar.bz2
-* tar -xf ffmpeg-2.0.1.tar
-* cd ffmpeg-2.0.1
-* ./configure
-* make -j4     (j optional)
-* make install
+```
+wget http://ffmpeg.org/releases/ffmpeg-2.0.1.tar.bz2
+bunzip2 ffmpeg-2.0.1.tar.bz2
+tar -xf ffmpeg-2.0.1.tar
+cd ffmpeg-2.0.1
+./configure
+make -j4  #   (j optional)
+make install
+```
 
 ### mediainfo
 
 The version maintained in the standard fedora repo is normally fine.
-* dnf install mediainfo
+```
+dnf install mediainfo
+```
 
 Alternatively, for the very latest version see https://mediaarea.net  e.g.
-* wget https://mediaarea.net/download/binary/mediainfo/0.7.89/mediainfo-0.7.89.x86_64.Fedora_24.rpm
-* wget https://mediaarea.net/download/binary/libmediainfo0/0.7.89/libmediainfo-0.7.89.x86_64.Fedora_24.rpm
-* wget https://mediaarea.net/download/binary/libzen0/0.4.33/libzen-0.4.33.x86_64.Fedora_24.rpm
-* rpm -ivh mediainfo-0.7.89.x86_64.Fedora_24.rpm libmediainfo-0.7.89.x86_64.Fedora_24.rpm libzen-0.4.33.x86_64.Fedora_24.rpm
-
+```
+wget https://mediaarea.net/download/binary/mediainfo/0.7.89/mediainfo-0.7.89.x86_64.Fedora_24.rpm
+wget https://mediaarea.net/download/binary/libmediainfo0/0.7.89/libmediainfo-0.7.89.x86_64.Fedora_24.rpm
+wget https://mediaarea.net/download/binary/libzen0/0.4.33/libzen-0.4.33.x86_64.Fedora_24.rpm
+rpm -ivh mediainfo-0.7.89.x86_64.Fedora_24.rpm libmediainfo-0.7.89.x86_64.Fedora_24.rpm libzen-0.4.33.x86_64.Fedora_24.rpm
+```
 ## Sphinx Search (optional, recommended this only be installed later)
 
 * yum install sphinx
@@ -266,15 +273,18 @@ Refer to the separate sphinx directory (misc/sphinxsearch) for further installat
 
 ## Create nzedb user-id & install composer
 It is strongly recommended that you run nZEDb as a non-root user.
-* useradd -c nzedb -d /var/www/nZEDb nzedb
-* dnf install composer
+```
+useradd -c nzedb -d /var/www/nZEDb nzedb
+dnf install composer
+```
 
 Certain directories need to be read/writable to both the nzedb user and apache. One way is to make these directories world writeable. For this see the other install guides. Alternatively you can open the home directory of the nzedb user to group members and add the apache user to the nzedb group.
 
 As root user:
-* chmod g+rx /var/www/nZEDb
-* usermod -a -G nzedb apache
-
+```
+chmod g+rx /var/www/nZEDb
+usermod -a -G nzedb apache
+```
 
 ## Use Composer to install nZEDb PHP dependencies
 
@@ -284,7 +294,7 @@ composer install
 cd /var/www
 composer create-project --no-dev --keep-vcs --prefer-source nzedb/nzedb nZEDb
 ```
-See [this page](https://github.com/nZEDb/nZEDb/wiki/Installing-Composer) for the latest composer install command.
+**Note**, see [this page](https://github.com/nZEDb/nZEDb/wiki/Installing-Composer) for the latest composer install command.
 
 As root user:
 
