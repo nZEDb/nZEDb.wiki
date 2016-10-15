@@ -183,6 +183,7 @@ and add..
 after the extension_dir lines
 
 ### Install php-opcache stats page (optional)
+Best to install this after initial nZEDb install.
 * cd /var/www/nZEDb/www/admin
 * wget https://raw.github.com/rlerdorf/opcache-status/master/opcache.php
 * later browse to http://your-site/admin/opcache.php
