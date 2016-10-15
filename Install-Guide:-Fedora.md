@@ -255,15 +255,22 @@ As root user:
 * usermod -a -G nzedb apache
 
 
-## Use Composer to install nZEDb PHP dependencies (needs testing)
-* su - nzedb
-* composer install
-* cd /var/www
-* composer create-project --no-dev --keep-vcs nzedb/nzedb
+## Use Composer to install nZEDb PHP dependencies
+
+```
+su - nzedb
+composer install
+cd /var/www
+composer create-project --no-dev --keep-vcs --prefer-source nzedb/nzedb nZEDb
+```
+See this page for the latest composer install command.
 
 As root user:
-* chgrp apache /var/www/nZEDb/resources/nzb
-* chgrp apache /var/www/nZEDb/resources/smarty/templates_c
+
+```
+chgrp apache /var/www/nZEDb/resources/nzb
+chgrp apache /var/www/nZEDb/resources/smarty/templates_c
+```
 
 ## Create nZEDb Database and grant user access
 This step is optional as the installer can create the database for you. This method below is useful if you have other applications using the same database.
