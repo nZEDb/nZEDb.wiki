@@ -258,7 +258,7 @@ wget https://mediaarea.net/download/binary/libmediainfo0/0.7.89/libmediainfo-0.7
 wget https://mediaarea.net/download/binary/libzen0/0.4.33/libzen-0.4.33.x86_64.Fedora_24.rpm
 rpm -ivh mediainfo-0.7.89.x86_64.Fedora_24.rpm libmediainfo-0.7.89.x86_64.Fedora_24.rpm libzen-0.4.33.x86_64.Fedora_24.rpm
 ```
-## Sphinx Search (optional, recommended this only be installed later)
+## Sphinx Search (optional, recommended this be installed later)
 
 * yum install sphinx
 
