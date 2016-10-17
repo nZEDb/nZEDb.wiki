@@ -290,17 +290,17 @@ usermod -a -G nzedb apache
 
 ```
 su - nzedb
-composer install
-cd /var/www
-composer create-project --no-dev --keep-vcs --prefer-source nzedb/nzedb nZEDb
+cd /var/www  # Note: The nzedb userid will need write access to /var/www
+composer create-project --no-dev --keep-vcs --prefer-source nzedb/nzedb nZEDb   # Takes some time!
 ```
-**Note**, see [this page](https://github.com/nZEDb/nZEDb/wiki/Installing-Composer) for the latest composer install command.
-
-As root user:
+**Note**, see [this page](http://nzedb.readthedocs.io/en/master/ubuntu.html) for the latest composer install commands.
 
 ```
-chgrp apache /var/www/nZEDb/resources/nzb
-chgrp apache /var/www/nZEDb/resources/smarty/templates_c
+sudo chmod -R 755 /var/www/nZEDb/app/libraries
+sudo chmod -R 755 /var/www/nZEDb/libraries
+sudo chgrp apache /var/www/nZEDb/resources/nzb
+sudo chgrp apache /var/www/nZEDb/resources/smarty/templates_c
+
 ```
 
 ## Create nZEDb Database and grant user access
@@ -311,7 +311,7 @@ mysql -u root -p    (Default is no password)
 create database nzedb;
 use nzedb;
 grant all privileges on nzedb.* to nzedb@'localhost' identified by 'YourPasswordHere';
-grant all privileges on nzedb.* to nzedb@'127.0.0.1' identified by 'YourPasswordHere';
+grant all privileges on nzedb.* to nzedb@'127.0.0.1' identified by 'YourPasswordHere';  # just in case
 GRANT FILE on *.* to nzedb@'localhost';     #  (used when loading tables from system files)
 GRANT RELOAD on *.* to nzedb@'localhost';   #  (used when optimising DB)
 flush privileges;
