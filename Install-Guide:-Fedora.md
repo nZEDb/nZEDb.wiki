@@ -175,7 +175,6 @@ This extension speeds up yEnc decoding approx 400x. Should you not successfully 
 As root:
 ```
 dnf install boost-regex boost-devel swig gcc-c++
-useradd -c nzedb nzedb # for compiling & runtime  
 ```
 
 git clone & compile 
@@ -274,7 +273,7 @@ Refer to the separate sphinx directory (misc/sphinxsearch) for further installat
 ## Create nzedb user-id & install composer
 It is strongly recommended that you run nZEDb as a non-root user.
 ```
-useradd -c nzedb -d /var/www/nZEDb nzedb
+useradd -c nzedb nzedb
 dnf install composer
 ```
 
@@ -282,8 +281,10 @@ Certain directories need to be read/writable to both the nzedb user and apache. 
 
 As root user:
 ```
-chmod g+rx /var/www/nZEDb
 usermod -a -G nzedb apache
+cd /var
+chgrp nzedb www  # Temp group write access for composer install
+chmod g+w www
 ```
 
 ## Use Composer to install nZEDb PHP dependencies
