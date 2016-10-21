@@ -8,7 +8,6 @@ Do **one** of the following:
 
   If you will **not** be working on the code (most people), run this command:
 
-
 `  git clone https://github.com/nZEDb/nZEDb.git`
 
  This will download the latest **stable** branch of the project.
@@ -16,8 +15,6 @@ Do **one** of the following:
 **or**
 
  If you **will** be working on the code, see the wiki page on Contributing_ Code for instructions on forking the repository and cloning locally.
-
-.. sectnum::
 
 **Install dependencies**
 
