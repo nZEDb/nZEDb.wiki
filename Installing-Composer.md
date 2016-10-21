@@ -8,9 +8,8 @@ Do **one** of the following:
 
   If you will **not** be working on the code (most people), run this command:
 
- .. code:: bash
 
-  git clone https://github.com/nZEDb/nZEDb.git
+`  git clone https://github.com/nZEDb/nZEDb.git`
 
  This will download the latest **stable** branch of the project.
 
@@ -24,8 +23,6 @@ Do **one** of the following:
 
  Either way you will need to run:
 
-  .. code:: bash
-
-   composer install --prefer-source
+`   composer install --prefer-source`
 
  to have all the 3rd. party libraries installed.
