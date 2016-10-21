@@ -1,12 +1,3 @@
-Now it is time to [install Composer](https://getcomposer.org/doc/00-intro.md#downloading-the-composer-executable "Composer web site").  
-We recommend the global method, as we do not provide the composer.phar file in our repo.  
- 	**NOTE** Commands below assume you followed the getComposer site's instructions and renamed composer.phar to composer.
-
-.. _Composer: https://getcomposer.org/doc/00-intro.md#globally
-.. _Contributing: https://github.com/nZEDb/nZEDb/wiki/Contributing-Code-For-Beginners-to-Git(hub)
-
-.. sectnum::
-
 **Install Composer**
 
 Now it is time to install Composer_.  We **strongly** recommend the global method, as we do not provide the composer.phar file in our repo.
