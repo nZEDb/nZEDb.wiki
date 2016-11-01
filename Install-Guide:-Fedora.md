@@ -1,4 +1,4 @@
-A quick install guide for Fedora and similar distros. This document was prepared using Fedora 24 with Apache & MariaDB. It describes installing under a separately mounted filesystem in this case called /var/www. As nZEDb can generate a heavy I/O load it's generally a good idea to have it on dedicated disk(s).
+A quick install guide for Fedora and similar distros. This document was prepared using Fedora 24 with Apache & MariaDB. 
 
 The installation example is started using the root user, later changes to a specific nzedb user.
 
@@ -10,7 +10,7 @@ dnf groupinstall "Development Tools" "Development Libraries"
 
 Install general packages needed by nZEDb.
 ```
-dnf install yasm lame php-pear-MDB2-Driver-mysql php-devel php php-pear php-gd php-mysql php-curl git p7zip php-mbstring php-mcrypt 
+dnf install yasm lame php-pear-MDB2-Driver-mysql php-devel php php-pear php-gd php-mysql php-curl git p7zip php-mbstring php-mcrypt php-pecl-imagick
 ```
 
 Optionally:
