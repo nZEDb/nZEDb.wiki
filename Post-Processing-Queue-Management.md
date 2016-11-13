@@ -1,11 +1,11 @@
 Post-Processing attempts up to 6 times for each release, prioritising new releases over the ones it has tried previously. Should there be many thousands queued for post-processing it may appear that the releases are not being processed, however this is seldom the case.
 
-Note: Some of this SQL may be out of date. Use with care.
+Note: Some of this SQL below may be out of date. Use with care.
 
-This SQL query provides a simple overview:
+This SQL query provides the total number of releases needing post-processing:
 
 ```
-SELECT passwordstatus, count(*) FROM releases WHERE haspreview = -1 GROUP BY passwordstatus;
+SELECT passwordstatus, count(*) FROM releases r LEFT JOIN categories c ON c.id = r.categories_id WHERE r.passwordstatus BETWEEN -6 AND -1 AND r.haspreview = -1 AND c.disablepreview = 0 GROUP BY r.passwordstatus;
 ```
 
 
