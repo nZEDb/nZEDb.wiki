@@ -2,7 +2,7 @@ Post-Processing attempts up to 6 times for each release, prioritising new releas
 
 Note: Some of this SQL below may be out of date. Use with care.
 
-This SQL query provides the total number of releases needing post-processing:
+This query provides the total number of releases needing post-processing:
 
 ```
 SELECT passwordstatus, count(*) FROM releases r LEFT JOIN categories c ON c.id = r.categories_id WHERE r.passwordstatus BETWEEN -6 AND -1 AND r.haspreview = -1 AND c.disablepreview = 0 GROUP BY r.passwordstatus;
@@ -39,17 +39,17 @@ _Clear Queued_
 ### Audio
 _Count Queued_
 ```
-> select count(*) from releases WHERE musicinfoID IS NULL and nzbstatus = 1 and categoryID BETWEEN 3000 AND 3999;
+> select count(*) from releases WHERE musicinfo_ID IS NULL and nzbstatus = 1 and categories_ID BETWEEN 3000 AND 3999;
 ```
 
 _Find Queued_
 ```
-> select ID,musicinfoID,name from releases WHERE musicinfoID IS NULL and nzbstatus = 1 and categoryID BETWEEN 3000 AND 3999;
+> select ID,musicinfo_ID,name from releases WHERE musicinfo_ID IS NULL and nzbstatus = 1 and categories_ID BETWEEN 3000 AND 3999;
 ```
 
 _Clear Queued_
 ```
-> update releases set musicinfoID = '-2' where musicinfoID IS NULL and nzbstatus = 1 and categoryID BETWEEN 3000 AND 3999;
+> update releases set musicinfo_ID = '-2' where musicinfo_ID IS NULL and nzbstatus = 1 and categories_ID BETWEEN 3000 AND 3999;
 ```
 
 ### TV
@@ -65,23 +65,23 @@ const FAILED_PARSE   = -100; // Failed Parsing
 ```
 _Count Queued_
 ```
-> SELECT COUNT(*) FROM releases WHERE nzbstatus = 1 AND categoryid BETWEEN 5000 AND 5999 AND categoryid != 5070 AND videos_id = 0 AND tv_episodes_id BETWEEN -3 AND 0 AND size > 1048576;
+> SELECT COUNT(*) FROM releases WHERE nzbstatus = 1 AND categories_id BETWEEN 5000 AND 5999 AND categories_id != 5070 AND videos_id = 0 AND tv_episodes_id BETWEEN -3 AND 0 AND size > 1048576;
 ```
 
 _Find Queued_
 ```
-> SELECT id, passwordstatus, name from releases WHERE nzbstatus = 1 AND categoryid BETWEEN 5000 AND 5999 AND categoryid != 5070 AND videos_id = 0 AND tv_episodes_id BETWEEN -3 AND 0 AND size > 1048576;
+> SELECT id, passwordstatus, name from releases WHERE nzbstatus = 1 AND categories_id BETWEEN 5000 AND 5999 AND categories_id != 5070 AND videos_id = 0 AND tv_episodes_id BETWEEN -3 AND 0 AND size > 1048576;
 ```
 
 ### Movies
 _Count Queued_
 ```
-> select count(*) FROM releases WHERE imdbID IS NULL and categoryID BETWEEN 2000 AND 2999 AND nzbstatus = 1;
+> select count(*) FROM releases WHERE imdbID IS NULL and categories_ID BETWEEN 2000 AND 2999 AND nzbstatus = 1;
 ```
 
 _Find Queued_
 ```
-> select id,passwordstatus,name FROM releases WHERE imdbID IS NULL and categoryID BETWEEN 2000 AND 2999 AND nzbstatus = 1;
+> select id,passwordstatus,name FROM releases WHERE imdbID IS NULL and categories_ID BETWEEN 2000 AND 2999 AND nzbstatus = 1;
 ```
 
 _Set imdbID_
@@ -91,7 +91,7 @@ _Set imdbID_
 
 _Reset for re-postprocessing_
 ```
-> update releases set imdbID = NULL WHERE imdbID = 0 and categoryID BETWEEN 2000 AND 2999; 
+> update releases set imdbID = NULL WHERE imdbID = 0 and categories_ID BETWEEN 2000 AND 2999; 
 ```
 
 ### Misc (Additional)
@@ -99,21 +99,21 @@ This is the sum of PC(4000), Pron(6000) and Misc(7000).
 
 _Count Queued_
 ```
-> SELECT count(*) FROM releases r left join category c on c.ID = r.categoryID where (r.passwordstatus between -6 and -1) and (r.haspreview = -1 and c.disablepreview = 0);
+> SELECT count(*) FROM releases r left join category c on c.ID = r.categories_ID where (r.passwordstatus between -6 and -1) and (r.haspreview = -1 and c.disablepreview = 0);
 ```
 _Find Queued_
 ```
-> SELECT r.ID,r.passwordstatus,adddate,name FROM releases r left join category c on c.ID = r.categoryID where (r.passwordstatus between -6 and -1) and (r.haspreview = -1 and c.disablepreview = 0);
+> SELECT r.ID,r.passwordstatus,adddate,name FROM releases r left join category c on c.ID = r.categories_ID where (r.passwordstatus between -6 and -1) and (r.haspreview = -1 and c.disablepreview = 0);
 ```
 
 _Clear Queued_
 ```
-> update releases r left join category c on c.ID = r.categoryID set passwordstatus = 0 where (r.passwordstatus between -6 and -1) and (r.haspreview = -1 and c.disablepreview = 0);
+> update releases r left join category c on c.ID = r.categories_ID set passwordstatus = 0 where (r.passwordstatus between -6 and -1) and (r.haspreview = -1 and c.disablepreview = 0);
 ```
 
 
 ### Console
 _Count Queued_
 ```
-> SELECT COUNT(*) FROM releases WHERE nzbstatus = 1 AND categoryid BETWEEN 1000 AND 1999 AND consoleinfoid IS NULL;
+> SELECT COUNT(*) FROM releases WHERE nzbstatus = 1 AND categories_id BETWEEN 1000 AND 1999 AND consoleinfo_id IS NULL;
 ```
