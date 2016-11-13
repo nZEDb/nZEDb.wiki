@@ -24,7 +24,7 @@ const NFO_FOUND  =  1; // Release has an NFO.
 
 _Count Queued_
 ```
-> SELECT nfostatus,COUNT(*) FROM releases WHERE nfostatus between -8 and -1 group by nfostatus;
+> SELECT nfostatus,COUNT(*) FROM releases WHERE nzbstatus = 1 AND nfostatus between -8 and -1 group by nfostatus;
 ```
  
 _Find Queued_
