@@ -26,19 +26,6 @@ Checkout as-is, commit Unix-style line endings
 
 * You should now reboot your server to allow windows to recognize your Environment Variable changes.  
 
-* You will need to install the "Imagick" extension, to do so, 
-   1) Download and install Imagick, using the defaults
-> http://www.imagemagick.org/script/binary-releases.php#windows
-   2) Find the  (c:\xampp\php\ext)
-> https://pecl.php.net/package/imagick/3.4.3RC1/windows
-   3) Edit php.ini file and add new extension (c:\xampp\php\php.ini)
-> extension=php_imagick.dll
-   4) Save ini file and restart Apache (if necessary, restart Windows)
-   5) Start Apache and
-   6) Run the following
-> php -m | grep imagick
-   7) Assuming it comes back without errors, you should be set
-
 * Type `which git` , if you get the file location of git.exe, then you can continue, if not, you messed up either installing git or gnuwin32 or setting the PATH variable and you have to redo the above steps.
 
 * Now you will install nZEDb with Composer using 1 of the 2 options.  First, make sure you are in “C:\xampp\htdocs” and that no 
