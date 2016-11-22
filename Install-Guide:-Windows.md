@@ -1,6 +1,6 @@
 Although windows is not offically supported, you can run it under the XAMMP stack. However you will not be able to utilize the tmux scripts.  
 
-* Download XAMPP from https://www.apachefriends.org/download.html and install to "C:\xampp\"  
+* Download XAMPP (look for PHP 5.6.x) from https://www.apachefriends.org/download.html and install to "C:\xampp\"  
 
 * Edit "C:\xampp\apache\conf\httpd.conf" and change DocumentRoot "/xampp/htdocs/" to DocumentRoot "/xampp/htdocs/nZEDb/www/" and change `<Directory "C:/xampp/htdocs">` to `<Directory "C:/xampp/htdocs/nZEDb/www">`   
 
