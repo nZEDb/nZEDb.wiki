@@ -1,6 +1,8 @@
 New nZEDb users should install the stable 0.x branch. The development branch is for experienced users who intend to contribute source updates. 
 
-Our 'official' installation is currently Ubuntu 14.04 server and is very strongly recommended for new users without decent experience on other platforms. If you choose to follow one of the other guides, please realise we are unable to provide support, as they are provided by other users like yourself.
+**Official Install Documentation: http://nzedb.readthedocs.io/**
+
+Our 'official' installation guide is currently written for Ubuntu 16.04 server (linked above) and is very strongly recommended for new users without decent experience on other platforms. If you choose to follow one of the other guides below for a specific OS, please realise we are unable to provide support, as they are provided by other users like yourself.
 
 ## Install Guides
 
