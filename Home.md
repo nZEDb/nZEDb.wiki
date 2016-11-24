@@ -2,7 +2,7 @@
 
 nZEDb is a fork of newznab plus: https://github.com/anth0/nnplus
 
-Official Documentation: http://nzedb.readthedocs.io/
+**Official Install Documentation: http://nzedb.readthedocs.io/**
 
 Chat:  [irc.synirc.net #nZEDb](http://forums.nzedb.com/index.php?action=chat)
 
