@@ -1,7 +1,5 @@
 ![nZEDb logo](https://raw.githubusercontent.com/nZEDb/nZEDb/0.x/www/themes/shared/img/logo.png)
 
-nZEDb is a fork of newznab plus: https://github.com/anth0/nnplus
-
 **Official Install Documentation: http://nzedb.readthedocs.io/**
 
 Chat:  [irc.synirc.net #nZEDb](http://forums.nzedb.com/index.php?action=chat)
@@ -36,3 +34,5 @@ Forums: [forums.nzedb.com](http://forums.nzedb.com)
 * [Common Errors](https://github.com/nZEDb/nZEDb/wiki/Common-Errors)
 * [To-Do List](https://github.com/nZEDb/nZEDb/wiki/ToDo-List---Things-that-need-to-get-done)
 * [Contributing Code](https://github.com/nZEDb/nZEDb/wiki/Contributing-Code-For-Beginners-to-Git(hub))
+
+nZEDb is a fork of newznab plus: https://github.com/anth0/nnplus
