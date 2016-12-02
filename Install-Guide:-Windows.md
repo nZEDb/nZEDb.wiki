@@ -1,16 +1,18 @@
-Although windows is not offically supported, you can run it under the XAMMP stack. However you will not be able to utilize the tmux scripts.  
+Although windows is not offically supported, you can run it under the WAMP stack. However you will not be able to utilize the tmux scripts.  Please note that you will need to install 32-bit/x86 versions of everything to get it working properly, regardless of your OS version.
 
-* Download XAMPP (look for PHP 5.6.x) from https://www.apachefriends.org/download.html and install to "C:\xampp\"  
+* Download WAMP (look for 32-bit even if you have a 64-bit OS) http://www.wampserver.com/en/ and install to "C:\wamp\", make sure you install the Microsoft compiler from the link they give you.
 
-* Edit "C:\xampp\apache\conf\httpd.conf" and change DocumentRoot "/xampp/htdocs/" to DocumentRoot "/xampp/htdocs/nZEDb/www/" and change `<Directory "C:/xampp/htdocs">` to `<Directory "C:/xampp/htdocs/nZEDb/www">`   
+* Download the latest x86, Q16*DLL version of ImageMagick from http://www.imagemagick.org/script/binary-releases.php#windows, and install into "C:\ImageMagick" checking "Install Legacy Utilites" as well as "add to path" (nothing else is needed).  Add a new System Variable "MAGICK_HOME" with the path of "C:\ImageMagick\modules\coders".  Also copy all the files from "C:\ImageMagick\modules\coders" and "C:\ImageMagick\modules\filters" to "C:\wamp\bin\apache\apache2.4.23\bin".
 
-* Edit "C:\xampp\php\php.ini" , change `max_execution_time = 30` to `max_execution_time = 120` , `memory_limit = 128M` to `memory_limit = 1024M` , `date.timezone` to your local one listed here: http://php.net/manual/en/timezones.php example : `date.timezone=America/New_York` , remove the ; in front of `extension=php_fileinfo.dll`, remove the ; in from of `extension=php_sockets.dll`
+* Download the latest TS (Thread Safe) version of http://www.peewit.fr/imagick/, that matches your PHP version (in my case 5.6).  Extract the folder and move "php_imagick.dll" to "C:\wamp\bin\php\php5.6.25\ext".
 
-* Open "C:\xampp\passwords.txt" and review default XAMPP passwords.  
+* Edit "C:\wamp\bin\apache\apache2.4.23\conf" and add 'SetEnv MAGICK_HOME "C:/ImageMagick/modules/coders/"`to the very end of the file.
 
-* Edit "C:\xampp\mysql\bin\my.ini" , add `local_infile = 1` to the `[mysqld]` section, change `max_allowed_packet` to 16M , change `key_buffer` to 256M , add `group_concat_max_len = 8192` to the `[mysqld]` section.  
+* Edit "C:\wamp\bin\apache\apache2.4.23\bin\php.ini" , change `memory_limit = 128M` to `memory_limit = 1024M` , `date.timezone` to your local one listed here: http://php.net/manual/en/timezones.php example : `date.timezone=America/Chicago` , and add "extension=php_imagick.dll" under the extensions area.
 
-* Run XAMPP Control Panel and start Apache and MySQL.  
+* Edit "C:\wamp\bin\mysql\mysql5.7.14\" , add `local_infile = 1` and `group_concat_max_len = 8192` to the `[wampmysqld]` section and under [wampmysqld] change `key_buffer_size` to 256M.
+
+* Run WAMP
 
 * Download Git for Windows from http://git-scm.com/download/win and install it.  
 IMPORTANT: PICK THIS OPTION WHILE INSTALLING GIT OR THE INSTALL OF nZEDb WILL FAIL (you have been warned) : 
