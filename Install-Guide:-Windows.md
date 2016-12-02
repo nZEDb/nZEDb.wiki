@@ -6,13 +6,15 @@ Although windows is not offically supported, you can run it under the WAMP stack
 
 * Download the latest TS (Thread Safe) version of http://www.peewit.fr/imagick/, that matches your PHP version (in my case 5.6).  Extract the folder and move "php_imagick.dll" to "C:\wamp\bin\php\php5.6.25\ext".
 
+* Reboot to make sure that the new variable and path updates take effect.  If everything worked as planned, from a command line you should be able to run "convert" and if you get a list of all the ImageMagick flags, you are set, if not, re-check your set-up, as you will have issues later on.
+
 * Edit "C:\wamp\bin\apache\apache2.4.23\conf" and add 'SetEnv MAGICK_HOME "C:/ImageMagick/modules/coders/"`to the very end of the file.
 
 * Edit "C:\wamp\bin\apache\apache2.4.23\bin\php.ini" , change `memory_limit = 128M` to `memory_limit = 1024M` , `date.timezone` to your local one listed here: http://php.net/manual/en/timezones.php example : `date.timezone=America/Chicago` , and add "extension=php_imagick.dll" under the extensions area.
 
 * Edit "C:\wamp\bin\mysql\mysql5.7.14\" , add `local_infile = 1` and `group_concat_max_len = 8192` to the `[wampmysqld]` section and under [wampmysqld] change `key_buffer_size` to 256M.
 
-* Run WAMP
+* Run WAMP, and go to "http://localhost/?phpinfo=1".  Find on that page "imagick", as you should see it as a section header with the path, and related info below it.  If not, recheck your set-up, as this is required when you use composer to grab the code for nZEDb.
 
 * Download Git for Windows from http://git-scm.com/download/win and install it.  
 IMPORTANT: PICK THIS OPTION WHILE INSTALLING GIT OR THE INSTALL OF nZEDb WILL FAIL (you have been warned) : 
@@ -30,7 +32,9 @@ Checkout as-is, commit Unix-style line endings
 
 * Type `which git` , if you get the file location of git.exe, then you can continue, if not, you messed up either installing git or gnuwin32 or setting the PATH variable and you have to redo the above steps.
 
-* Now you will install nZEDb with Composer using 1 of the 2 options.  First, make sure you are in “C:\xampp\htdocs” and that no 
+* Before performing the install, you should create an entry in the Apache VirtualHost file. Go to http://localhost/ (the WAMP manager page) and click "Add a VirtualHost" under "Tools".  Under name, I use "www.nz.com" (and I add this to my windows host file) and under absolute path I add "d:/www/nZEDB/www/", so replace this with your location of choice.
+
+* Now you will install nZEDb with Composer using 1 of the 2 options.  First, make sure you are in “d:\www\” (or wherever you set your vhost to) and that it is an empty directory.
 
 Either:  
   1) If you will not be working on the code (most people), run this command:  
@@ -45,7 +49,7 @@ or:
 ```
 This installs the **_development_** branch at the latest commit.
 
-* Create a file here: "C:\xampp\htdocs\nZEDb\nzedb-update.bat" , Add the text below, change the path to git based on where you installed it. Run this file in the future to update to the latest git version of nZEDb.  
+* Create a file here: "d:\www\nZEDb\nzedb-update.bat" , Add the text below, change the path to git based on where you installed it. Run this file in the future to update to the latest git version of nZEDb.  
 
 For 64-bit Install of Git
 ```
@@ -63,12 +67,12 @@ For 32-bit Install of Git
 pause  
 ```
 
-* Open your browser and visit http://localhost/, follow on screen setup prompts.  
+* Open your browser and visit "http://www.nz.com/" (or whatever you have in your vhosts file), follow on screen setup prompts.  
 
 * Download and install extras like http://www.rarlab.com/download.htm for password detection, http://ffmpeg.zeranoe.com/builds/ & http://mediainfo.sourceforge.net/en/Download/Windows for post processing.  
 
 * After the install, you need to go in the admin, site edit section and add the magic file path (magic.dll which comes with gnuwin32, it's somewhere in c:\GetGnuWin32\gnuwin32) you need to put the whole location to the file, ie c:\example\magic.dll YOU MUST DO THIS OR THE SCRIPTS WILL CRASH.
 
-* To get covers working, you need to add an alias in apache to where you set the covers during the installation, by default it would be c:\xampp\htdocs\nZEDb\resources\covers\ you can read a guide here http://willi.am/blog/2011/02/24/creating-xampp-alias-directories/ to find out how to add an alias for xampp.
+* To get covers working, you need to add an alias in apache to where you set the covers during the installation, by default it would be d:\www\nZEDb\resources\covers\ you can read a guide here http://willi.am/blog/2011/02/24/creating-xampp-alias-directories/ to find out how to add an alias for wamp.
 
-From there the work is just getting started but this will give you a working nZEDb site running under XAMPP on Windows. How you fine tune your site is up to you.
+From there the work is just getting started but this will give you a working nZEDb site running under WAMP on Windows. How you fine tune your site is up to you.
