@@ -10,7 +10,7 @@ Although windows is not offically supported, you can run it under the WAMP stack
 
 * Edit "C:\wamp\bin\apache\apache2.4.23\conf" and add 'SetEnv MAGICK_HOME "C:/ImageMagick/modules/coders/"`to the very end of the file.
 
-* Edit "C:\wamp\bin\apache\apache2.4.23\bin\php.ini" , change `memory_limit = 128M` to `memory_limit = 1024M` , `date.timezone` to your local one listed here: http://php.net/manual/en/timezones.php example : `date.timezone=America/Chicago` , and add "extension=php_imagick.dll" under the extensions area.
+* Edit "C:\wamp\bin\apache\apache2.4.23\bin\php.ini" , change `memory_limit = 128M` to `memory_limit = 1024M` , `date.timezone` to your local one listed here: http://php.net/manual/en/timezones.php example : `date.timezone=America/Chicago` , and add `extension=php_imagick.dll` under the extensions area.
 
 * Edit "C:\wamp\bin\mysql\mysql5.7.14\" , add `local_infile = 1` and `group_concat_max_len = 8192` to the `[wampmysqld]` section and under [wampmysqld] change `key_buffer_size` to 256M.
 
