@@ -1,6 +1,6 @@
 Post-Processing attempts up to 6 times for each release, prioritising new releases over the ones it has tried previously. Should there be many thousands queued for post-processing it may appear that the releases are not being processed, however this is seldom the case.
 
-Note: Some of this SQL below may be out of date. Use with care.
+**Note: Some of the queries below ARE out of date.** e.g. When min/max size to post-process are non-zero. They remain here as examples.
 
 This query provides the total number of releases needing post-processing:
 
