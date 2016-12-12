@@ -5,22 +5,25 @@ Although windows is not offically supported, you can run it under the XAMPP stac
 * Edit C:\xampp\apache\conf\httpd.conf and add 'SetEnv MAGICK_HOME "C:/ImageMagick/modules/coders/"`to the very end of the file.
 
 * Edit C:\xampp\apache\conf\extra\httpd-vhosts.conf, remove everything and add (replacing to match your preferences)
-`Listen 80`
-`<VirtualHost *:80>`
-	`DocumentRoot "D:/www/nZEDb/www/"`
-	`ServerName www.nz.com`
-`</VirtualHost>`
+`Listen 80
+<VirtualHost *:80>
+      DocumentRoot "D:/www/nZEDb/www/"
+	ServerName www.nz.com
+</VirtualHost>`
 
+* Edit "C:\xampp\php\php.ini" , change `max_execution_time = 30` to `max_execution_time = 120` , `memory_limit = 128M` to `memory_limit = 1024M` , `date.timezone` to your local one listed here: http://php.net/manual/en/timezones.php example : `date.timezone=America/New_York` , remove the ; in front of `extension=php_fileinfo.dll`, remove the ; in from of `extension=php_sockets.dll` and add `extension=php_imagick.dll`.
 
 * Download and extract "php_imagick-3.4.1-5.6-ts-vc11-x86.zip" from http://windows.php.net/downloads/pecl/releases/imagick/3.4.1/.  Move "php_imagick.dll" to C:\xampp\php\ext, and all of the "CORE_RL*" files to C:\xampp\apache\bin.
 
 * Reboot to make sure that the new variable and path updates take effect.  If everything worked as planned, from a command line you should be able to run "convert" and if you get a list of all the ImageMagick flags, you are set, if not, re-check your set-up, as you will have issues later on.
 
-* Edit "C:\wamp\bin\apache\apache2.4.23\bin\php.ini" , change `memory_limit = 128M` to `memory_limit = 1024M` , `date.timezone` to your local one listed here: http://php.net/manual/en/timezones.php example : `date.timezone=America/Chicago` , and add `extension=php_imagick.dll` under the extensions area.
+* Edit "C:\xampp\mysql\bin\my.ini" , add `local_infile = 1` and `group_concat_max_len = 8192` to the `[mysqld]` section and under [mysqld] change `key_buffer` to 256M.
 
-* Edit "C:\wamp\bin\mysql\mysql5.7.14\" , add `local_infile = 1` and `group_concat_max_len = 8192` to the `[wampmysqld]` section and under [wampmysqld] change `key_buffer_size` to 256M.
+*[Create a PHPInfo.php file](https://mediatemple.net/community/products/dv/204643880/how-can-i-create-a-phpinfo.php-page), and place it in c:\xampp\htdocs\.
 
-* Run WAMP, and go to "http://localhost/?phpinfo=1".  Find on that page "imagick", as you should see it as a section header with the path, and related info below it.  If not, recheck your set-up, as this is required when you use composer to grab the code for nZEDb.
+* From the XAMPP Control Panel, run MySQL and Apache (if you want them to run as system services, click the X next to each name before you hit start).  
+
+* Go to http://localhost/phpinfo.php and find on that page "imagick", as you should see it as a section header with the path, and related info below it.  If not, recheck your set-up, as this is required when you use composer to grab the code for nZEDb.
 
 * Download Git for Windows from http://git-scm.com/download/win and install it.  
 IMPORTANT: PICK THIS OPTION WHILE INSTALLING GIT OR THE INSTALL OF nZEDb WILL FAIL (you have been warned) : 
