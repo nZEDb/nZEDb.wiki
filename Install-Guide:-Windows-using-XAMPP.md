@@ -4,12 +4,13 @@ Although windows is not offically supported, you can run it under the XAMPP stac
 
 * Edit C:\xampp\apache\conf\httpd.conf and add 'SetEnv MAGICK_HOME "C:/ImageMagick/modules/coders/"`to the very end of the file.
 
-* Edit C:\xampp\apache\conf\extra\httpd-vhosts.conf, remove everything and add 
-`Listen 80
-<VirtualHost *:80>
-	DocumentRoot "D:/www/nZEDb/www/"
-	ServerName www.nz.com
-</VirtualHost>`
+* Edit C:\xampp\apache\conf\extra\httpd-vhosts.conf, remove everything and add (replacing to match your preferences)
+`Listen 80`
+`<VirtualHost *:80>`
+	`DocumentRoot "D:/www/nZEDb/www/"`
+	`ServerName www.nz.com`
+`</VirtualHost>`
+
 
 * Download and extract "php_imagick-3.4.1-5.6-ts-vc11-x86.zip" from http://windows.php.net/downloads/pecl/releases/imagick/3.4.1/.  Move "php_imagick.dll" to C:\xampp\php\ext, and all of the "CORE_RL*" files to C:\xampp\apache\bin.
 
