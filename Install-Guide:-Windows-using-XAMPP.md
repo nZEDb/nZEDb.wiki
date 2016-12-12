@@ -1,14 +1,18 @@
-Although windows is not offically supported, you can run it under the WAMP stack. However you will not be able to utilize the tmux scripts.  Please note that you will need to install 32-bit/x86 versions of everything to get it working properly, regardless of your OS version.
+Although windows is not offically supported, you can run it under the XAMPP stack. However you will not be able to utilize the tmux scripts.  Please note that you will need to install 32-bit/x86 versions of everything to get it working properly, regardless of your OS version.
 
-* Download WAMP (look for 32-bit even if you have a 64-bit OS) http://www.wampserver.com/en/ and install to "C:\wamp\", make sure you install the Microsoft compiler from the link they give you.
+* Download XAMPP (look for PHP 5.6*) https://www.apachefriends.org/download.html/ and install to "C:\xampp\" using the defaults.
 
-* Download the latest x86, Q16*DLL version of ImageMagick from http://www.imagemagick.org/script/binary-releases.php#windows, and install into "C:\ImageMagick" checking "Install Legacy Utilites" as well as "add to path" (nothing else is needed).  Add a new System Variable "MAGICK_HOME" with the path of "C:\ImageMagick\modules\coders".  Also copy all the files from "C:\ImageMagick\modules\coders" and "C:\ImageMagick\modules\filters" to "C:\wamp\bin\apache\apache2.4.23\bin".
+* Edit C:\xampp\apache\conf\httpd.conf and add 'SetEnv MAGICK_HOME "C:/ImageMagick/modules/coders/"`to the very end of the file.
 
-* Download the latest TS (Thread Safe) version of http://www.peewit.fr/imagick/, that matches your PHP version (in my case 5.6).  Extract the folder and move "php_imagick.dll" to "C:\wamp\bin\php\php5.6.25\ext".
+* Edit C:\xampp\apache\conf\extra\httpd-vhosts.conf, remove everything and add `Listen 80
+<VirtualHost *:80>
+	DocumentRoot "D:/www/nZEDb/www/"
+	ServerName www.nz.com
+</VirtualHost>`
+
+* Download and extract "php_imagick-3.4.1-5.6-ts-vc11-x86.zip" from http://windows.php.net/downloads/pecl/releases/imagick/3.4.1/.  Move "php_imagick.dll" to C:\xampp\php\ext, and all of the "CORE_RL*" files to C:\xampp\apache\bin.
 
 * Reboot to make sure that the new variable and path updates take effect.  If everything worked as planned, from a command line you should be able to run "convert" and if you get a list of all the ImageMagick flags, you are set, if not, re-check your set-up, as you will have issues later on.
-
-* Edit "C:\wamp\bin\apache\apache2.4.23\conf" and add 'SetEnv MAGICK_HOME "C:/ImageMagick/modules/coders/"`to the very end of the file.
 
 * Edit "C:\wamp\bin\apache\apache2.4.23\bin\php.ini" , change `memory_limit = 128M` to `memory_limit = 1024M` , `date.timezone` to your local one listed here: http://php.net/manual/en/timezones.php example : `date.timezone=America/Chicago` , and add `extension=php_imagick.dll` under the extensions area.
 
