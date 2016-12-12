@@ -4,7 +4,8 @@ Although windows is not offically supported, you can run it under the XAMPP stac
 
 * Edit C:\xampp\apache\conf\httpd.conf and add 'SetEnv MAGICK_HOME "C:/ImageMagick/modules/coders/"`to the very end of the file.
 
-* Edit C:\xampp\apache\conf\extra\httpd-vhosts.conf, remove everything and add `Listen 80
+* Edit C:\xampp\apache\conf\extra\httpd-vhosts.conf, remove everything and add 
+`Listen 80
 <VirtualHost *:80>
 	DocumentRoot "D:/www/nZEDb/www/"
 	ServerName www.nz.com
