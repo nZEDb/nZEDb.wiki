@@ -44,19 +44,18 @@ Checkout as-is, commit Unix-style line endings
 * Before performing the install, you should create an entry in the Apache VirtualHost file. Go to http://localhost/ (the WAMP manager page) and click "Add a VirtualHost" under "Tools".  Under name, I use "www.nz.com" (and I add this to my windows host file) and under absolute path I add "d:/www/nZEDB/www/", so replace this with your location of choice.
 
 * Now you will install nZEDb with Composer using 1 of the 2 options.  First, make sure you are in “d:\www\” (or wherever you set your vhost to) and that it is an empty directory.
-
-Either:  
-  1) If you will not be working on the code (most people), run this command:  
+ 
+  1) Run git clone to pull down the latest code
 ```
-	composer create-project --no-dev --keep-vcs --prefer-source nzedb/nzedb nZEDb  
+	git clone https://github.com/nZEDb/nZEDb.git 
 ```
-This will install the latest _stable_ branch of the project.  
-or:  
-  2) Run:
+ 
+and then
+  
+  2) install the composer pieces from within the nZEDb directory the previous command creater
 ```
-	composer create-project --stability dev --keep-vcs --prefer-source nzedb/nzedb nZEDb
+	composer install --prefer-source
 ```
-This installs the **_development_** branch at the latest commit.
 
 * Create a file here: "d:\www\nZEDb\nzedb-update.bat" , Add the text below, change the path to git based on where you installed it. Run this file in the future to update to the latest git version of nZEDb.  
 
