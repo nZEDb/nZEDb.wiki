@@ -5,7 +5,7 @@ Although windows is not offically supported, you can run it under the XAMPP stac
 * Edit C:\xampp\apache\conf\extra\httpd-vhosts.conf, remove everything and add (replacing to match your preferences)
 `Listen 80
 <VirtualHost *:80>
-      DocumentRoot "D:/www/nZEDb/www/"
+      DocumentRoot "D:/www/nZEDb"
 	ServerName www.nz.com
 </VirtualHost>`
 
