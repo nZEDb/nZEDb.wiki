@@ -2,8 +2,6 @@ Although windows is not offically supported, you can run it under the XAMPP stac
 
 * Download XAMPP (look for PHP 5.6*) https://www.apachefriends.org/download.html/ and install to "C:\xampp\" using the defaults.
 
-* Edit C:\xampp\apache\conf\httpd.conf and add 'SetEnv MAGICK_HOME "C:/ImageMagick/modules/coders/"`to the very end of the file.
-
 * Edit C:\xampp\apache\conf\extra\httpd-vhosts.conf, remove everything and add (replacing to match your preferences)
 `Listen 80
 <VirtualHost *:80>
@@ -14,6 +12,8 @@ Although windows is not offically supported, you can run it under the XAMPP stac
 * Edit "C:\xampp\php\php.ini" , change `max_execution_time = 30` to `max_execution_time = 120` , `memory_limit = 128M` to `memory_limit = 1024M` , `date.timezone` to your local one listed here: http://php.net/manual/en/timezones.php example : `date.timezone=America/New_York` , remove the ; in front of `extension=php_fileinfo.dll`, remove the ; in from of `extension=php_sockets.dll` and add `extension=php_imagick.dll`.
 
 * Download and extract "php_imagick-3.4.1-5.6-ts-vc11-x86.zip" from http://windows.php.net/downloads/pecl/releases/imagick/3.4.1/.  Move "php_imagick.dll" to C:\xampp\php\ext, and all of the "CORE_RL*" files to C:\xampp\apache\bin.
+
+* Download and extract "ImageMagick-6.9.3-7-vc11-x86.zip" from http://windows.php.net/downloads/pecl/deps/ to the name c:\ImageMagick.  Move the contents of c:\ImageMagick\bin to c:\ImageMagick and remove bin.  update your system variable PATH to include c:\ImageMagick as the first value.
 
 * Reboot to make sure that the new variable and path updates take effect.  If everything worked as planned, from a command line you should be able to run "convert" and if you get a list of all the ImageMagick flags, you are set, if not, re-check your set-up, as you will have issues later on.
 
