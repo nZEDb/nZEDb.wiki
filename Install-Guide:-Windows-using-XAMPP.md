@@ -13,7 +13,7 @@ Although windows is not offically supported, you can run it under the XAMPP stac
 
 * Download and extract "php_imagick-3.4.1-5.6-ts-vc11-x86.zip" from http://windows.php.net/downloads/pecl/releases/imagick/3.4.1/.  Move "php_imagick.dll" to C:\xampp\php\ext, and all of the "CORE_RL*" files to C:\xampp\apache\bin.
 
-* Download and extract "ImageMagick-6.9.3-7-vc11-x86.zip" from http://windows.php.net/downloads/pecl/deps/ to the name c:\ImageMagick.  Move the contents of c:\ImageMagick\bin to c:\ImageMagick and remove bin.  update your system variable PATH to include c:\ImageMagick as the first value.
+* Download and extract "ImageMagick-6.9.3-7-vc11-x86.zip" from http://windows.php.net/downloads/pecl/deps/ to the name c:\ImageMagick.  Move the contents of c:\ImageMagick\bin to c:\ImageMagick, DO NOT REMOVE bin, it may repopulate the directory, which is fine, but you need the files in the root of c:\ImageMagick as well.  update your system variable PATH to include c:\ImageMagick as the first value.
 
 * Reboot to make sure that the new variable and path updates take effect.  If everything worked as planned, from a command line you should be able to run "convert" and if you get a list of all the ImageMagick flags, you are set, if not, re-check your set-up, as you will have issues later on.
 
