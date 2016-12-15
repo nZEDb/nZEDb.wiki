@@ -3,7 +3,9 @@ Although windows is not offically supported, you can run it under the XAMPP stac
 * Download XAMPP (look for PHP 5.6*) https://www.apachefriends.org/download.html/ and install to "C:\xampp\" using the defaults.
 
 * Edit C:\xampp\apache\conf\extra\httpd-vhosts.conf, remove everything and add (replacing to match your preferences)
+
 ```Listen 80
+
 <VirtualHost *:80>   
 	<Directory  D:/www/nZEDb/www/>  
 		Options FollowSymLinks  
