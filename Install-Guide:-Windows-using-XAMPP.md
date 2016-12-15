@@ -14,7 +14,7 @@ Listen 80
 		allow from all  
 	</Directory>  
 
-	ServerAdmin drseussfreak@gmail.com 
+	ServerAdmin youremail@goes.here 
 	ServerName nz.com  
 	ServerAlias www.nz.com  
 	DocumentRoot D:/www/nZEDb/www
