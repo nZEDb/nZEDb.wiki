@@ -1,6 +1,6 @@
 Although windows is not offically supported, you can run it under the XAMPP stack. However you will not be able to utilize the tmux scripts.  Please note that you will need to install 32-bit/x86 versions of everything to get it working properly, regardless of your OS version.
 
-* Download XAMPP (look for PHP 5.6/7.0* version) https://www.apachefriends.org/download.html and install to "C:\xampp\" using the defaults.
+* Download XAMPP (look for PHP 5.6/ version) https://www.apachefriends.org/download.html and install to "C:\xampp\" using the defaults.
 
 * Edit C:\xampp\apache\conf\extra\httpd-vhosts.conf, remove everything and add (replacing to match your preferences)
 ```
