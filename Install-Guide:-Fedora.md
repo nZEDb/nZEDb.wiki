@@ -247,7 +247,7 @@ make install
 
 The version maintained in the standard fedora repo is normally fine.
 ```
-dnf install mediainfo
+dnf install mediainfo mediainfo-gui
 ```
 
 Alternatively, for the very latest version see https://mediaarea.net  e.g.
