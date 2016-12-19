@@ -4,10 +4,6 @@
 
 * Download Apache HTTPD (64bit) from "https://www.apachelounge.com/download/", extract the files and copy the "Apache24" directory to "c:\Apache24".
 
-* Download the latest 64bit ThreadSafe PHP Binaries (I will be using 7.1 for this document) from "http://windows.php.net/download/" and extract it to c:\php71.  Edit your system variables, and add c:\php71 to your PATH (or whatever directory contains your php.exe file).  Once done, you should be able to run "php -m" to list out the modules in PHP, assuming it is configured correctly.
-
-* Download the go-pear.phar script from "http://pear.php.net/manual/en/installation.getting.php", and save it to c:\php71.  From a command line run "php go-pear.phar", and choose all the defaults.  Once compeleted, manually run the "PEAR_ENV.reg" file it created in your c:\php71 directory.
-
 * Open a command prompt and browse to "C:\Apache24\bin" and run "httpd.exe -k install", to add Apache as a service, and copy "ApacheMonitor.exe" to your startup directory.
 
 * Edit "C:\Apache24\conf\extra\httpd-vhosts.conf", remove everything and add (replacing to match your preferences)
@@ -27,6 +23,12 @@
     Alias /covers D:/www/nZEDb/resources/covers
 </VirtualHost>
 ```
+
+* Download the latest MySQL from "http://dev.mysql.com/downloads/installer/", and install based on your desired settings.  This is a 32bit install, which is not a problem for the purpose of this.
+
+* Download the latest 64bit ThreadSafe PHP Binaries (I will be using 7.1 for this document) from "http://windows.php.net/download/" and extract it to c:\php71.  Edit your system variables, and add c:\php71 to your PATH (or whatever directory contains your php.exe file).  Once done, you should be able to run "php -m" to list out the modules in PHP, assuming it is configured correctly.
+
+* Download the go-pear.phar script from "http://pear.php.net/manual/en/installation.getting.php", and save it to c:\php71.  From a command line run "php go-pear.phar", and choose all the defaults.  Once compeleted, manually run the "PEAR_ENV.reg" file it created in your c:\php71 directory.
 
 * Edit "C:\xampp\php\php.ini" , change `max_execution_time = 30` to `max_execution_time = 120` , `memory_limit = 128M` to `memory_limit = 1024M` , `date.timezone` to your local one listed here: http://php.net/manual/en/timezones.php example : `date.timezone=America/New_York` , remove the ; in front of `extension=php_fileinfo.dll`, remove the ; in from of `extension=php_sockets.dll` and add `extension=php_imagick.dll`.
 
