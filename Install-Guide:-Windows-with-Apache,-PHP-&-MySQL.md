@@ -1,6 +1,12 @@
-* Download VC14 from "https://www.microsoft.com/en-us/download/details.aspx?id=48145" and install.
+* Download the 64bit version of VC11 from "https://www.microsoft.com/en-us/download/details.aspx?id=30679" and install.
 
-* Download Apache HTTPD (64bit) from "https://www.apachelounge.com/download/", extract the files and copy the "Apache24" directory to "c:\Apache24".  
+* Download the 64bit version VC14 from "https://www.microsoft.com/en-us/download/details.aspx?id=48145" and install.
+
+* Download Apache HTTPD (64bit) from "https://www.apachelounge.com/download/", extract the files and copy the "Apache24" directory to "c:\Apache24".
+
+* Download the latest 64bit ThreadSafe PHP Binaries (I will be using 7.1 for this document) from "http://windows.php.net/download/" and extract it to c:\php71.  Edit your system variables, and add c:\php71 to your PATH (or whatever directory contains your php.exe file).  Once done, you should be able to run "php -m" to list out the modules in PHP, assuming it is configured correctly.
+
+* Download the go-pear.phar script from "http://pear.php.net/manual/en/installation.getting.php", and save it to c:\php71.  From a command line run "php go-pear.phar", and choose all the defaults.  Once compeleted, manually run the "PEAR_ENV.reg" file it created in your c:\php71 directory.
 
 * Open a command prompt and browse to "C:\Apache24\bin" and run "httpd.exe -k install", to add Apache as a service, and copy "ApacheMonitor.exe" to your startup directory.
 
