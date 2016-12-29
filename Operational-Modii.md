@@ -5,6 +5,7 @@ There are five different ways to run the nZEDb engine.
 3. tmux Sequential Disabled
 4. tmux Basic Sequential
 5. tmux Complete Sequential
+6. tmux Simple Expanded (aka Wally mode)
 
 
 ***
@@ -61,3 +62,14 @@ cp misc/update/nix/screen/sequential/threaded.sh misc/update/nix/screen/sequenti
 ```
 
 The script threaded.sh works "as-is", changing it may lead to breaking it. This mode allows complete customisation of how/when individual nZEDb functions are called and is suitable for advanced users. user_threaded.sh will not be overwritten during nZEDb software updates.
+
+**tmux Simple Expanded aka Wally Mode**
+
+This mode is a variant of Complete Sequential ideally suited for those advanced screen users wishing to try out tmux. Firstly set tmux to Complete Sequential and copy the simple-expanded.sh to user_threaded.sh.
+
+```
+cp misc/update/nix/screen/sequential/simple-expanded.sh misc/update/nix/screen/sequential/user_threaded.sh
+```
+Ex-screen uses should note that in this tmux mode, it will run the IRCScraper in a seperate window.
+
+Note: This tmux mode has had very little testing!
