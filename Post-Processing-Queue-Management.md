@@ -99,16 +99,16 @@ This is the sum of PC(4000), Pron(6000) and Misc(7000).
 
 _Count Queued_
 ```
-> SELECT count(*) FROM releases r left join category c on c.ID = r.categories_ID where (r.passwordstatus between -6 and -1) and (r.haspreview = -1 and c.disablepreview = 0);
+> SELECT count(*) FROM releases r left join categories c on c.ID = r.categories_ID where (r.passwordstatus between -6 and -1) and (r.haspreview = -1 and c.disablepreview = 0);
 ```
 _Find Queued_
 ```
-> SELECT r.ID,r.passwordstatus,adddate,name FROM releases r left join category c on c.ID = r.categories_ID where (r.passwordstatus between -6 and -1) and (r.haspreview = -1 and c.disablepreview = 0);
+> SELECT r.ID,r.passwordstatus,adddate,name FROM releases r left join categories c on c.ID = r.categories_ID where (r.passwordstatus between -6 and -1) and (r.haspreview = -1 and c.disablepreview = 0);
 ```
 
 _Clear Queued_
 ```
-> update releases r left join category c on c.ID = r.categories_ID set passwordstatus = 0 where (r.passwordstatus between -6 and -1) and (r.haspreview = -1 and c.disablepreview = 0);
+> update releases r left join categories c on c.ID = r.categories_ID set passwordstatus = 0 where (r.passwordstatus between -6 and -1) and (r.haspreview = -1 and c.disablepreview = 0);
 ```
 
 
