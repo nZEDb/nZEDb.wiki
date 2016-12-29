@@ -1,4 +1,4 @@
-There are five different ways to run the nZEDb engine.
+There are six different ways to run the nZEDb engine.
 
 1. Screen Sequential
 2. Screen Threaded
