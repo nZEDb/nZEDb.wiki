@@ -1,4 +1,4 @@
-A rather **LONG** install guide for Fedora and similar distros. This document was prepared using Fedora 23/24 with Apache & MariaDB. 
+A rather long install guide for Fedora and similar distros. This document was prepared using Fedora 23/24 with Apache & MariaDB. 
 
 NOTE: Sections noted as _"Optional"_ should be skipped for first time installations. 
 
