@@ -10,12 +10,12 @@ dnf groupinstall "Development Tools" "Development Libraries"
 
 Install general packages needed by nZEDb.
 ```
-dnf install yasm lame php-devel php php-pear php-gd php-mysqlnd php-curl git p7zip php-mbstring php-mcrypt php-pecl-imagick # php-pear-MDB2-Driver-mysql (old?)
+dnf install yasm lame php-devel php php-pear php-gd php-mysqlnd php-curl git p7zip php-mbstring php-mcrypt php-pecl-imagick tmux # php-pear-MDB2-Driver-mysql (old?)
 ```
 
-Optionally:
+_Optionally:_
 ```
-dnf install php-memcached php-opcache tmux perl-Text-Template
+dnf install php-memcached php-opcache perl-Text-Template
 ```
 
 Note: perl-Text-Template is for mysqltuner.
