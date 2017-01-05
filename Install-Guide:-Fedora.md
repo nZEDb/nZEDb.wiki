@@ -166,7 +166,7 @@ Enable memcache in /var/www/nZEDb/config.php
 
 ### Custom PHP extension for FAST yEnc decodes
 
-Note: Not compatible with php 7.x 
+**Note: Not compatible with php 7.x** 
 
 See kevinlekiller's git page: [simple_php_yenc_decode](https://github.com/kevinlekiller/simple_php_yenc_decode)
 
