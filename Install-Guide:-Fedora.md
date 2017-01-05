@@ -39,7 +39,7 @@ max_execution_time = 300    # (>=120 is recommended)
 
 **Note**: the timezone settings of system, php, and mysql must match.
 
-Optionally enable opcache for php cli scripts. Read these tuning considerations:
+_Optionally_ enable opcache for php cli scripts. Read these tuning considerations:
 
 http://stackoverflow.com/questions/25044817/zend-opcache-opcache-enable-cli-1-or-0-what-does-it-do
 
@@ -66,7 +66,7 @@ systemctl restart mariadb
 systemctl enable mariadb
 ```
 
-**Optional:** If you're planning to use the "Table Per Group" feature with more than 100 groups active then the number of open file limit should be increased.
+**_Optional_:** If you're planning to use the "Table Per Group" feature with more than 100 groups active then the number of open file limit should be increased.
 * vi /etc/my.cnf.d/mariadb-server.cnf
 
 Under [server]
@@ -155,7 +155,7 @@ systemctl enable httpd
 Open up the firewall for http & https ports. Be sure to edit the Permanent Configuration.
 * firewall-config
 
-### Configure memcached (optional)
+### Configure memcached _(optional)_
 ```
 dnf install memcached    (done above)
 vi /etc/sysconfig/memcached   (configure as desired)
@@ -201,7 +201,7 @@ and add..
 
 after the extension_dir lines
 
-### Install php-opcache stats page (optional)
+### Install php-opcache stats page _(optional)_
 Best to install this after initial nZEDb installation.
 ```
 cd /var/www/nZEDb/www/admin
@@ -211,7 +211,7 @@ wget https://raw.github.com/rlerdorf/opcache-status/master/opcache.php
 * then browse to http://your-site/admin/opcache.php
 
 
-## Post-Processing extras (optional, strongly recommended)
+## Post-Processing extras (optional, but strongly recommended)
 
 ### unrar
 Download latest tarball from rarlab http://www.rarlab.com/download.htm
