@@ -64,7 +64,7 @@ systemctl restart mariadb
 systemctl enable mariadb
 ```
 
-If you're planning to use the "Table Per Group" feature the number of open file limit must be increased.
+**Optional:** If you're planning to use the "Table Per Group" feature with more than 100 groups active then the number of open file limit should be increased.
 * vi /etc/my.cnf.d/mariadb-server.cnf
 
 Under [server]
