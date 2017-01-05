@@ -1,4 +1,6 @@
-A quick install guide for Fedora and similar distros. This document was prepared using Fedora 23/24 with Apache & MariaDB. 
+A LONG install guide for Fedora and similar distros. This document was prepared using Fedora 23/24 with Apache & MariaDB. 
+
+NOTE: Sections noted as _"Optional"_ should be skipped for first time installations. 
 
 The installation example is started using the root user, later changes to a specific nzedb user.
 
