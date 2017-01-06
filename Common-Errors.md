@@ -16,12 +16,13 @@ Depending on available RAM, you'll probably need to use a "low-level" editor lik
 ### Lock Wait Timeout
 This is caused when 1 script locks a row and another script is waiting for the row. The script that is waiting, times out.
 
-There are several things you can do to mitigate this behavior.
+There are several things you can do to mitigate this behavior (in order of preference):
 
-1. Move the CBP tables to Tables Per Group (using convert_to_tpg.php)
-2. Reduce number of update_binaries threads
-3. Increase you lock wait timeout, so the script can wait a little longer.
-4. Allow the first script to release the row as soon as it is finished with it.
+1. Use Simple Threaded mode for Update Binaries NOT Complete Threaded (in tmux-edit)
+2. Move the CBP tables to Tables Per Group (using convert_to_tpg.php)
+3. Reduce number of update_binaries threads
+4. Increase you lock wait timeout, so the script can wait a little longer.
+5. Allow the first script to release the row as soon as it is finished with it.
 
 The last two steps are done by changing the database configuration in either my.cnf/server.cnf:
 ```
