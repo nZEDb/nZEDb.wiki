@@ -23,7 +23,7 @@ There are several things you can do to mitigate this behavior.
 3. Increase you lock wait timeout, so the script can wait a little longer.
 4. Allow the first script to release the row as soon as it is finished with it.
 
-Do this by setting/adding these to my.cnf
+The last two steps are done by changing the database configuration in either my.cnf/server.cnf:
 ```
 innodb_lock_wait_timeout                              = 240
 transaction-isolation                                 = READ-COMMITTED
