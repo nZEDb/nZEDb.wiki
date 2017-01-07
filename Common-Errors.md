@@ -14,7 +14,7 @@ Depending on available RAM, you'll probably need to use a "low-level" editor lik
 
 
 ### Lock Wait Timeout
-This is caused when 1 script locks a row and another script is waiting for the row. The script that is waiting, times out.
+When using innodb formated tables, this is caused when 1 script locks a row and another script is waiting for that row. The script that is waiting, times out.
 
 There are several things you can do to mitigate this behavior (in order of preference):
 
