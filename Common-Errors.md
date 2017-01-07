@@ -21,13 +21,13 @@ There are several things you can do to mitigate this behavior (in order of prefe
 1. Use Simple Threaded mode for Update Binaries NOT Complete Threaded (in tmux-edit)
 2. Move the CBP tables to Tables Per Group (using convert_to_tpg.php)
 3. Reduce number of update_binaries threads
-4. Increase you lock wait timeout, so the script can wait a little longer.
-5. Allow the first script to release the row as soon as it is finished with it.
+4. Allow the first script to release the row as soon as it is finished with it.
+5. Increase you lock wait timeout, so the script can wait a little longer.
 
 The last two steps are done by changing the database configuration in either my.cnf/server.cnf:
 ```
-innodb_lock_wait_timeout                              = 240
-transaction-isolation                                 = READ-COMMITTED
+transaction-isolation    = READ-COMMITTED
+innodb_lock_wait_timeout = 240
 ```
 
 These are both InnoDB settings and will reduce the occurrence of lock wait timeouts. The second has the added benefit of releasing the row lock as soon as possible where without it, its not released until the query is finished.
