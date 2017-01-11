@@ -57,7 +57,7 @@ ___
 
 ### Required Packages
 
-We're going to add a few third-party repositories to simplify installation of some of these packages. Nux precompiles things such as unrar and ffmpeg, EPEL is a good general purpose repo that includes nginx, Remi 
+We're going to add a few third-party repositories to simplify installation of some of these packages. Nux precompiles things such as unrar and ffmpeg, EPEL is a good general purpose repo that includes nginx, Remi provides a precompiled PHP7 binary and modules for it.
 
 **Pre-req** -- `sudo yum install yum-utils`
 
@@ -122,7 +122,7 @@ innodb_file_per_table=1
 max_allowed_packet=128M
 ```
 
-Now start the enable and start the database: `sudo systemctl enable mariadb && sudo systemctl start mariadb`
+Now enable and start the database: `sudo systemctl enable mariadb && sudo systemctl start mariadb`
 
 Next we'll configure the root user, remove the anonymous user and unnecessary database. This will also block root from logging in any other than the local machine (localhost/127.0.0.1):
 
