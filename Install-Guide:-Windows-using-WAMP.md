@@ -91,14 +91,6 @@ and then
 	composer install --prefer-source
 ```
 
-* Create a file here: "d:\www\nZEDb\nzedb-update.bat" , Add the text below, change the path to git based on where you installed it. Run this file in the future to update to the latest git version of nZEDb.  
-
-```
-@echo off  
-"C:\Program Files\Git\bin\git.exe" pull  
-pause  
-```
-
 * Open your browser and visit "http://www.nz.com/install" (or whatever you have in your vhosts file), follow on screen setup prompts.  
 
 * Download and install extras like http://www.rarlab.com/download.htm for password detection, http://ffmpeg.zeranoe.com/builds/ & http://mediainfo.sourceforge.net/en/Download/Windows for post processing.  
