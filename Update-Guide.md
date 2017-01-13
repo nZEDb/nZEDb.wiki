@@ -1,4 +1,5 @@
 **Before updating read the ReleaseNotes file in nZED's root directory.**
+
 **Windows Update Guide can be found [here](https://github.com/nZEDb/nZEDb/wiki/Update-Guide-Windows-using-WAMP).**
 
 It's advisable to do a backup of the filesystem and database.
