@@ -9,6 +9,7 @@ Forums: [forums.nzedb.com](http://forums.nzedb.com)
 * [Getting Started Guide](https://github.com/nZEDb/nZEDb/wiki/Getting-started-guide)
 * [Install Guides](https://github.com/nZEDb/nZEDb/wiki/Install-Guides)
 * [Update Guide](https://github.com/nZEDb/nZEDb/wiki/Update-Guide)
+* [Windows Update Guide](https://github.com/nZEDb/nZEDb/wiki/Update-Guide-Windows-using-WAMP)
 * [Running nZEDb](https://github.com/nZEDb/nZEDb/wiki/Operational-Modii)
 * [List of FAQ's](https://github.com/nZEDb/nZEDb/wiki/FAQ%27s)
 
