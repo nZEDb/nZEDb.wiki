@@ -98,3 +98,5 @@ and then
 * After the install, you need to go in the admin, site edit section and add the magic file path (magic.dll which comes with gnuwin32, it's somewhere in c:\GetGnuWin32\gnuwin32) you need to put the whole location to the file, ie "C:/gnuwin32/bin/magic1.dll" YOU MUST DO THIS OR THE SCRIPTS WILL CRASH.
 
 From there the work is just getting started but this will give you a working nZEDb site running under WAMP on Windows. How you fine tune your site is up to you.
+
+**To perform an upgrade, follow the instructions [here](https://github.com/nZEDb/nZEDb/wiki/Update-Guide-Windows-using-WAMP)**
