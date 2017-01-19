@@ -1,4 +1,4 @@
-A rather long install guide for Fedora and similar distros. This document was prepared using Fedora 23/24 with Apache & MariaDB. 
+A rather long install guide for Fedora and similar distros. This document was prepared using Fedora 24/25 with Apache & MariaDB. 
 
 NOTE: Sections noted as _"Optional"_ should be skipped for first time installations.
 
@@ -292,12 +292,16 @@ chgrp nzedb www  # Temp group write access for composer install
 chmod g+w www
 ```
 
-## Use Composer to install nZEDb PHP dependencies
+## git clone nZEDb, then use Composer to install dependencies
 
 ```
 su - nzedb
 cd /var/www  # Note: The nzedb userid will need write access to /var/www
-composer create-project --no-dev --keep-vcs --prefer-source nzedb/nzedb nZEDb   # Takes some time!
+touch file && rm file                          # test write access
+git clone https://github.com/nZEDb/nZEDb.git   # Takes some time!
+cd nZEDb
+composer install
+
 ```
 **Note**, see [this page](http://nzedb.readthedocs.io/en/master/ubuntu.html) for the latest composer install commands.
 
