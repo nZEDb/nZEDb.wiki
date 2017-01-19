@@ -320,6 +320,10 @@ alias zed='./zed'
 sudo chgrp apache /var/www/nZEDb/resources/nzb
 sudo chgrp apache /var/www/nZEDb/resources/smarty/templates_c
 
+# Setup the settings.php for nZEDb
+cd nzedb/config/
+cp -p settings.example.php settings.php
+
 ```
 
 ## Create nZEDb Database and grant user access
