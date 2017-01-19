@@ -169,7 +169,7 @@ echo stats | nc localhost 11211   (test)
 
 Enable memcache in /var/www/nZEDb/config.php
 
-### Custom PHP extension for FAST yEnc decodes
+### Optional Custom PHP extension for FAST yEnc decodes
 
 **Note: Not compatible with php 7.x** 
 
