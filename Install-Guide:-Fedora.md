@@ -17,7 +17,7 @@ Install general packages needed by nZEDb.
 dnf install yasm lame php-devel php php-pear php-gd php-mysqlnd php-curl git p7zip php-mbstring php-mcrypt php-pecl-imagick tmux # php-pear-MDB2-Driver-mysql (old?)
 ```
 
-_Optionally:_
+_**Optionally:**_
 ```
 dnf install php-memcached php-opcache perl-Text-Template libevent-devel ncurses-devel
 ```
@@ -41,7 +41,7 @@ max_execution_time = 300    # (>=120 is recommended)
 
 **Note**: the timezone settings of system, php, and mysql must match.
 
-_Optional_ If you installed php-opcache, you have the option to enable opcache for php cli scripts. Read these tuning considerations:
+_**Optional**_ If you installed php-opcache, you have the option to enable opcache for php cli scripts. Read these tuning considerations:
 
 http://stackoverflow.com/questions/25044817/zend-opcache-opcache-enable-cli-1-or-0-what-does-it-do
 
