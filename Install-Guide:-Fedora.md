@@ -19,10 +19,10 @@ dnf install yasm lame php-devel php php-pear php-gd php-mysqlnd php-curl git p7z
 
 _Optionally:_
 ```
-dnf install php-memcached php-opcache perl-Text-Template
+dnf install php-memcached php-opcache perl-Text-Template libevent-devel ncurses-devel
 ```
 
-Note: perl-Text-Template is for mysqltuner.
+Note: perl-Text-Template is for mysqltuner, libevent and ncurses-devel for compiling tmux.
 
 _**Deprecated:**_ The python version of the scripts are no longer supported (these below were needed).
 * dnf install MySQL-python MySQL-python python-sqlalchemy Cython python-setuptools
