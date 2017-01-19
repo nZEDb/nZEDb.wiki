@@ -41,7 +41,7 @@ max_execution_time = 300    # (>=120 is recommended)
 
 **Note**: the timezone settings of system, php, and mysql must match.
 
-_Optionally_ enable opcache for php cli scripts. Read these tuning considerations:
+_Optional_ If you installed php-opcache, you have the option to enable opcache for php cli scripts. Read these tuning considerations:
 
 http://stackoverflow.com/questions/25044817/zend-opcache-opcache-enable-cli-1-or-0-what-does-it-do
 
