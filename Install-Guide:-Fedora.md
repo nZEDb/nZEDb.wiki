@@ -319,6 +319,9 @@ alias zed='./zed'
 # Fedora specific
 sudo chgrp apache /var/www/nZEDb/resources/nzb
 sudo chgrp apache /var/www/nZEDb/resources/smarty/templates_c
+sudo chgrp -R apache /var/www/nZEDb/resources/covers
+sudo chgrp -R apache /var/www/nZEDb/nzedb/config
+sudo chgrp -R apache /var/www/nZEDb/_install
 
 # Setup the settings.php for nZEDb
 cd nzedb/config/
@@ -336,7 +339,9 @@ use nzedb;
 grant all privileges on nzedb.* to nzedb@'localhost' identified by 'YourPasswordHere';
 grant all privileges on nzedb.* to nzedb@'127.0.0.1' identified by 'YourPasswordHere';  # just in case
 GRANT FILE on *.* to nzedb@'localhost';     #  (used when loading tables from system files)
+GRANT FILE on *.* to nzedb@'127.0.0.1';     #  (used when loading tables from system files)
 GRANT RELOAD on *.* to nzedb@'localhost';   #  (used when optimising DB)
+GRANT RELOAD on *.* to nzedb@'127.0.0.1';   #  (used when optimising DB)
 flush privileges;
 exit
 ```
