@@ -316,9 +316,7 @@ alias zed='./zed'
 **Note**, the above section is based on [this page](https://raw.githubusercontent.com/nZEDb/nZEDb/0.x/_install/install.sh)
 
 ```
-OLD BELOW
-sudo chmod -R 755 /var/www/nZEDb/app/libraries
-sudo chmod -R 755 /var/www/nZEDb/libraries
+# Fedora specific
 sudo chgrp apache /var/www/nZEDb/resources/nzb
 sudo chgrp apache /var/www/nZEDb/resources/smarty/templates_c
 
