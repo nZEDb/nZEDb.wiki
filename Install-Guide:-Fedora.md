@@ -169,7 +169,7 @@ echo stats | nc localhost 11211   (test)
 
 Enable memcache in /var/www/nZEDb/config.php
 
-### Optional: Custom PHP extension for FAST yEnc decodes
+### Custom PHP extension for FAST yEnc decodes _(Optional)_
 
 **Note: Not compatible with php 7.x** 
 
@@ -233,7 +233,7 @@ It's better to use the latest version possible. Here two options below:
 
 Easiest option with automatic updates
 ```
-dnf config-manager --add-repo=http://negativo17.org/repos/fedora-handbrake.repo
+dnf config-manager --add-repo=http://negativo17.org/repos/fedora-multimedia.repo
 dnf install ffmpeg
 ```
 
