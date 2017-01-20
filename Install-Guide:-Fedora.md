@@ -1,6 +1,6 @@
 A rather long install guide for Fedora and similar distros. This document was prepared using Fedora 24/25 with Apache & MariaDB. 
 
-**NOTE: Sections noted as _"Optional"_ should be skipped for first time installations, really!**
+**NOTE: Sections noted as _"Optional"_ should be skipped for first time installations!**
 
 NOTE2: As the nZEDb install procedure regularly changes this guide is not complete. The [official install documentation](http://nzedb.readthedocs.io/) should be consulted in parallel to this Fedora specific one.
 
