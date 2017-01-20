@@ -206,9 +206,9 @@ after the extension_dir lines
 
 ### Niels php-yenc extension for FAST yEnc decodes _(Optional)_
 
-**Note: The module is compatible with php 7.x and Fedora 25+** 
+**Note: This module is compatible with php 7.x and Fedora 25+** 
 
-Install pre-requisite software.
+Install prerequisite software.
 
 ```
 dnf install gcc re2c php-devel pcre-devel
@@ -230,7 +230,6 @@ vi /etc/php.ini      # search for extension=
     extension=/usr/lib64/php/modules/yenc.so     
     
 php -m | grep yenc   # you should see yenc
-systemctl restart httpd`
 ```
 The nZEDb application will automatically detect and use the php-yenc extension.
 
