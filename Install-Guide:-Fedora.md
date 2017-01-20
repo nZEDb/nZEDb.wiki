@@ -171,7 +171,7 @@ Enable memcache in /var/www/nZEDb/config.php
 
 ### Custom PHP extension for FAST yEnc decodes _(Optional)_
 
-**Note: Not compatible with php 7.x** 
+**Note: Not compatible with php 7.x** See below for Fedora 25+
 
 See kevinlekiller's git page: [simple_php_yenc_decode](https://github.com/kevinlekiller/simple_php_yenc_decode)
 
@@ -208,16 +208,21 @@ after the extension_dir lines
 
 **Note: Is compatible with php 7.x and Fedora 25+** 
 
-`dnf install gcc re2c php-devel pcre-devel
+Install pre-requisite software.
 
-mkdir tmpdir         # where ever you like
-cd tmpdir
+```
+dnf install gcc re2c php-devel pcre-devel
+```
+Install Zephir
+```
 git clone https://github.com/phalcon/zephir
 cd zephir
 ./install -c         # calls sudo
 zephir help          # tests zephir install
 cd ..                # leave zephir dir
-
+```
+Now retrieve, compile and install Niel's php-yenc
+```
 wget https://github.com/niel/php-yenc/archive/v1.2.2.tar.gz
 tar -xzvf v*
 cd php*
@@ -227,7 +232,8 @@ vi /etc/php.ini      # search for extension=
     
 php -m | grep yenc   # you should see yenc
 systemctl restart httpd`
-
+```
+The nZEDb application will automatically detect and use the php-yenc extension.
 
 ### Install php-opcache stats page _(optional)_
 Best to install this after initial nZEDb installation.
