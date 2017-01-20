@@ -206,7 +206,7 @@ after the extension_dir lines
 
 ### Niels php-yenc extension for FAST yEnc decodes _(Optional)_
 
-**Note: Is compatible with php 7.x and Fedora 25+** 
+**Note: The module is compatible with php 7.x and Fedora 25+** 
 
 Install pre-requisite software.
 
@@ -219,7 +219,6 @@ git clone https://github.com/phalcon/zephir
 cd zephir
 ./install -c         # calls sudo
 zephir help          # tests zephir install
-cd ..                # leave zephir dir
 ```
 Now retrieve, compile and install Niel's php-yenc
 ```
