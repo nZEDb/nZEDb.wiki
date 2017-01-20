@@ -204,6 +204,31 @@ and add..
 
 after the extension_dir lines
 
+### Niels php-yenc extension for FAST yEnc decodes _(Optional)_
+
+**Note: Is compatible with php 7.x and Fedora 25+** 
+
+`dnf install gcc re2c php-devel pcre-devel
+
+mkdir tmpdir         # where ever you like
+cd tmpdir
+git clone https://github.com/phalcon/zephir
+cd zephir
+./install -c         # calls sudo
+zephir help          # tests zephir install
+cd ..                # leave zephir dir
+
+wget https://github.com/niel/php-yenc/archive/v1.2.2.tar.gz
+tar -xzvf v*
+cd php*
+zephir build         # calls sudo and installs into the modules dir
+vi /etc/php.ini      # search for extension= 
+    extension=/usr/lib64/php/modules/yenc.so     
+    
+php -m | grep yenc   # you should see yenc
+systemctl restart httpd`
+
+
 ### Install php-opcache stats page _(optional)_
 Best to install this after initial nZEDb installation.
 ```
