@@ -231,7 +231,7 @@ vi /etc/php.ini      # search for extension=
     
 php -m | grep yenc   # you should see yenc
 ```
-The nZEDb application will automatically detect and use the php-yenc extension.
+nZEDb will automatically detect and use the php-yenc extension.
 
 ### Install php-opcache stats page _(optional)_
 Best to install this after initial nZEDb installation.
@@ -333,7 +333,7 @@ composer install                               # Takes even longer!
 
 # sudo chown -R www-data:www-data /var/lib/php/sessions/   # ??
 chmod 755 ./
-chmod -R g+s ./
+# chmod -R g+s ./            # is SUID really needed?
 chmod -R 755 app/libraries
 chmod -R 775 app/resources
 chmod -R 775 libraries
@@ -345,7 +345,7 @@ alias zed='./zed'
 **Note**, the above section is based on [this page](https://raw.githubusercontent.com/nZEDb/nZEDb/0.x/_install/install.sh)
 
 ```
-# Fedora specific
+# Fedora specific 
 sudo chgrp apache /var/www/nZEDb/resources/nzb
 sudo chgrp apache /var/www/nZEDb/resources/smarty/templates_c
 sudo chgrp -R apache /var/www/nZEDb/resources/covers
