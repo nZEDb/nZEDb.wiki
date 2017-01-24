@@ -378,3 +378,5 @@ exit
 ## Last Steps
 
 Finally, read up on [this](https://github.com/nZEDb/nZEDb_Misc/blob/master/Guides/Installation/Ubuntu/Guide.md#step-12-setting-up-nzedb) page to finish up.
+
+Note: Don't forget to get your own API keys! (TMDB, Trakt & fanart.tv keys are important)
