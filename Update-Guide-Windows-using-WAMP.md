@@ -11,7 +11,7 @@ It's advisable to do a backup of the filesystem and database.
 **You will be prompted to generate a personal access token (see below), follow the instructions, and go to the URL provided in from your command prompt.**
 
 ```
-d:\www\nZEDb>composer update nzedb --prefer-source
+d:\www\nZEDb>composer update --prefer-source
 Package "nzedb" listed for update is not installed. Ignoring.
 Loading composer repositories with package information
 
