@@ -1,7 +1,5 @@
 ![nZEDb logo](https://raw.githubusercontent.com/nZEDb/nZEDb/0.x/www/themes/shared/img/logo.png)
 
-**Official Install Documentation: http://nzedb.readthedocs.io/**
-
 Chat:  [irc.synirc.net #nZEDb](http://forums.nzedb.com/index.php?action=chat)
 
 Forums: [forums.nzedb.com](http://forums.nzedb.com)
