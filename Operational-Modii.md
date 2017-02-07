@@ -20,10 +20,19 @@ cd misc/update/nix/screen/sequential/ && screen sh simple.sh
 
 There is also a more advanced screen sequential script provided by wally73, simple-expanded.sh
 
+```
+cd misc/update/nix/screen/sequential/ && screen sh simple-expanded.sh
+```
+
 ### Screen Threaded
 
 ```
 cd misc/update/nix/screen/threaded/ && screen sh start.sh
+```
+Then from another terminal - attach to the update releases script
+
+```
+screen -r
 ```
 
 This mode is similar to above, however it sequentially invokes the various scripts with multi-processing enabled. The number of threads used for each function is set in Site-Edit (at the bottom). 
