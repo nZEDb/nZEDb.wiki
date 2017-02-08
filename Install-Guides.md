@@ -16,7 +16,7 @@ New nZEDb users should install the stable 0.x branch. The development branch is 
 
 ***
 
-The default API keys are over-used. Request new keys for your installation. Important for basic functionality are the TMDB, trakt and fanart.tv keys.
+**The default API keys are over-used. Request new keys for your installation. Important for basic functionality are the TMDB, trakt and fanart.tv keys.**
 
 ***
 
