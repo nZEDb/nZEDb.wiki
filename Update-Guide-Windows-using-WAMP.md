@@ -6,7 +6,7 @@ It's advisable to do a backup of the filesystem and database.
 
 1. Stop the running scripts.
 2. Open a command prompt and browse to the nZEDb root directory and run
-3. ``` composer update nzedb --prefer-source ```
+3. ``` composer update --prefer-source ```
 
 **You will be prompted to generate a personal access token (see below), follow the instructions, and go to the URL provided in from your command prompt.**
 
