@@ -1,11 +1,10 @@
-There are six different ways to run the nZEDb engine.
+There are five different ways to run the nZEDb engine.
 
 1. Screen Sequential
 2. Screen Threaded
 3. tmux Sequential Disabled
 4. tmux Basic Sequential
 5. tmux Complete Sequential
-6. tmux Simple Expanded (aka Wally mode)
 
 
 ***
@@ -29,10 +28,15 @@ cd misc/update/nix/screen/sequential/ && screen sh simple-expanded.sh
 ```
 cd misc/update/nix/screen/threaded/ && screen sh start.sh
 ```
-Then from another terminal - attach to the update releases script
+This will spawn 3 screen sessions. The first one run update_binaries to pull headers from your USP. The 2nd session (named RELEASES) will run update_releases. The third session (named POST) runs post processing. 
+
+Useful commands:
 
 ```
-screen -r
+screen -list       # List active sessions
+screen -r RELEASES # Attach to the update_releases session     
+screen -r POST     # Attach to the post-processing session
+CTRL-A d           # Detach from session
 ```
 
 This mode is similar to above, however it sequentially invokes the various scripts with multi-processing enabled. The number of threads used for each function is set in Site-Edit (at the bottom). 
@@ -51,7 +55,7 @@ nZEDb supplies a tmux.conf definition that is compatible with screen, namely use
 The desired tmux mode is set via the web interface Site-Edit -> Tmux-Settings. Beginners should stay with the installation defaults. Start the selected nZEDb tmux mode with:
 
 ```
-cd misc/update/nix/tmux/ && php start.php
+cd /var/www/nZEDb/misc/update/nix/tmux/ && php start.php
 ```
 
 **tmux Sequential Disabled**
@@ -67,18 +71,17 @@ Basic Sequential runs update_binaries, backfill and update releases_sequentially
 To use this mode, you first need to copy this file to user_threaded.sh
 
 ```
-cp misc/update/nix/screen/sequential/threaded.sh misc/update/nix/screen/sequential/user_threaded.sh
+cp /var/www/nZEDb/misc/update/nix/screen/sequential/threaded.sh /var/www/nZEDb/misc/update/nix/screen/sequential/user_threaded.sh
+
+cd /var/www/nZEDb/misc/update/nix/tmux/ && php start.php
 ```
 
-The script threaded.sh works "as-is", changing it may lead to breaking it. This mode allows complete customisation of how/when individual nZEDb functions are called and is suitable for advanced users. user_threaded.sh will not be overwritten during nZEDb software updates.
+The script threaded.sh works "as-is". This mode allows complete customisation of how/when individual nZEDb functions are called and is suitable for advanced users. user_threaded.sh will not be overwritten during nZEDb software updates.
 
-**tmux Simple Expanded aka Wally Mode**
-
-This mode is a variant of Complete Sequential ideally suited for those advanced screen users wishing to try out tmux. Firstly set tmux to Complete Sequential and copy the simple-expanded.sh to user_threaded.sh.
+Useful commands:
 
 ```
-cp misc/update/nix/screen/sequential/simple-expanded.sh misc/update/nix/screen/sequential/user_threaded.sh
+CTRL-A d             # Detach from tmux session
+CTRL-A 0             # Switch to window number 0 (Monitor)
+tmux attach -t nZEDb # Re-attach to running nZEDb tmux session
 ```
-Ex-screen uses should note that in this tmux mode, it will run the IRCScraper in a seperate window.
-
-Note: This tmux mode has had very little testing!
