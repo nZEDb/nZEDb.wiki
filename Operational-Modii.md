@@ -28,7 +28,7 @@ cd misc/update/nix/screen/sequential/ && screen sh simple-expanded.sh
 ```
 cd misc/update/nix/screen/threaded/ && screen sh start.sh
 ```
-This will spawn 3 screen sessions. The first one run update_binaries to pull headers from your USP. The 2nd session (named RELEASES) will run update_releases. The third session (named POST) runs post processing. 
+This will spawn 3 screen sessions. The first one runs update_binaries to retrieve headers from your Usenet provider. The second session (named RELEASES) will run update_releases. The third session (named POST) runs post processing. 
 
 Useful commands:
 
@@ -39,7 +39,7 @@ screen -r POST     # Attach to the post-processing session
 CTRL-A d           # Detach from session
 ```
 
-This mode is similar to above, however it sequentially invokes the various scripts with multi-processing enabled. The number of threads used for each function is set in Site-Edit (at the bottom). 
+This mode is similar to above, however it sequentially invokes each script with multi-processing enabled. The number of threads used for each function is set in Site-Edit (at the bottom). 
 
 
 ***
@@ -48,7 +48,7 @@ This mode is similar to above, however it sequentially invokes the various scrip
 
 nZEDb supplies a tmux.conf definition that is compatible with screen, namely use of CNTL-a instead on CNTL-b. Should you want another setup, this file will need to be changed.
 
-**NOTE**: nZEDb currently does not function with tmux version v2.1 and v2.2. Use v2.0 and lower or 2.3 and higher. 
+**NOTE**: nZEDb currently does not function with tmux version v2.1 and v2.2. Use v2.0 and lower or 2.3. 
 
 ### tmux Modii
 
