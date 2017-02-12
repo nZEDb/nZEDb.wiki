@@ -64,7 +64,7 @@ This is the fully parallel way to run nZEDb. Well suited for larger installation
 
 **tmux Basic Sequential**
 
-Basic Sequential runs update_binaries, backfill and update releases_sequentially.
+Basic Sequential runs update_binaries, backfill and update_releases sequentially.
 
 **tmux Complete Sequential**
 
