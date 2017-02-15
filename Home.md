@@ -1,8 +1,8 @@
 ![nZEDb logo](https://raw.githubusercontent.com/nZEDb/nZEDb/0.x/www/themes/shared/img/logo.png)
 
-Chat:  [irc.synirc.net #nZEDb](http://forums.nzedb.com/index.php?action=chat)
+Chat:  [irc.synirc.net #nZEDb](https://forums.nzedb.com/index.php?action=chat)
 
-Forums: [forums.nzedb.com](http://forums.nzedb.com)
+Forums: [forums.nzedb.com](https://forums.nzedb.com)
 
 * [Getting Started Guide](https://github.com/nZEDb/nZEDb/wiki/Getting-started-guide)
 * [Install Guides](https://github.com/nZEDb/nZEDb/wiki/Install-Guides)
