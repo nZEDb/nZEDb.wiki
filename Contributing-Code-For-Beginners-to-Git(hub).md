@@ -1,6 +1,6 @@
 If you are familiar with git/github you can probably skip this, you may want to skim it anyhow.
 
-Please ensure your code complies with our code style standard (see http://li3.me/docs/specs/accepted/LSR-0-coding.md).
+Please ensure your code complies with our code style standard (see http://li3.me/docs/book/specs/1.x/accepted/LSR-0-coding).
 
 Contributing code fixes or new features should be done something like the following:
 
