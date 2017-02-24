@@ -6,6 +6,20 @@ It's advisable to do a backup of the filesystem and database.
 
 ***
 
+**v0.7.0.0** (March 2017 release, but in dev branch February)
+
+Moved configuration files from .../nzedb/config to .../configuration. This separates settings from code locations, allowing permissions to be set more appropriately.
+
+From your nZEDb directory run the following in a terminal:
+
+`sudo mv www/install/install.lock configuration/`
+
+`sudo mv nzedb/config.php configuration/`
+
+`sudo mv nzedb/settings.php configuration/`
+
+***
+
 **May 2016** nZEDb has migrated to [composer](https://getcomposer.org/doc/00-intro.md) for php software installation. After updating to the v0.6.0 (or higher) release, you should NOT use git pull nZEDb for updates. Instead:
 
 1. Stop the running scripts.
