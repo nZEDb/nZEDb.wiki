@@ -14,9 +14,11 @@ However, this will break pretty much everything. To fix, from your nZEDb directo
 
 `sudo mv www/install/install.lock configuration/`
 
-`sudo mv nzedb/config.php configuration/`
+`sudo mv nzedb/config/config.php configuration/`
 
-`sudo mv nzedb/settings.php configuration/`
+`sudo mv nzedb/config/settings.php configuration/`
+
+`sudo mv nzedb/config/ircscraper_settings.php configuration/`
 
 ***
 
