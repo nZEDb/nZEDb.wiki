@@ -10,7 +10,7 @@ It's advisable to do a backup of the filesystem and database.
 
 Moved configuration files from .../nzedb/config to .../configuration. This separates settings from code locations, allowing permissions to be set more appropriately.
 
-From your nZEDb directory run the following in a terminal:
+However, this will break pretty much everything. To fix, from your nZEDb directory, run the following in a terminal:
 
 `sudo mv www/install/install.lock configuration/`
 
