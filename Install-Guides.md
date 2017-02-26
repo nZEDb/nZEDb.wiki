@@ -4,7 +4,8 @@ New nZEDb users should install the stable 0.x branch. The development branch is 
 
 * [General install guide](https://github.com/nZEDb/nZEDb/wiki/install-guide:--General) 
 * [Arch](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-Arch-Linux) 
-* [CentOS](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-CentOS)
+* [CentOS 6](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-CentOS)
+* [CentOS 7](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-CentOS-7)
 * [Fedora](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-Fedora)
 * [OS X](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-OS-X)
 * [Ubuntu 12.04+](https://github.com/nZEDb/nZEDb_Misc/blob/master/Guides/Installation/Ubuntu/Guide.md)
