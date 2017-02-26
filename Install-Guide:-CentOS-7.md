@@ -1,8 +1,10 @@
-A rather long install guide for CentOS 7. This document used the Fedora 24/25 install guide with Apache & MariaDB as its source, but as I found several important differences, I though a new guide might be in order.  Be aware that this guide will remove php and mysql/MariaDB from your system and put newer versions into place.  Pay close attention to anything uninstalled along with the old versions, as you will likely want to re-install it afterward.
+A rather long install guide for CentOS 7. This document used the Fedora 24/25 install guide with Apache & MariaDB as its source, but as I found several important differences, I though a new guide might be in order. 
 
 **NOTE: Sections noted as _"Optional"_ should be skipped for first time installations!**
 
 NOTE2: As the nZEDb install procedure regularly changes this guide is not complete. The [official install documentation](http://nzedb.readthedocs.io/) should be consulted in parallel to this Fedora specific one.
+
+**NOTE3: This guide will remove php and mysql/MariaDB from your system and put newer versions into place.  Pay close attention to anything uninstalled along with the old versions, as you will likely want to re-install it afterward.
 
 The installation example is started using the root user, later changes to a specific nzedb user.
 
