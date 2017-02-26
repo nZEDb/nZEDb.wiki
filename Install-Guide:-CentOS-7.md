@@ -2,7 +2,7 @@ A rather long install guide for CentOS 7. This document used the Fedora 24/25 in
 
 **NOTE: Sections noted as _"Optional"_ should be skipped for first time installations!**
 
-NOTE2: As the nZEDb install procedure regularly changes this guide is not complete. The [official install documentation](http://nzedb.readthedocs.io/) should be consulted in parallel to this Fedora specific one.
+NOTE2: As the nZEDb install procedure regularly changes this guide is not complete. The [official install documentation](http://nzedb.readthedocs.io/) should be consulted in parallel to this CentOS specific one.
 
 **NOTE3: This guide will remove php and mysql/MariaDB from your system and put newer versions into place.  Pay close attention to anything uninstalled along with the old versions, as you will likely want to re-install it afterward.**
 
@@ -187,8 +187,6 @@ Enable memcache in /var/www/nZEDb/config.php
 
 ### Custom PHP extension for FAST yEnc decodes _(Optional)_
 
-**Note: Not compatible with php 7.x** See below for Fedora 25+
-
 See kevinlekiller's git page: [simple_php_yenc_decode](https://github.com/kevinlekiller/simple_php_yenc_decode)
 
 This extension speeds up yEnc decoding approx 400x. Should you not successfully be able to use this perferred option, yydecode is a good alternative. 
@@ -213,35 +211,6 @@ mkdir /usr/lib64/php/extensions
 cp -p /var/www/nZEDb/simple_php_yenc_decode/source/simple_php_yenc_decode.so  /usr/lib64/php/extensions
 echo extension=/usr/lib64/php/extensions/simple_php_yenc_decode.so > /etc/php.d/40-yenc.ini
 ```
-
-### Niels php-yenc extension for FAST yEnc decodes _(Optional)_
-
-**Note: This module is compatible with php 7.x and Fedora 25+** 
-
-Install prerequisite software.
-
-```
-yum install gcc re2c php-devel pcre-devel
-```
-Install Zephir
-```
-git clone https://github.com/phalcon/zephir
-cd zephir
-./install -c         # calls sudo
-zephir help          # tests zephir install
-```
-Now retrieve, compile and install Niel's php-yenc
-```
-wget https://github.com/niel/php-yenc/archive/v1.2.2.tar.gz
-tar -xzvf v*
-cd php*
-zephir build         # calls sudo and installs into the modules dir
-vi /etc/php.ini      # search for extension= 
-    extension=/usr/lib64/php/modules/yenc.so     
-    
-php -m | grep yenc   # you should see yenc
-```
-nZEDb will automatically detect and use the php-yenc extension.
 
 ### Install php-opcache stats page _(optional)_
 Best to install this after initial nZEDb installation.
@@ -272,7 +241,7 @@ It's better to use the latest version possible. Here two options below:
 
 Easiest option with automatic updates
 ```
-yum config-manager --add-repo=http://negativo17.org/repos/fedora-multimedia.repo
+yum config-manager --add-repo=http://negativo17.org/repos/epel-multimedia.repo
 yum install ffmpeg
 ```
 
@@ -289,18 +258,11 @@ make install
 
 ### mediainfo
 
-The version maintained in the standard fedora repo is normally fine.
+The version maintained in the standard CentOS repo is normally fine.
 ```
 yum install mediainfo mediainfo-gui
 ```
 
-Alternatively, for the very latest version see https://mediaarea.net  e.g.
-```
-wget https://mediaarea.net/download/binary/mediainfo/0.7.89/mediainfo-0.7.89.x86_64.Fedora_24.rpm
-wget https://mediaarea.net/download/binary/libmediainfo0/0.7.89/libmediainfo-0.7.89.x86_64.Fedora_24.rpm
-wget https://mediaarea.net/download/binary/libzen0/0.4.33/libzen-0.4.33.x86_64.Fedora_24.rpm
-rpm -ivh mediainfo-0.7.89.x86_64.Fedora_24.rpm libmediainfo-0.7.89.x86_64.Fedora_24.rpm libzen-0.4.33.x86_64.Fedora_24.rpm
-```
 ## Sphinx Search (optional, recommended this be installed later)
 
 Check the installed MariaDB plugins
@@ -353,7 +315,7 @@ alias zed='./zed'
 **Note**, the above section is based on [this page](https://raw.githubusercontent.com/nZEDb/nZEDb/0.x/_install/install.sh)
 
 ```
-# Fedora specific 
+# CentOS specific 
 sudo chgrp apache /var/www/nZEDb/resources/nzb
 sudo chgrp apache /var/www/nZEDb/resources/smarty/templates_c
 sudo chgrp -R apache /var/www/nZEDb/resources/covers
