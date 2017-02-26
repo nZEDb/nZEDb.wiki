@@ -16,7 +16,7 @@ yum groupinstall "Development Tools" "Development Libraries"
 
 Install general packages needed by nZEDb.
 ```
-yum install yasm lame git p7zip php-mbstring php-mcrypt php-pecl-imagick tmux time
+yum install yasm lame git p7zip tmux time
 ```
 
 Remove old versions of php and mysql/MariaDB which you may have installed.  Again, pay attention to what else gets uninstalled here as you might want to put it back when this is all complete.
