@@ -26,7 +26,8 @@ yum remove php-common mariadb mysql
 
 Install the IUS repository which is Rackspace's updated versions repo.
 ```
-rpm -ivh https://dl.iuscommunity.org/pub/ius/stable/CentOS/7/x86_64/ius-release-1.0-14.ius.centos7.noarch.rpm
+wget https://centos7.iuscommunity.org/ius-release.rpm
+rpm -Uvh ius-release*.rpm
 ```
 
 Remove new versions of php (5.6) and MariaDB (10.0) along with all of the supporting modules needed.
