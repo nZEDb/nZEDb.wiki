@@ -16,7 +16,7 @@ yum groupinstall "Development Tools" "Development Libraries"
 
 Install general packages needed by nZEDb.
 ```
-yum install yasm lame git p7zip tmux time
+yum install yasm git p7zip tmux time
 ```
 
 Remove old versions of php and mysql/MariaDB which you may have installed.  Again, pay attention to what else gets uninstalled here as you might want to put it back when this is all complete.
@@ -32,7 +32,7 @@ rpm -Uvh ius-release*.rpm
 
 Remove new versions of php (5.6) and MariaDB (10.0) along with all of the supporting modules needed.
 ```
-yum install  php56u-cli php56u-mcrypt php56u-mysqlnd php56u-gd php56u-xml php56u-pear php56u-mbstring php56u-pecl-jsonc-devel php56u-process php56u-pecl-jsonc php56u-pecl-imagick php56u php56u-common php56u-pdo php56u-devel mariadb100u mariadb100u-common mariadb100u-libs mariadb100u-server mariadb100u-config mariadb100u-errmsg
+yum install php56u-cli php56u-mcrypt php56u-mysqlnd php56u-gd php56u-xml php56u-pear php56u-mbstring php56u-pecl-jsonc-devel php56u-process php56u-pecl-jsonc php56u-pecl-imagick php56u php56u-common php56u-pdo php56u-devel mariadb100u mariadb100u-common mariadb100u-libs mariadb100u-server mariadb100u-config mariadb100u-errmsg
 ```
 
 
@@ -245,16 +245,7 @@ yum config-manager --add-repo=http://negativo17.org/repos/epel-multimedia.repo
 yum install ffmpeg
 ```
 
-Second option is to download the latest tarball from http://ffmpeg.org or the static build here: http://johnvansickle.com/ffmpeg/
-```
-wget http://ffmpeg.org/releases/ffmpeg-2.0.1.tar.bz2
-bunzip2 ffmpeg-2.0.1.tar.bz2
-tar -xf ffmpeg-2.0.1.tar
-cd ffmpeg-2.0.1
-./configure
-make -j4  #   (j optional)
-make install
-```
+The second option is to compile the latest tarball directly.  If you decide to go that route, as I did, I highly recommend their excellent guide at https://trac.ffmpeg.org/wiki/CompilationGuide/Centos
 
 ### mediainfo
 
