@@ -1,4 +1,4 @@
-A rather long install guide for CentOS 7. This document used the Fedora 24/25 install guide with Apache & MariaDB as its source, but as I found several important differences, I though a new guide might be in order. 
+A rather long install guide for CentOS 7. This document used the Fedora 24/25 install guide with Apache & MariaDB as its source, but as I found several important differences, I thought a new guide might be in order. 
 
 **NOTE: Sections noted as _"Optional"_ should be skipped for first time installations!**
 
