@@ -336,6 +336,26 @@ flush privileges;
 exit
 ```
 
+## Using systemd to start and stop your background services
+```
+cat >/etc/systemd/system/nzedb.service <<EOD
+[Unit]
+Description=nzedb background service
+After=syslog.target
+
+[Service]
+WorkingDirectory=/var/www/nZEDb/misc/update/nix/tmux
+ExecStart=/bin/php start.php
+ExecStop=/bin/php stop.php
+Type=simple
+
+[Install]
+WantedBy=multi-user.target
+EOD
+systemctl enable nzedb
+systemctl start nzedb
+```
+
 ## Last Steps
 
 Finally, read up on [this](https://github.com/nZEDb/nZEDb_Misc/blob/master/Guides/Installation/Ubuntu/Guide.md#step-12-setting-up-nzedb) page to finish up.
