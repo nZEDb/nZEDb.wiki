@@ -30,7 +30,7 @@ wget https://centos7.iuscommunity.org/ius-release.rpm
 rpm -Uvh ius-release*.rpm
 ```
 
-Remove new versions of php (5.6) and MariaDB (10.0) along with all of the supporting modules needed.
+Install new versions of php (5.6) and MariaDB (10.0) along with all of the supporting modules needed.
 ```
 yum install php56u-cli php56u-mcrypt php56u-mysqlnd php56u-gd php56u-xml php56u-pear php56u-mbstring php56u-pecl-jsonc-devel php56u-process php56u-pecl-jsonc php56u-pecl-imagick php56u php56u-common php56u-pdo php56u-devel mariadb100u mariadb100u-common mariadb100u-libs mariadb100u-server mariadb100u-config mariadb100u-errmsg
 ```
