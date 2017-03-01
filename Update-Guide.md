@@ -20,7 +20,11 @@ However, this will break pretty much everything. To fix, from your nZEDb directo
 
 `sudo mv nzedb/config/settings.php configuration/`
 
-You should have the install.lock and config.php file, but the others are optional and may not exist.
+Make sure that the files have been moved by:
+
+`ls configuration/`
+
+You must have the install.lock and config.php files, but the others are optional and may not exist.
 
 ***
 
