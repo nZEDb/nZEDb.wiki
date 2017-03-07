@@ -241,7 +241,7 @@ It's better to use the latest version possible. Here two options below:
 
 Easiest option with automatic updates
 ```
-yum config-manager --add-repo=http://negativo17.org/repos/epel-multimedia.repo
+yum-config-manager --add-repo=http://negativo17.org/repos/epel-multimedia.repo
 yum install ffmpeg
 ```
 
