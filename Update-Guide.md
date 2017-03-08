@@ -28,6 +28,10 @@ You must have the install.lock and config.php files, but the others are optional
 
 **If** your indexer suddenly stops working, make sure the install.lock file was moved to .../configuration. If, for any reason, that failed to be moved; you can simply create an empty file with the same name to fix this problem.
 
+This version enforces the change to required minimum database version. 5.6 for MySQL / Percona and 10.0 for MariaDB. From now on, MariaDB is our recommended DBMS vendor as the others have default configs which cause us problems.
+
+Finally TPG is no longer optional. The code is being changed to no longer check for non-tpg, it just assumes that it is. If you haven't converted to TPG yet, do so NOW as it will likely cause damage if you do not.
+
 ***
 
 **May 2016** nZEDb has migrated to [composer](https://getcomposer.org/doc/00-intro.md) for php software installation. After updating to the v0.6.0 (or higher) release, you should NOT use git pull nZEDb for updates. Instead:
