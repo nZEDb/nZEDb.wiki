@@ -79,3 +79,8 @@ SELECT r.ID,r.passwordstatus,name FROM releases r left join category c on c.ID =
 ```
 update predb set predate = CONCAT('2015', substr(predate, 5)) WHERE predate like '2016-01%' ;
 ```
+
+#### Clean up releases in Misc processing older than 4 weeks
+```
+UPDATE releases r LEFT JOIN categories c ON c.ID = r.categories_id SET passwordstatus = 10 WHERE (r.passwordstatus BETWEEN -6 and -1) AND (r.haspreview = -1 AND c.disablepreview = 0) AND (r.adddate < NOW() - INTERVAL 672 HOUR);
+```
