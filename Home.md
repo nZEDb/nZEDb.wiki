@@ -13,13 +13,13 @@ Forums: [forums.nzedb.com](https://forums.nzedb.com)
 
 ***
 * [Database Tuning](https://github.com/nZEDb/nZEDb/wiki/Database-tuning)
-* [Full Text Search Usage] (https://github.com/nZEDb/nZEDb/wiki/Full-Text-Search-Usage)
+* [Full Text Search Usage](https://github.com/nZEDb/nZEDb/wiki/Full-Text-Search-Usage)
 * [Sharing](https://github.com/nZEDb/nZEDb/wiki/Sharing)
 * [Linux Hardening](https://github.com/nZEDb/nZEDb/wiki/Linux-hardening)
 * [NNTP Proxy](https://github.com/nZEDb/nZEDb/wiki/nntpproxy)
 * [Storage Engine Comparison](https://github.com/nZEDb/nZEDb/wiki/MySQL-Storage-Engine-Comparison)
-* [Linux Permissions] (https://github.com/nZEDb/nZEDb/wiki/Setting-permissions-on-linux)
-* [yydecode Guide] (https://github.com/nZEDb/nZEDb/wiki/yydecode)
+* [Linux Permissions](https://github.com/nZEDb/nZEDb/wiki/Setting-permissions-on-linux)
+* [yydecode Guide](https://github.com/nZEDb/nZEDb/wiki/yydecode)
 
 ***
 * [Post-Processing Queue Management](https://github.com/nZEDb/nZEDb/wiki/Post-Processing-Queue-Management)
