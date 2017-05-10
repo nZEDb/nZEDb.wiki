@@ -1,21 +1,25 @@
 ## Database Administration for nZEDb
 
+## Database Backup and Restore
 
+nZEDb uses the UTF8 character set and stored procedures. These two features require special handling in order to correctly dump and restore the database. 
 
-### Miscellaneous SQL statements that you may find useful. Cut & paste ready.
-
-
-
-### Mysql 5.6+ Options
-add to my.cnf and restart
-http://dev.mysql.com/doc/refman/5.6/en/innodb-performance.html
+To dump the database:
 ```
-#dump/restore buffer pool, faster buffer pool warmup
-innodb_buffer_pool_dump_at_shutdown = ON
-innodb_buffer_pool_load_at_startup  = ON
-
-innodb_checksum_algorithm           = crc32
+mysqldump --routines -u nzedb -p nzedb -r /PATH/nzedb-$(date +"%Y-%m-%d").sql
 ```
+The `--routines` parameter saves the stored procedures. The `-r` option is used instead of `>' as it is UTF8 safe.
+
+To restore the database:
+```
+mysql -u nzedb -p --default-character-set=utf8 nzedb
+mysql> SET names 'utf8'
+mysql> SOURCE /PATH/nzedb-2017-04-26.sql
+```
+The `<` operator is not used as it is not UTF8 save.
+
+### Miscellaneous SQL statements that you may find useful.
+
 
 ### Calculate size of tables and indexes
 found here: http://blog.elijaa.org/index.php?post/2013/08/22/Calculate-Optimize-MySQL-Database-Size
