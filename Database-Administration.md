@@ -1,5 +1,3 @@
-## Database Administration for nZEDb
-
 ## Database Backup and Restore
 
 nZEDb uses the UTF8 character set and stored procedures. These two features require special handling in order to correctly dump and restore the database. 
@@ -16,7 +14,7 @@ mysql -u nzedb -p --default-character-set=utf8 nzedb
 mysql> SET names 'utf8'
 mysql> SOURCE /PATH/nzedb-2017-04-26.sql
 ```
-The `<` operator is not used as it is not UTF8 save.
+The `<` operator is not used as it is not UTF8 safe.
 
 ### Calculate size of tables and indexes
 found here: http://blog.elijaa.org/index.php?post/2013/08/22/Calculate-Optimize-MySQL-Database-Size
