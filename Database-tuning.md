@@ -31,5 +31,15 @@ FROM (SELECT SUM(index_length) KBS FROM information_schema.tables WHERE
 engine='InnoDB') A,(SELECT 3 pw) B;
 ```
 
+### Mysql 5.6+ (mariadb 10.x+) Tuning Options
+add to my.cnf and restart
+http://dev.mysql.com/doc/refman/5.6/en/innodb-performance.html
+```
+#dump/restore buffer pool, faster buffer pool warmup
+innodb_buffer_pool_dump_at_shutdown = ON
+innodb_buffer_pool_load_at_startup  = ON
+
+innodb_checksum_algorithm           = crc32
+```
 
 Unfortunately that's about it for tuning advise. Every machine will need a different config, so don't just blindly use others. Get a base configuration for your system and fine tune it from there. There are more detailed guides out there on the net if you require further info.
