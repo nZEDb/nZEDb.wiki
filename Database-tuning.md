@@ -31,7 +31,7 @@ FROM (SELECT SUM(index_length) KBS FROM information_schema.tables WHERE
 engine='InnoDB') A,(SELECT 3 pw) B;
 ```
 
-### Mysql 5.6+ (mariadb 10.x+) Tuning Options
+### MySQL 5.6+ (mariadb 10.x+) Tuning Options
 add to my.cnf and restart
 http://dev.mysql.com/doc/refman/5.6/en/innodb-performance.html
 ```
