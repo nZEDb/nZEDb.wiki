@@ -8,7 +8,7 @@ To dump the database:
 ```
 mysqldump --routines -u nzedb -p nzedb -r /PATH/nzedb-$(date +"%Y-%m-%d").sql
 ```
-The `--routines` parameter saves the stored procedures. The `-r` option is used instead of `>' as it is UTF8 safe.
+The `--routines` parameter saves the stored procedures. The `-r` option is used instead of `>` as it is UTF8 safe.
 
 To restore the database:
 ```
@@ -17,9 +17,6 @@ mysql> SET names 'utf8'
 mysql> SOURCE /PATH/nzedb-2017-04-26.sql
 ```
 The `<` operator is not used as it is not UTF8 save.
-
-### Miscellaneous SQL statements that you may find useful.
-
 
 ### Calculate size of tables and indexes
 found here: http://blog.elijaa.org/index.php?post/2013/08/22/Calculate-Optimize-MySQL-Database-Size
