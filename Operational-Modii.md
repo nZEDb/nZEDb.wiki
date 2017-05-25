@@ -48,9 +48,9 @@ This mode is similar to above, however it sequentially invokes each script with 
 
 nZEDb supplies a tmux.conf definition that is compatible with screen, namely use of CNTL-a instead on CNTL-b. Should you want another setup, this file will need to be changed.
 
-**NOTE**: nZEDb currently does not function with tmux version v2.1 and v2.2. Use v2.0 and lower or 2.3. 
+**NOTE**: nZEDb currently does not function at all with tmux versions v2.1 and v2.2. Use v2.0 or lower for "Sequential Disabled" or Basic Sequential" modes. "Complete Sequential" mode using the User_threaded.sh script is work also with tmux v2.3 and above. 
 
-### tmux Modii
+### tmux Modes
 
 The desired tmux mode is set via the web interface Site-Edit -> Tmux-Settings. Beginners should stay with the installation defaults. Start the selected nZEDb tmux mode with:
 
