@@ -10,7 +10,7 @@ New nZEDb users should install the stable 0.x branch. The development branch is 
 * [OS X](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-OS-X)
 * [Ubuntu 12.04+](https://github.com/nZEDb/nZEDb_Misc/blob/master/Guides/Installation/Ubuntu/Guide.md)
 * [Ubuntu 14.04](https://raw.githubusercontent.com/nZEDb/nZEDb/0.x/docs/Ubuntu-14.04.2-Install.md)
-* [Ubuntu 16.04](http://nzedb.readthedocs.io)  _<= Note: Work in Progress_
+* [Ubuntu 16.04](http://nzedb.readthedocs.io)  _<= Note: Removed until it is in a more complete state_
 * [Windows with WAMP](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-Windows-using-WAMP)
 * [Windows with IIS and FastCGI](https://github.com/nZEDb/nZEDb/wiki/Windows-IIS-with-FastCGI)
 * [FreeNAS/FreeBSD](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-FreeNAS-(FreeBSD))
