@@ -31,7 +31,7 @@ Note: perl-Text-Template is for mysqltuner, libevent and ncurses-devel for compi
 ```
 memory_limit = 1024M   # (1G minimum, 2G if system has RAM)
 post_max_size = 64M    # (used when doing large import/exports)
-date.timezone = Europe/YourCountry
+date.timezone = "Europe/YourCountry"
 max_execution_time = 300    # (>=120 is recommended)
 ```
 
