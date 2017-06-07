@@ -14,7 +14,7 @@ If you have an older install, you might also have to add the date.timezone setti
 
 Updating the predb table my produce errors if:
 
-* You have NO_ZERO_DATES in your sql mode setting.
+* You have NO_ZERO_DATES in your sql mode setting. Remove it :-)
 
 * Some dates may be invalid. This appears to be limited to dates around the end of March (during DST switch). Either delete the row, or add/subtract an hour to the predate time.
 
