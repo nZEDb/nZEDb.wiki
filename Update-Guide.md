@@ -6,6 +6,19 @@ It's advisable to do a backup of the filesystem and database.
 
 ***
 
+**v.0.7.3.0** (June 2017 Release)
+
+You did read the ReleaseNotes and add the timezone values to MySQL's timezone tables, didn't you?
+
+If you have an older install, you might also have to add the date.timezone setting to the php.ini file. Make sure to quote it.
+
+Updating the predb table my produce errors if:
+
+* You have NO_ZERO_DATES in your sql mode setting.
+
+* Some dates may be invalid. This appears to be limited to dates around the end of March (during DST switch). Either delete the row, or add/subtract an hour to the predate time.
+
+
 **v0.7.0.0** (March 2017 release, but in dev branch February)
 
 Moved configuration files from .../nzedb/config to .../configuration. This separates settings from code locations, allowing permissions to be set more appropriately.
