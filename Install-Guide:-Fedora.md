@@ -371,6 +371,12 @@ flush privileges;
 exit
 ```
 
+Load timezone information into database (required step).
+
+```
+mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root mysql
+```
+
 ## Last Steps
 
 Finally, read up on [this](https://github.com/nZEDb/nZEDb_Misc/blob/master/Guides/Installation/Ubuntu/Guide.md#step-12-setting-up-nzedb) page to finish up.
