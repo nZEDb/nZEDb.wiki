@@ -371,7 +371,8 @@ flush privileges;
 exit
 ```
 
-Load timezone information into database (required step).
+## Load timezone information into database (required)
+This information is used by the IRC scraping code.
 
 ```
 mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root mysql
