@@ -371,7 +371,7 @@ flush privileges;
 exit
 ```
 
-## Load timezone information into database (required)
+## Load timezone information into database
 This information is used by the IRC scraping code.
 
 ```
