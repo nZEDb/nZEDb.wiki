@@ -18,6 +18,11 @@ Updating the predb table my produce errors if:
 
 * Some dates may be invalid. This appears to be limited to dates around the end of March (during DST switch). Either delete the row, or add/subtract an hour to the predate time.
 
+* If you have problems with SQL patch number 0482, you can run the following SQL statements to fix the table. This will lose any custom regexes you have added though, so you will have to recreate them.
+ `TRUNCATE release_naming_regexes;`
+ `LOAD DATA LOCAL INFILE 'path.to.nZEDb/resources/db/schema/data/10-release_naming_regexes.tsv' INTO TABLE release_naming_regexes FIELDS TERMINATED BY "\t" LINES TERMINATED by "\r\n" IGNORE 1 LINES (id, group_regex, regex, status, description, ordinal);`
+ `UPDATE settings SET value = 482 WHERE setting = 'sqlpatch';`
+
 
 **v0.7.0.0** (March 2017 release, but in dev branch February)
 
