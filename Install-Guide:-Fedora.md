@@ -112,7 +112,7 @@ systemctl restart mariadb
 Check the mariadb logs following the final restart. It will throw a warning message if it cannot use the configured number of open files.
 
 
-*Note*: Consider securing the default mariadb installation.
+**Optional**: Consider securing the default mariadb installation.
 
 ```
 mysql_secure_installation   # as root
