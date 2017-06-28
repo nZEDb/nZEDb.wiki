@@ -66,10 +66,16 @@ systemctl enable mariadb
 
 **_Optional_ :** 
 If you're planning to activate more than 300 groups then the open file limit should be increased. 
-* vi /etc/my.cnf.d/mariadb-server.cnf
 
-Also consider securing the default mariadb installation.
-* mysql_secure_installation   # as root
+```
+vi /etc/my.cnf.d/mariadb-server.cnf
+```
+
+Consider securing the default mariadb installation.
+
+```
+mysql_secure_installation   # as root
+```
 
 Under [server]
 ```
