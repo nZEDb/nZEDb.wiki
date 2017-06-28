@@ -378,6 +378,19 @@ This information is used by the IRC scraping code.
 mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root mysql
 ```
 
+## tmux v2.0 _(Optional)_
+
+Fedora 25 ships with tmux v2.2 which is incompatible with nZEDb. It's best to download and compile v2.0. 
+
+```
+wget https://github.com/tmux/tmux/releases/download/2.0/tmux-2.0.tar.gz
+tar -xzf tmux*
+cd tmux*
+./configure
+make
+cp -p tmux /usr/local/bin/
+```
+
 ## Last Steps
 
 Finally, read up on [this](https://github.com/nZEDb/nZEDb_Misc/blob/master/Guides/Installation/Ubuntu/Guide.md#step-12-setting-up-nzedb) page to finish up.
