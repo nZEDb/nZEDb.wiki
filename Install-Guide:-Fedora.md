@@ -71,12 +71,6 @@ If you're planning to activate more than 300 groups then the open file limit sho
 vi /etc/my.cnf.d/mariadb-server.cnf
 ```
 
-Consider securing the default mariadb installation.
-
-```
-mysql_secure_installation   # as root
-```
-
 Under [server]
 ```
 open_files_limit=24576
@@ -116,6 +110,15 @@ systemctl restart mariadb
 ```
 
 Check the mariadb logs following the final restart. It will throw a warning message if it cannot use the configured number of open files.
+
+
+*Note*: Consider securing the default mariadb installation.
+
+```
+mysql_secure_installation   # as root
+```
+
+
 
 ### Apache
 
