@@ -55,9 +55,8 @@ Initial configuration below to get you started. Use MySQLtuner.pl to tune the da
 Under [server]
 ```
 group_concat_max_len=8192 # you may need to set this higher if ITEMS_PER_PAGE is set above default value in settings.php
-innodb_file_per_table
-max_allowed_packet=128M   # (For dumping large tables)
 innodb_file_per_table     # Needs to be present (or =1) <= very important to have set before nzedb DB is created
+max_allowed_packet=128M   # (For dumping large tables)
 ```
 
 ```
