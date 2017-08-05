@@ -10,6 +10,8 @@ It's advisable to do a backup of the filesystem and database.
 
 You did read the ReleaseNotes and add the timezone values to MySQL's timezone tables, didn't you?
 
+`mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root mysql`
+
 If you have an older install, you might also have to add the date.timezone setting to the php.ini file. Make sure to quote it.
 
 Updating the predb table my produce errors if:
