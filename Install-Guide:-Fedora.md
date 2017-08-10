@@ -357,7 +357,8 @@ alias zed='./zed'
 sudo chgrp apache /var/www/nZEDb/resources/nzb
 sudo chgrp apache /var/www/nZEDb/resources/smarty/templates_c
 sudo chgrp -R apache /var/www/nZEDb/resources/covers
-sudo chgrp -R apache /var/www/nZEDb/nzedb/config
+sudo chgrp -R apache /var/www/nZEDb/resources/tmp
+sudo chgrp -R apache /var/www/nZEDb/configuration   # Is this needed?
 sudo chgrp -R apache /var/www/nZEDb/_install
 
 # Setup the settings.php for nZEDb
