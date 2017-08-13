@@ -173,12 +173,12 @@ Start the MySQL server then execute the following program to install the necessa
 If you get a 502 error, you may need to comment/uncomment two lines in the nginx.conf file
 `nano /usr/local/etc/nginx/nzedb.conf`
 Find the lines at the end of the file that say
-'# Uncomment the following line and comment the .sock line if you want to use TCP.
+      # Uncomment the following line and comment the .sock line if you want to use TCP.
         # fastcgi_pass 127.0.0.1:9000;
-        fastcgi_pass unix:/var/run/php-fpm.sock;'
+        fastcgi_pass unix:/var/run/php-fpm.sock;
 and swap the # comments on each line which would look like
-'fastcgi_pass 127.0.0.1:9000;
-       # fastcgi_pass unix:/var/run/php-fpm.sock;'
+      fastcgi_pass 127.0.0.1:9000;
+       # fastcgi_pass unix:/var/run/php-fpm.sock;
 
 * Click the Pre-flight checklist button to proceed
 
