@@ -166,6 +166,11 @@ Start the MySQL server then execute the following program to install the necessa
 
 `quit`
 
+Populate the mysql database so that the nzedb installer will not fail.
+
+`mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root -p mysql`
+
+
 ## PART THREE – SETUP NZEDB
 
 * Open your web browser and point to [http://[nzedb-app]/install](http://[nzedb-app]/install) where [nzedb-app] is the name of the jail/server setup in Part One
