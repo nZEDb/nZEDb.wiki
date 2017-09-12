@@ -4,6 +4,8 @@
 
 It's advisable to do a backup of the filesystem and database.
 
+Any increment in the 0.x version (i.e. 0.6 to 0.7) usually indicates a backward incompatible change (often a raising of minimum requirements). For users upgrading from *older* versions it is advisable to update to the last of your current 0.x, before updating to the first of the next 0.x. Then check everything is working before repeating.
+
 ***
 
 **v.0.7.3.0** (June 2017 Release)
