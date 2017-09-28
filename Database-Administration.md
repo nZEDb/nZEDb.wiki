@@ -82,4 +82,17 @@ update predb set predate = CONCAT('2015', substr(predate, 5)) WHERE predate like
 #### Clean up releases in Misc processing older than 4 weeks
 ```
 UPDATE releases r LEFT JOIN categories c ON c.ID = r.categories_id SET passwordstatus = 10 WHERE (r.passwordstatus BETWEEN -6 and -1) AND (r.haspreview = -1 AND c.disablepreview = 0) AND (r.adddate < NOW() - INTERVAL 672 HOUR);
+
+```
+# Reset tables to default values
+
+If you find the need to reset a particular tables contents (for example your release-regexes have gotten out of wack):
+```
+DROP TABLE IF EXISTS <table-name>;
+
+LOAD DATA LOCAL INFILE <path-to-nzedb-directory>/resources/db/schema/data/10-<table-name>.tsv
+ IGNORE INTO TABLE `<table-name>`
+ FIELDS TERMINATED BY "\t"
+ LINES TERMINATED BY "\r\n"
+ IGNORE 1 LINES (<table-fields>);
 ```
