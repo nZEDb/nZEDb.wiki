@@ -84,7 +84,7 @@ update predb set predate = CONCAT('2015', substr(predate, 5)) WHERE predate like
 UPDATE releases r LEFT JOIN categories c ON c.ID = r.categories_id SET passwordstatus = 10 WHERE (r.passwordstatus BETWEEN -6 and -1) AND (r.haspreview = -1 AND c.disablepreview = 0) AND (r.adddate < NOW() - INTERVAL 672 HOUR);
 
 ```
-# Reset tables to default values
+## Reset tables to default values
 
 If you find the need to reset a particular tables contents (for example your release-regexes have gotten out of wack):
 ```
