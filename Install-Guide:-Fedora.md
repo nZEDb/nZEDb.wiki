@@ -230,7 +230,7 @@ zephir help          # tests zephir install
 ```
 Now retrieve, compile and install Niel's php-yenc
 ```
-wget https://github.com/niel/php-yenc/archive/v1.2.2.tar.gz
+wget https://github.com/niel/php-yenc/archive/v1.3.0.tar.gz
 tar -xzvf v*
 cd php*
 zephir build         # calls sudo and installs into the modules dir
