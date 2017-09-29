@@ -90,10 +90,10 @@ If you find the need to reset a particular table's content (for example your rel
 ```
 DROP TABLE IF EXISTS <table-name>;
 
-LOAD DATA LOCAL INFILE <path-to-nzedb-directory>/resources/db/schema/data/10-<table-name>.tsv
+LOAD DATA LOCAL INFILE \<path-to-nzedb-directory>/resources/db/schema/data/10-\<table-name>.tsv
  IGNORE INTO TABLE `<table-name>`
  FIELDS TERMINATED BY "\t"
  LINES TERMINATED BY "\r\n"
  IGNORE 1 LINES (<table-fields>);
 ```
-Replace the placeholders (<path-to-nzedb-directory>, <table-name>, <table-fields>) with the appropriate values. The <table-fields> can be found by opening the file you will be loading from, and copying the first line (be sure not to change/save the file accidentally).
+Replace the placeholders (\<path-to-nzedb-directory>, <table-name>, <table-fields>) with the appropriate values. The <table-fields> can be found by opening the file you will be loading from, and copying the first line (be sure not to change/save the file accidentally).
