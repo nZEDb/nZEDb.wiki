@@ -86,7 +86,7 @@ UPDATE releases r LEFT JOIN categories c ON c.ID = r.categories_id SET passwords
 ```
 ## Reset tables to default values
 
-If you find the need to reset a particular table's content (for example your release-regexes have gotten out of wack):
+If you find the need to reset a particular table's content (for example your release_naming_regexes have gotten out of wack):
 ```
 DROP TABLE IF EXISTS <table-name>;
 
