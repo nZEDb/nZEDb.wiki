@@ -96,4 +96,4 @@ LOAD DATA LOCAL INFILE <path-to-nzedb-directory>/resources/db/schema/data/10-<ta
  LINES TERMINATED BY "\r\n"
  IGNORE 1 LINES (<table-fields>);
 ```
-Replace the placeholders (\<path-to-nzedb-directory>, <table-name>, <table-fields>) with the appropriate values. The <table-fields> can be found by opening the file you will be loading from, and copying the first line (be sure not to change/save the file accidentally).
+Replace the placeholders (\<path-to-nzedb-directory>, \<table-name>, \<table-fields>) with the appropriate values. The <table-fields> can be found by opening the file you will be loading from, and copying the first line (be sure not to change/save the file accidentally).
