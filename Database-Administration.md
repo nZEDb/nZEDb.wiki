@@ -90,7 +90,7 @@ If you find the need to reset a particular table's content (for example your rel
 ```
 DROP TABLE IF EXISTS <table-name>;
 
-LOAD DATA LOCAL INFILE \<path-to-nzedb-directory>/resources/db/schema/data/10-\<table-name>.tsv
+LOAD DATA LOCAL INFILE <path-to-nzedb-directory>/resources/db/schema/data/10-<table-name>.tsv
  IGNORE INTO TABLE `<table-name>`
  FIELDS TERMINATED BY "\t"
  LINES TERMINATED BY "\r\n"
