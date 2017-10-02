@@ -8,7 +8,7 @@ Any increment in the 0.x version (i.e. 0.6 to 0.7) usually indicates a backward 
 
 ***
 
-**v0.8.0.0** (not released yet)
+**v0.8.0.0** (October 2017 release)
 This version removes support for PHP 5.6. If you install PHP v7.x but do not remove PHP 5.6 you may have some weird issues, particularly around tmux using v5.6 and failing the timezone checks.
 
 **v.0.7.3.0** (June 2017 Release)
