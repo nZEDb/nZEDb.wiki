@@ -19,7 +19,7 @@ You did read the ReleaseNotes and add the timezone values to MySQL's timezone ta
 
 If you have an older install, you might also have to add the date.timezone setting to the php.ini file. Make sure to quote it.
 
-Updating the predb table my produce errors if:
+Updating the predb table may produce errors if:
 
 * You have NO_ZERO_DATES in your sql mode setting. Remove it :-)
 
