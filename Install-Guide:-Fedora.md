@@ -2,9 +2,7 @@ A rather long install guide for Fedora and similar distros. This document was pr
 
 **NOTE: Sections noted as _"Optional"_ can be skipped for first time installations!**
 
-NOTE2: As the nZEDb install procedure regularly changes this guide is not complete. The [official install documentation](http://nzedb.readthedocs.io/) should be consulted in parallel to this Fedora specific one.
-
-The installation example is started using the root user, later changes to a specific nzedb user.
+The installation example is started using the root user, and later uses a specific nzedb user.
 
 ### Package Installation
 Install development packages (useful for compiling stuff later on)
@@ -32,7 +30,7 @@ Note: perl-Text-Template is for mysqltuner, libevent and ncurses-devel for compi
 memory_limit = 1024M   # (1G minimum, 2G if system has RAM)
 post_max_size = 64M    # (used when doing large import/exports)
 date.timezone = "Europe/YourCountry"
-max_execution_time = 300    # (>=120 is recommended)
+max_execution_time = 200    # (>=120 is recommended)
 ```
 
 **Note**: the timezone settings of system, php, and mysql must match.
