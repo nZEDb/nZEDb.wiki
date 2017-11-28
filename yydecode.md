@@ -1,3 +1,5 @@
+*Note: This code is not compatible with PHP7 and is now deprecated.*
+
 ### Setting up yydecode with nZEDb for increased yEnc decode speed.:
 
 * Move to your home folder:
