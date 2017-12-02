@@ -290,10 +290,11 @@ dnf install mediainfo mediainfo-gui
 
 Alternatively, for the very latest version see https://mediaarea.net  e.g.
 ```
-wget https://mediaarea.net/download/binary/mediainfo/0.7.89/mediainfo-0.7.89.x86_64.Fedora_24.rpm
-wget https://mediaarea.net/download/binary/libmediainfo0/0.7.89/libmediainfo-0.7.89.x86_64.Fedora_24.rpm
-wget https://mediaarea.net/download/binary/libzen0/0.4.33/libzen-0.4.33.x86_64.Fedora_24.rpm
-rpm -ivh mediainfo-0.7.89.x86_64.Fedora_24.rpm libmediainfo-0.7.89.x86_64.Fedora_24.rpm libzen-0.4.33.x86_64.Fedora_24.rpm
+wget https://mediaarea.net/download/binary/mediainfo/0.7.99/mediainfo-0.7.99.x86_64.Fedora_26.rpm
+wget https://mediaarea.net/download/binary/mediainfo-gui/0.7.99/mediainfo-gui-0.7.99.x86_64.Fedora_26.rpm
+wget https://mediaarea.net/download/binary/libmediainfo0/0.7.99/libmediainfo-0.7.99.x86_64.Fedora_26.rpm
+wget https://mediaarea.net/download/binary/libzen0/0.4.37/libzen-0.4.37.x86_64.Fedora_26.rpm
+rpm -ivh *.rpm
 ```
 ## Sphinx Search (optional, recommended this be installed later)
 
