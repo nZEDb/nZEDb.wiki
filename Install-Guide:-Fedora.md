@@ -33,7 +33,7 @@ date.timezone = "Europe/YourCountry"
 max_execution_time = 200    # (>=120 is recommended)
 ```
 
-**Note**: the timezone settings of system, php, and mysql must match.
+**Note**: the timezone settings of system, php, and mariadb must match.
 
 _**Optional**_ If you installed php-opcache, you have the option to enable opcache for php cli scripts. Read these tuning considerations:
 
@@ -80,15 +80,9 @@ vi /etc/sysctl.conf
 fs.file-max = 256000
 ```
 
-Also increase the open files limit for mysql user:
+Also increase the open files limit for all users:
 ```
 vi /etc/security/limits.conf
-mysql soft nofile 24576
-mysql hard nofile 32384
-```
-
-or for all users:
-```
 * soft nofile 24576
 * hard nofile 32384
 ```
