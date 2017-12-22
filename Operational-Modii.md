@@ -36,7 +36,7 @@ Useful commands:
 screen -list       # List active sessions
 screen -r RELEASES # Attach to the update_releases session     
 screen -r POST     # Attach to the post-processing session
-CTRL-A d           # Detach from session
+CTRL-a d           # Detach from session
 ```
 
 This mode is similar to above, however it sequentially invokes each script with multi-processing enabled. The number of threads used for each function is set in Site-Edit (at the bottom). 
@@ -81,7 +81,7 @@ The script threaded.sh works "as-is". This mode allows complete customisation of
 Useful commands:
 
 ```
-CTRL-A d             # Detach from tmux session
-CTRL-A 0             # Switch to window number 0 (Monitor)
+CTRL-a d             # Detach from tmux session
+CTRL-a 0             # Switch to window number 0 (Monitor)
 tmux attach -t nZEDb # Re-attach to running nZEDb tmux session
 ```
