@@ -8,14 +8,13 @@ Q: SABnzbd is not working.
 A: Make sure you have the sabnzbd/ in the url.
 
 Q: Sickbeard/Couchpotato are not working.  
-A: Make sure they are not https.
+A: Try without https.
 
 Q: Sabnzbd says I have problems with extra lines in the NZB.    
 A: There is a script in misc/testing/Dev to fix those NZB files.
 
 Q: How do I test the amazon keys?  
 A: There is a script in the misc/testing/Dev folder. Read the whole output if you get an error (most people are only reading the bottom part).
-
 
 **Admin of Site**  
 Q. How to change registration status  
@@ -24,139 +23,6 @@ update site set value = 0 where setting = 'registerstatus';
 
 Q. Best way to change user password (admin) when no options to send out email ? If directly in db what password options to set, like md5, password ??   
 A. Create new user, change role in db, reset password from webui  
-
-**Default nZEDb Script Locations and use (for Ubuntu linux)**
-
-/var/www/nZEDb/misc/testing/  
-nzb-import.php  
-
-/var/www/nZEDb/misc/testing/Bulk_import_linux  
-nzb-import-bulk.php  
-
-/var/www/nZEDb/misc/testing/DB
-active_groups.php      
-autopatcher.php  
-backfill_groups.php  
-backfill_predb.php          
-convert_from_newznab.php  
-convert_mysql_tables.php  
-copy_from_newznab.php    
-delete_releases.php  
-mysql_to_ramdisk.sh             
-mysqldump_tables.php     
-nzb-reorg.php  
-patchDB.php.php            
-populate_imdb_type.php    
-populate_nzb_guid.php      
-resetdb.php - This script removes all releases, nzb files, truncates all article tables, resets groups.  
-              _example: php resetdb.php true_  
-reset_Collections.php        
-reset_postprocessing.php   
-reset_truncate.php - This script removes releases with no NZBs, resets all groups, truncates article tables. All other releases are left alone.  
-
-/var/www/nZEDb/misc/testing/Dev  
-check_nzbfolder.php    
-clean_nzbs.php  
-create_predb_patches.php    
-fix_blank_link_nzb.php   
-Local_Header.php    
-Post_to_Date.php    
-Testing-Date.php        
-test-amazon.php    
-test_misc_sorter.php  
-test-rottentomato.php  
-
-/var/www/nZEDb/misc/testing/Dev/Subject  
-test-backfillcollectionname.php    
-test-binariescollectionname.php    
-test-cleansubject.php     
-test-releasecleaner.php   
-
-/var/www/nZEDb/misc/testing/PostProc  
-getAlbum.php     
-getConsole.php     
-getImdb.php     
-getmovieCovers.php    
-getTMdb.php     
-getTVInfo.php     
-musicTest.php   
-
-/var/www/nZEDb/misc/testing/Release  
-delete_disabled_category_releases.php  
-fixReleaseNames.php  
-foreignmoviesorter.php  
-removeCrapReleases.php  
-resetRelnameStatus.php  
-resetSearchname.php  
-showsleep.php
-
-/var/www/nZEDb/misc/update     
-backfill.php  
-config.php 
-decrypt_hashes.php  
-optimise_db.php      
-postprocess.php  
-update_binaries.php  
-update_releases.php    
-update_theaters.php  
-update_tvschedule.php
-
-/var/www/nZEDb/misc/update/nix/screen/sequential    
-simple.sh    
-threaded.sh  
-
-/var/www/nZEDb/misc/update/nix/screen/threaded  
-helper.sh  
-start.sh  
-
-/var/www/nZEDb/misc/update/nix/tmux    
-commit.sh  
-monitor.php  
-start.php  
-tmux.conf   
-
-/var/www/nZEDb/misc/update/nix/tmux/bin  
-backfill_all_quick.php     
-backfill_interval.php   
-backfill_safe.php     
-binaries.php  
-grabnzbs.php     
-optimize.php   
-postprocess.php    
-postprocess_amazon.php    
-postprocess_new.php   
-postprocess_non_amazon.php     
-postprocess_pre.php     
-requestID.php   
-tmux-mem-cpu-load   
-update_releases.php   
-
-/var/www/nZEDb/misc/update/threaded    
-backfill_safe_threaded.py     
-backfill_threaded.py   
-binaries_threaded.py     
-grabnzbs_threaded.py   
-import_threaded.py                 
-partrepair_threaded.py     
-postprocess_threaded.py   
-postprocess_old_threaded.py       
-requestid_threaded.py   
-
-/var/www/nZEDb/misc/update/win    
-optimisedb.bat       
-runme.bat     
-runme_with_scrape.bat     
-Sleep.exe     
-updatebackfill.bat     
-updatebinaries.bat     
-updatereleases.bat   
-
-
-**To Update nZEDb (Ubuntu)**  
- 1. cd /var/www/nZEDb  
- 2. sudo git pull  
- 3. cd /var/www/nZEDb/cli  
- 4. php update_db.php true
 
 **Backing up nZEDb (ubuntu)** (by trev_)  
  1. Stop tmux from processing.  Make sure all panes are dead.  
@@ -182,23 +48,16 @@ echo "===== Applying logs to backup"
 sudo innobackupex --apply-log ${HOME}/MySQL-backups/${DATE}
 ```
 
-Q: How do I switch branches of development?  
-A: git checkout dev    
-A: git checkout master  
-A: git checkout jonnyboy  
-(make sure your in your root directory for nZEDb)
-
-
 **Tmux**   
 Q. How do I monitor the server from another computer?   
 A. Step 1 - ssh into the server   
    Step 2 - Once your are connected, type "tmux attach-session -t nZEDb" (without quotes)   
 
 Q: How do I move from pane to pane in tmux?   
-A: ctrl+a and an arrow key    
+A: CTRL+a and an arrow key    
 
-Q: How do I move from page to page in tmux? (i.e. 0 - monitor, 1 - utils, 2 - post, 3 - optimize, 4 - bash)    
-A: ctrl-a followed by the number ctrl-a 1, ctrl-a 2 etc... or ctrl-a n and ctrl-a p ('n' for next, 'p' previous)
+Q: How do I move from window to window in tmux? (i.e. 0 - monitor, 1 - utils, 2 - post, 3 - optimize, 4 - bash)    
+A: CTRL-a followed by the number CTRL-a 1, CTRL-a 2 etc... or CTRL-a n and CTRL-a p ('n' for next, 'p' previous)
 
 Q: How do I show the USP settings in powerline?  
 A: add the following line to tmux.sh   
