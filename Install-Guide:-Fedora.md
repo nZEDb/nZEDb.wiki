@@ -217,7 +217,7 @@ git clone git://github.com/phalcon/php-zephir-parser.git
 cd php-zephir-parser
 sudo ./install
 ```
-Add the parser extension to php.init
+Add the parser extension to php.ini
 ```
 [Zephir Parser]
 extension=zephir_parser.so
