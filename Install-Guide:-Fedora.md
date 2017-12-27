@@ -211,7 +211,18 @@ Install prerequisite software.
 ```
 dnf install gcc re2c php-devel pcre-devel
 ```
-Install Zephir
+Install Zephir's external parser
+```
+git clone git://github.com/phalcon/php-zephir-parser.git
+cd php-zephir-parser
+sudo ./install
+```
+Add the parser extension to php.init
+```
+[Zephir Parser]
+extension=zephir_parser.so
+```
+Now install zephir
 ```
 git clone https://github.com/phalcon/zephir
 cd zephir
