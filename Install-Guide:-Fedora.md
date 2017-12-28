@@ -233,7 +233,7 @@ Now retrieve, compile and install Niel's php-yenc
 ```
 wget https://github.com/niel/php-yenc/archive/v1.3.0.tar.gz
 tar -xzvf v*
-cd php*
+cd php-yenc
 zephir build         # calls sudo and installs into the modules dir
 vi /etc/php.ini      # search for extension= 
     extension=/usr/lib64/php/modules/yenc.so     
