@@ -339,7 +339,7 @@ cd /var/www  # Note: The nzedb userid will need write access to /var/www
 touch file && rm file                          # test write access
 git clone https://github.com/nZEDb/nZEDb.git   # Needs some time
 cd nZEDb
-composer install                               # Takes even longer!
+composer install --prefer-source               # Takes even longer!
 
 # sudo chown -R www-data:www-data /var/lib/php/sessions/   # ??
 chmod 755 ./
