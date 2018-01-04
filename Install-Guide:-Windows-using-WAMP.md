@@ -1,6 +1,6 @@
 **Note: This guide assumes you are running a 64-bit OS, as that is all that is supported by the developers**
 
-* Download WAMP (look for the PHP 5.6 & 64-bit versions) http://www.wampserver.com/ and install to "C:\wamp64\" using the defaults.
+* Download WAMP (look for the PHP 7.0 64-bit versions) http://www.wampserver.com/ and install to "C:\wamp64\" using the defaults.
 
 * Edit C:\wamp64\bin\apache\apache2.4.23\conf\extra\httpd-vhosts.conf, remove everything and add (replacing to match your preferences)
 ```
