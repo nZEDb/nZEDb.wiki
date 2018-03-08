@@ -255,10 +255,15 @@ wget https://raw.github.com/rlerdorf/opcache-status/master/opcache.php
 ## Post-Processing extras (optional, but strongly recommended)
 
 ### unrar
-Download latest tarball from rarlab http://www.rarlab.com/download.htm
+Fedora 27's unrar version is recent enough.
 ```
-wget http://www.rarlab.com/rar/rarlinux-x64-5.4.0.tar.gz
-tar -xzf rarlinux-x64-5.4.0.tar.gz 
+dnf install unrar
+```
+
+Alternatively you can download latest tarball from rarlab http://www.rarlab.com/download.htm
+```
+wget http://www.rarlab.com/rar/rarlinux-x64-5.X.X.tar.gz
+tar -xzf rarlinux-x64-5.* 
 cd rar
 sudo cp -p unrar /usr/local/bin/
 ```
