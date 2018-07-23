@@ -4,7 +4,7 @@ Note: The nntp-proxy feature is deprecated. To get started use the PHP versions 
 
 ## Requirements 
 ### PHP  
-php version 5.5 or higher (PHP 5.6+ is required for 32 bit Operating Systems, as it fixes a bug in a feature nZEDb uses)  
+php version 7.0 or higher 
 sessions enabled  
 memory limit at 1024 or more  
 minimum execution time of 120+ seconds  
