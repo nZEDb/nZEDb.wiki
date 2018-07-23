@@ -4,7 +4,7 @@ Note: The nntp-proxy feature is deprecated. To get started use the PHP versions 
 
 ## Requirements 
 ### PHP  
-php version 7.0 or higher 
+php version 7.0 or higher  
 sessions enabled  
 memory limit at 1024 or more  
 minimum execution time of 120+ seconds  
@@ -18,7 +18,7 @@ exif support (check the ini file).
 ### PEAR
 
 ### MySQL  
-minimum version 5.5.3  
+minimum version 5.7 
 max_allowed_packet = 16M  
 group_concat_max_len = 8192  
 timezone set to php's 
