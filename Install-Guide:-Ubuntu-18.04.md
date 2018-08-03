@@ -93,7 +93,6 @@ group_concat_max_len = 8192
 * cd ../..
 * rm -rf ~/yenc
 * wget https://github.com/niel/php-yenc/releases/download/v1.3.0/php7.0-yenc_1.3.0_amd64.deb
-* sudo apt install
 * sudo dpkg -i php7.0-yenc_1.3.0_amd64.deb
 
 ## Create nZEDb user
@@ -106,7 +105,7 @@ group_concat_max_len = 8192
 ## Install nZEDb
 * curl -sS https://getcomposer.org/installer | php
 * sudo mkdir /var/www/nZEDb/
-* sudo chown nZEDb:nZEDb /var/www/nZEDb -R
+* sudo chown www-data:www-data /var/www/nZEDb -R
 * sudo chmod g+w /var/www/nZEDb/ -R
 * sudo apt install php7.0-mcrypt php-imagick php-pear php7.0-curl php7.0-gd php7.0-json php7.0-dev php7.0-gd php7.0-mbstring php7.0-xml curl -y
 > • Log out for this change to take effect
