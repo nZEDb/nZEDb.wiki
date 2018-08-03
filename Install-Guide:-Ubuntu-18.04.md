@@ -101,9 +101,9 @@ group_concat_max_len = 8192
 > Enter a new password
 * newgrp nZEDb
 * sudo usermod -aG sudo nZEDb
+* sudo usermod -aG www-data nZEDb
 
 ## Install nZEDb
-* curl -sS https://getcomposer.org/installer | php
 * sudo mkdir /var/www/nZEDb/
 * sudo chown www-data:www-data /var/www/nZEDb -R
 * sudo chmod g+w /var/www/nZEDb/ -R
@@ -114,11 +114,11 @@ group_concat_max_len = 8192
 * sudo apt install git
 * cd /var/www/
 * git clone https://github.com/nZEDb/nZEDb.git
-* cd /var/www/
-* mv composer.phar /var/www/nZEDb/
-* sudo chown nZEDb:nZEDb /var/www/nZEDb -R
 * su - nZEDb
 * cd /var/www/nZEDb/
+* curl -sS https://getcomposer.org/installer | php
+* sudo chown -R www-data:www-data /var/www/nZEDb
+* sudo chmod -R 777 /var/www/nZEDb
 * php composer.phar install
 * sudo vi /etc/apache2/sites-available/nzedb.conf
 > • Put the following text into the file. Replace 127.0.0.1 with your Ubuntu server’s IP address. You can also use a domain name.
@@ -142,7 +142,7 @@ group_concat_max_len = 8192
 * sudo a2dissite 000-default
 * sudo a2ensite nzedb.conf
 * sudo a2enmod rewrite
-* sudo systemctl reload apache2
+* sudo systemctl restart apache2
 
 ## Change PHP.ini
 * sudo vi /etc/php/7.0/apache2/php.ini
@@ -185,7 +185,8 @@ o   date.timezone = "America/Chicago"
 * mkdir tmp
 * cd /tmp
 * mkdir unrar
-* chmod 777 /var/www/nZEDb/resources
+* chmod -R 777 /var/www/nZEDb/
+* chown -R www-data:www-data /var/www/nZEDb/
 
 ## Configure nZEDb
 * your-server-ip/install or your-domain.com/install
