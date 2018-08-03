@@ -1,0 +1,294 @@
+**This has been adapted from the 16.04 install guide
+
+### Install Ubuntu 18.04 LTS
+* Nothing special, just install it
+
+### Adding PHP 7.1 Repository
+* sudo add-apt-repository ppa:ondrej/php
+
+### Upgrade Ubuntu
+* apt update
+* apt upgrade -y
+* apt auto remove -y
+* reboot
+
+### Install Apache Web Server
+* sudo apt install apache2 apache2-utils
+* sudo systemctl start apache2
+* sudo systemctl enable apache2
+* sudo chown www-data /var/www/html/ -R
+
+### Install MariaDB
+* sudo apt install mariadb-server mariadb-client
+* sudo systemctl start mysql
+* sudo rm /etc/systemd/system/mysql.service
+* sudo rm /etc/systemd/system/mysqld.service
+* sudo systemctl enable mysql
+* sudo mysql_secure_installation
+1. Enter Current Password : Just hit <Enter>
+2. Set root Password : (Pick a password, or select N)
+3. For the rest just Hit <Enter>
+
+### Install PHP7
+* sudo apt install php7.1-fpm php7.1-mysql php7.1-common php7.1-gd php7.1-json php7.1-cli php7.1-curl libapache2-mod-php7.1 -y
+* sudo a2enmod php7.1
+* sudo systemctl restart apache2
+* sudo apt install
+
+### Configure MariaDB
+* sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
+* Add the following lines under[mysqld] section.
+### configurations by nZEDb ####
+innodb_file_per_table = 1
+max_allowed_packet = 16M
+group_concat_max_len = 8192
+
+* Save and close the file.
+
+
+sudo systemctl restart mysql
+
+sudo mysql -u root –p
+
+Quote
+•   create database nzedb;
+•   grant all privileges on nzedb.* to 'nzedb'@'localhost' identified by 'your-password';
+•   grant file on *.* TO 'nzedb'@'localhost';
+•   flush privileges;
+•   exit;
+
+
+mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root mysql
+Quote
+Ignore the "Unable to load '/usr/share/zoneinfo/leap-seconds.list' as time zone. Skipping it." warning.
+
+
+sudo apt install apparmor-utils
+
+sudo aa-complain /usr/sbin/mysqld
+Quote
+•   If you get an error after the last command, ignore it !!
+
+Step 6: Install some Tools
+
+
+sudo apt-get install time unrar-free p7zip-full mediainfo lame ffmpeg libav-tools
+
+Step 7: Install unrar
+
+
+mkdir -p ~/new_unrar && cd ~/new_unrar
+
+wget http://www.rarlab.com/rar/rarlinux-x64-5.5.0.tar.gz
+
+tar -xzf rarlinux*.tar.gz
+
+sudo mv /usr/bin/unrar /usr/bin/unrar4
+
+sudo mv rar/unrar /usr/bin/unrar
+
+sudo chmod 755 /usr/bin/unrar
+
+cd ~/ && rm -rf ~/new_unrar
+
+
+Step 8: Install yEnc
+
+
+cd ~
+
+mkdir yenc
+
+cd yenc
+
+wget https://ayera.dl.sourceforge.net/project/yydecode/yydecode/0.2.10/yydecode-0.2.10.tar.gz
+
+tar xzf yydecode-0.2.10.tar.gz
+
+cd yydecode-0.2.10
+
+sudo apt install gcc make
+
+./configure
+
+make
+
+sudo make install
+
+cd ../..
+
+rm -rf ~/yenc
+
+wget https://github.com/niel/php-yenc/releases/download/v1.3.0/php7.0-yenc_1.3.0_amd64.deb
+
+sudo apt-get –f install
+
+sudo dpkg -i php7.0-yenc_1.3.0_amd64.deb
+
+Step 9: Install nZEDb
+
+
+curl -sS https://getcomposer.org/installer | php
+
+
+sudo mkdir /var/www/nZEDb/
+
+sudo chown www-data:www-data /var/www/nZEDb -R
+
+sudo chmod g+w /var/www/nZEDb/ -R
+
+sudo adduser username www-data
+Quote
+•   Log out for this change to take effect
+
+sudo logout
+Quote
+•   Log in
+
+sudo newgrp www-data
+
+sudo apt install git
+
+cd /var/www/
+
+git clone https://github.com/nZEDb/nZEDb.git
+
+sudo apt-get -f install php7.0-mcrypt php-imagick php-pear php7.0-curl php7.0-gd php7.0-json php7.0-dev php7.0-gd php7.0-mbstring php7.0-xml
+
+cd /var/www/
+
+sudo apt-get install curl
+
+php composer.phar install
+
+sudo nano /etc/apache2/sites-available/nzedb.conf
+
+Quote
+•   Put the following text into the file. Replace 127.0.0.1 with your Ubuntu server’s IP address. You can also use a domain name.
+
+
+<VirtualHost *:80>
+    ServerAdmin webmaster@localhost
+    ServerName 127.0.0.1
+    DocumentRoot "/var/www/nZEDb/www"
+    LogLevel warn
+    ServerSignature Off
+    ErrorLog /var/log/apache2/error.log
+    <Directory "/var/www/nZEDb/www">
+       Options FollowSymLinks
+       AllowOverride All
+       Require all granted
+    </Directory>
+    Alias /covers /var/www/nZEDb/resources/covers
+</VirtualHost>
+
+Quote
+•   Save and close the file
+
+
+sudo a2dissite 000-default
+
+sudo a2ensite nzedb.conf
+
+sudo a2enmod rewrite
+
+sudo systemctl reload apache2
+
+Step 10: Change PHP.ini
+
+
+sudo nano /etc/php/7.0/apache2/php.ini
+
+Quote
+•   Change the value of max_execution_time from 30 to 120.
+o   max_execution_time = 120
+•   Change the value of memory_limit from 128M to 1024M.
+o   memory_limit = 1024M
+•   Define a timezone like Europe/Brussels 
+o   date.timezone = Europe/Brussels
+
+
+sudo nano /etc/php/7.0/cli/php.ini
+
+Quote
+•   Change the value of max_execution_time from 30 to 120.
+o   max_execution_time = 120
+•   Change the value of memory_limit from 128M to 1024M.
+o   memory_limit = 1024M
+•   Define a timezone like Europe/Brussels 
+o   date.timezone = Europe/Brussels
+
+Step 11: Install tmux version 2
+
+
+sudo apt install libevent-dev build-essential git autotools-dev automake pkg-config ncurses-dev
+
+sudo apt remove tmux
+
+git clone https://github.com/tmux/tmux.git --branch 2.0 --single-branch
+
+cd tmux
+
+./autogen.sh
+
+./configure
+
+make -j4
+
+sudo make install
+
+make clean
+
+Step 13: Install Certificates
+
+
+sudo wget -P /etc/ssl/certs/ http://curl.haxx.se/ca/cacert.pem
+
+sudo chmod 744 /etc/ssl/certs/cacert.pem
+
+Step 14: Run this before configuring nZEDb
+
+
+mysql_tzinfo_to_sql /usr/share/zoneinfo | sudo mysql -u root -p mysql
+
+cd /var/www/nZEDb/resources
+
+mkdir tmp
+
+cd /tmp
+
+mkdir unrar
+
+chmod 777 /var/www/nZEDb/resources
+
+Step 15: Configure nZEDb
+
+your-server-ip/install
+or
+your-domain.com/install
+
+Step 16: Load PreDB
+
+
+cd /var/www/nZEDb/cli
+
+php data/predb_import_daily_batch.php 0 local true
+
+Step 17: Setup IRCScraper
+
+
+cd /var/www/nZEDb/
+
+cp configuration/ircscraper_settings_example.php configuration/ircscraper_settings.php
+
+nano configuration/ircscraper_settings.php
+
+Quote
+•   Change $username to the username you want.
+
+Step 18: Run the Scripts in tmux
+
+
+cd /var/www/nZEDb/misc/update/nix/tmux/
+
+php start.php
