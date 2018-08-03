@@ -18,7 +18,7 @@
 * sudo apt install apache2 apache2-utils
 * sudo systemctl start apache2
 * sudo systemctl enable apache2
-* sudo chown nZEDb /var/www/html/ -R
+* sudo chown www-data /var/www/html/ -R
 
 ### Install MariaDB
 * sudo apt install mariadb-server mariadb-client
