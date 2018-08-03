@@ -3,7 +3,7 @@
 ### Install Ubuntu 18.04 LTS
 * Nothing special, just install it
 
-### Adding PHP 7.1 Repository
+### Adding PHP 7.0 Repository
 * sudo add-apt-repository ppa:ondrej/php
 
 ### Upgrade Ubuntu
@@ -32,8 +32,8 @@
 ```
 
 ### Install PHP7
-* sudo apt install php7.1-fpm php7.1-mysql php7.1-common php7.1-gd php7.1-json php7.1-cli php7.1-curl libapache2-mod-php7.1 -y
-* sudo a2enmod php7.1
+* sudo apt install php7.0-fpm php7.0-mysql php7.0-common php7.0-gd php7.0-json php7.0-cli php7.0-curl libapache2-mod-php7.0 -y
+* sudo a2enmod php7.0
 * sudo systemctl restart apache2
 * sudo apt install
 
@@ -87,9 +87,9 @@ group_concat_max_len = 8192
 * sudo make install
 * cd ../..
 * rm -rf ~/yenc
-* wget https://github.com/niel/php-yenc/releases/download/v1.3.0/php7.1-yenc_1.3.0_amd64.deb
+* wget https://github.com/niel/php-yenc/releases/download/v1.3.0/php7.0-yenc_1.3.0_amd64.deb
 * sudo apt install
-* sudo dpkg -i php7.1-yenc_1.3.0_amd64.deb
+* sudo dpkg -i php7.0-yenc_1.3.0_amd64.deb
 
 ## Create nZEDb user
 * useradd -m -d /home/nZEDb nZEDb
@@ -104,7 +104,7 @@ group_concat_max_len = 8192
 * sudo mkdir /var/www/nZEDb/
 * sudo chown nZEDb:nZEDb /var/www/nZEDb -R
 * sudo chmod g+w /var/www/nZEDb/ -R
-* sudo apt install php7.1-mcrypt php-imagick php-pear php7.1-curl php7.1-gd php7.1-json php7.1-dev php7.1-gd php7.1-mbstring php7.1-xml curl -y
+* sudo apt install php7.0-mcrypt php-imagick php-pear php7.0-curl php7.0-gd php7.0-json php7.0-dev php7.0-gd php7.0-mbstring php7.0-xml curl -y
 > • Log out for this change to take effect
 * sudo logout
 > • Log in
@@ -142,23 +142,23 @@ group_concat_max_len = 8192
 * sudo systemctl reload apache2
 
 ## Change PHP.ini
-* sudo vi /etc/php/7.1/apache2/php.ini
+* sudo vi /etc/php/7.0/apache2/php.ini
 ```
 •   Change the value of max_execution_time from 30 to 120.
 o   max_execution_time = 120
 •   Change the value of memory_limit from 128M to 1024M.
 o   memory_limit = 1024M
 •   Define a timezone like America/Chicago (see http://php.net/manual/en/timezones.php) 
-o   date.timezone = America/Chicago
+o   date.timezone = "America/Chicago"
 ```
-* sudo vi /etc/php/7.1/cli/php.ini
+* sudo vi /etc/php/7.0/cli/php.ini
 ```
 •   Change the value of max_execution_time from 30 to 120.
 o   max_execution_time = 120
 •   Change the value of memory_limit from 128M to 1024M.
 o   memory_limit = 1024M
 •   Define a timezone like America/Chicago 
-o   date.timezone = America/Chicago
+o   date.timezone = "America/Chicago"
 ```
 
 ## Install tmux version 2
@@ -187,28 +187,16 @@ o   date.timezone = America/Chicago
 ## Configure nZEDb
 * your-server-ip/install or your-domain.com/install
 
-Step 16: Load PreDB
+## Load PreDB
+* cd /var/www/nZEDb/cli
+* php data/predb_import_daily_batch.php 0 local true
 
+## Setup IRCScraper
+* cd /var/www/nZEDb/
+* cp configuration/ircscraper_settings_example.php configuration/ircscraper_settings.php
+* vi configuration/ircscraper_settings.php
+> • Change $username to the username you want.
 
-cd /var/www/nZEDb/cli
-
-php data/predb_import_daily_batch.php 0 local true
-
-Step 17: Setup IRCScraper
-
-
-cd /var/www/nZEDb/
-
-cp configuration/ircscraper_settings_example.php configuration/ircscraper_settings.php
-
-vi configuration/ircscraper_settings.php
-
-Quote
-•   Change $username to the username you want.
-
-Step 18: Run the Scripts in tmux
-
-
-cd /var/www/nZEDb/misc/update/nix/tmux/
-
-php start.ph
+## Run the Scripts in tmux
+* cd /var/www/nZEDb/misc/update/nix/tmux/
+* php start.ph
