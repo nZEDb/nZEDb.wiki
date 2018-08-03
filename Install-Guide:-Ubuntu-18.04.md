@@ -94,12 +94,11 @@ group_concat_max_len = 8192
 * sudo dpkg -i php7.0-yenc_1.3.0_amd64.deb
 
 ## Create nZEDb user
-* useradd -m -d /home/nZEDb nZEDb
+* sudo useradd -m -d /home/nZEDb -s /bin/bash nZEDb
 * passwd nZEDb
 > Enter a new password
 * newgrp nZEDb
-* sudo vi /etc/group
-> Locate the "sudo" group and add the nZEDb user at the end.  Save and quit
+* sudo usermod -aG sudo nZEDb
 
 ## Install nZEDb
 * curl -sS https://getcomposer.org/installer | php
