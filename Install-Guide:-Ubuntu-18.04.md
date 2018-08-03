@@ -9,10 +9,10 @@
 * sudo add-apt-repository ppa:ondrej/php
 
 ### Upgrade Ubuntu
-* apt update
-* apt upgrade -y
-* apt autoremove -y
-* reboot
+* sudo apt update
+* sudo apt upgrade -y
+* sudo apt autoremove -y
+* sudo reboot
 
 ### Install Apache Web Server
 * sudo apt install apache2 apache2-utils
