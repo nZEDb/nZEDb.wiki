@@ -1,4 +1,4 @@
-**This has been adapted from the 16.04 install guide
+## This has been adapted from the [16.04 install guide](https://forums.nzedb.com/index.php?topic=2464.0)
 
 ### Install Ubuntu 18.04 LTS
 * Nothing special, just install it
@@ -16,7 +16,7 @@
 * sudo apt install apache2 apache2-utils
 * sudo systemctl start apache2
 * sudo systemctl enable apache2
-* sudo chown www-data /var/www/html/ -R
+* sudo chown nZEDb /var/www/html/ -R
 
 ### Install MariaDB
 * sudo apt install mariadb-server mariadb-client
@@ -25,9 +25,11 @@
 * sudo rm /etc/systemd/system/mysqld.service
 * sudo systemctl enable mysql
 * sudo mysql_secure_installation
-1. Enter Current Password : Just hit <Enter>
-2. Set root Password : (Pick a password, or select N)
-3. For the rest just Hit <Enter>
+```
+• Enter Current Password : Just hit <Enter>
+• Set root Password : (Pick a password, or select N)
+• For the rest just Hit <Enter>
+```
 
 ### Install PHP7
 * sudo apt install php7.1-fpm php7.1-mysql php7.1-common php7.1-gd php7.1-json php7.1-cli php7.1-curl libapache2-mod-php7.1 -y
@@ -38,133 +40,80 @@
 ### Configure MariaDB
 * sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
 * Add the following lines under[mysqld] section.
+```
 ### configurations by nZEDb ####
 innodb_file_per_table = 1
 max_allowed_packet = 16M
 group_concat_max_len = 8192
-
+```
 * Save and close the file.
+* sudo systemctl restart mysql
+* sudo mysql -u root –p
+```
+• create database nzedb;
+• grant all privileges on nzedb.* to 'nzedb'@'localhost' identified by 'your-password';
+• grant file on *.* TO 'nzedb'@'localhost';
+• flush privileges;
+• exit;
+```
+* mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root mysql
+> • Ignore the "Unable to load '/usr/share/zoneinfo/leap-seconds.list' as time zone. Skipping it." warning.
+* sudo apt install apparmor-utils
+* sudo aa-complain /usr/sbin/mysqld
+> • If you get an error after the last command, ignore it !!
 
+## Install some Tools
+* sudo apt install time unrar-free p7zip-full mediainfo lame ffmpeg libav-tools -y
 
-sudo systemctl restart mysql
+## Install unrar
+* mkdir -p ~/new_unrar && cd ~/new_unrar
+* wget http://www.rarlab.com/rar/rarlinux-x64-5.5.0.tar.gz
+* tar -xzf rarlinux*.tar.gz
+* sudo mv /usr/bin/unrar /usr/bin/unrar4
+* sudo mv rar/unrar /usr/bin/unrar
+* sudo chmod 755 /usr/bin/unrar
+* cd ~/ && rm -rf ~/new_unrar
 
-sudo mysql -u root –p
+## Install yEnc
+* cd ~
+* mkdir yenc
+* cd yenc
+* wget https://ayera.dl.sourceforge.net/project/yydecode/yydecode/0.2.10/yydecode-0.2.10.tar.gz
+* tar xzf yydecode-0.2.10.tar.gz
+* cd yydecode-0.2.10
+* sudo apt install gcc make
+* ./configure
+* make
+* sudo make install
+* cd ../..
+* rm -rf ~/yenc
+* wget https://github.com/niel/php-yenc/releases/download/v1.3.0/php7.1-yenc_1.3.0_amd64.deb
+* sudo apt install
+* sudo dpkg -i php7.1-yenc_1.3.0_amd64.deb
 
-Quote
-•   create database nzedb;
-•   grant all privileges on nzedb.* to 'nzedb'@'localhost' identified by 'your-password';
-•   grant file on *.* TO 'nzedb'@'localhost';
-•   flush privileges;
-•   exit;
+## Create nZEDb user
+* useradd -m -d /home/nZEDb nZEDb
+* passwd nZEDb
+> Enter a new password
+* newgrp nZEDb
 
-
-mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root mysql
-Quote
-Ignore the "Unable to load '/usr/share/zoneinfo/leap-seconds.list' as time zone. Skipping it." warning.
-
-
-sudo apt install apparmor-utils
-
-sudo aa-complain /usr/sbin/mysqld
-Quote
-•   If you get an error after the last command, ignore it !!
-
-Step 6: Install some Tools
-
-
-sudo apt-get install time unrar-free p7zip-full mediainfo lame ffmpeg libav-tools
-
-Step 7: Install unrar
-
-
-mkdir -p ~/new_unrar && cd ~/new_unrar
-
-wget http://www.rarlab.com/rar/rarlinux-x64-5.5.0.tar.gz
-
-tar -xzf rarlinux*.tar.gz
-
-sudo mv /usr/bin/unrar /usr/bin/unrar4
-
-sudo mv rar/unrar /usr/bin/unrar
-
-sudo chmod 755 /usr/bin/unrar
-
-cd ~/ && rm -rf ~/new_unrar
-
-
-Step 8: Install yEnc
-
-
-cd ~
-
-mkdir yenc
-
-cd yenc
-
-wget https://ayera.dl.sourceforge.net/project/yydecode/yydecode/0.2.10/yydecode-0.2.10.tar.gz
-
-tar xzf yydecode-0.2.10.tar.gz
-
-cd yydecode-0.2.10
-
-sudo apt install gcc make
-
-./configure
-
-make
-
-sudo make install
-
-cd ../..
-
-rm -rf ~/yenc
-
-wget https://github.com/niel/php-yenc/releases/download/v1.3.0/php7.0-yenc_1.3.0_amd64.deb
-
-sudo apt-get –f install
-
-sudo dpkg -i php7.0-yenc_1.3.0_amd64.deb
-
-Step 9: Install nZEDb
-
-
-curl -sS https://getcomposer.org/installer | php
-
-
-sudo mkdir /var/www/nZEDb/
-
-sudo chown www-data:www-data /var/www/nZEDb -R
-
-sudo chmod g+w /var/www/nZEDb/ -R
-
-sudo adduser username www-data
-Quote
-•   Log out for this change to take effect
-
-sudo logout
-Quote
-•   Log in
-
-sudo newgrp www-data
-
-sudo apt install git
-
-cd /var/www/
-
-git clone https://github.com/nZEDb/nZEDb.git
-
-sudo apt-get -f install php7.0-mcrypt php-imagick php-pear php7.0-curl php7.0-gd php7.0-json php7.0-dev php7.0-gd php7.0-mbstring php7.0-xml
-
-cd /var/www/
-
-sudo apt-get install curl
-
-php composer.phar install
-
-sudo nano /etc/apache2/sites-available/nzedb.conf
-
-Quote
-•   Put the following text into the file. Replace 127.0.0.1 with your Ubuntu server’s IP address. You can also use a domain name.
+## Install nZEDb
+* curl -sS https://getcomposer.org/installer | php
+* sudo mkdir /var/www/nZEDb/
+* sudo chown nZEDb:nZEDb /var/www/nZEDb -R
+* sudo chmod g+w /var/www/nZEDb/ -R
+> • Log out for this change to take effect
+* sudo logout
+> • Log in as nZEDb
+* sudo apt install git
+* cd /var/www/
+* git clone https://github.com/nZEDb/nZEDb.git
+* sudo apt install php7.1-mcrypt php-imagick php-pear php7.1-curl php7.1-gd php7.1-json php7.1-dev php7.1-gd php7.1-mbstring php7.1-xml -y
+* cd /var/www/
+* sudo apt install curl -y
+* php composer.phar install
+* sudo vi /etc/apache2/sites-available/nzedb.conf
+> • Put the following text into the file. Replace 127.0.0.1 with your Ubuntu server’s IP address. You can also use a domain name.
 
 
 <VirtualHost *:80>
@@ -291,4 +240,4 @@ Step 18: Run the Scripts in tmux
 
 cd /var/www/nZEDb/misc/update/nix/tmux/
 
-php start.php
+php start.ph
