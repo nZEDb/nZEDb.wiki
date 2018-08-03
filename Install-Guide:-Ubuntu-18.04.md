@@ -38,7 +38,7 @@
 * sudo apt install
 
 ### Configure MariaDB
-* sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
+* sudo vi /etc/mysql/mariadb.conf.d/50-server.cnf
 * Add the following lines under[mysqld] section.
 ```
 ### configurations by nZEDb ####
@@ -96,26 +96,30 @@ group_concat_max_len = 8192
 * passwd nZEDb
 > Enter a new password
 * newgrp nZEDb
+* sudo vi /etc/group
+> Locate the "sudo" group and add the nZEDb user at the end.  Save and quit
 
 ## Install nZEDb
 * curl -sS https://getcomposer.org/installer | php
 * sudo mkdir /var/www/nZEDb/
 * sudo chown nZEDb:nZEDb /var/www/nZEDb -R
 * sudo chmod g+w /var/www/nZEDb/ -R
+* sudo apt install php7.1-mcrypt php-imagick php-pear php7.1-curl php7.1-gd php7.1-json php7.1-dev php7.1-gd php7.1-mbstring php7.1-xml curl -y
 > • Log out for this change to take effect
 * sudo logout
-> • Log in as nZEDb
+> • Log in
 * sudo apt install git
 * cd /var/www/
 * git clone https://github.com/nZEDb/nZEDb.git
-* sudo apt install php7.1-mcrypt php-imagick php-pear php7.1-curl php7.1-gd php7.1-json php7.1-dev php7.1-gd php7.1-mbstring php7.1-xml -y
 * cd /var/www/
-* sudo apt install curl -y
+* mv composer.phar /var/www/nZEDb/
+* sudo chown nZEDb:nZEDb /var/www/nZEDb -R
+* su - nZEDb
+* cd /var/www/nZEDb/
 * php composer.phar install
 * sudo vi /etc/apache2/sites-available/nzedb.conf
 > • Put the following text into the file. Replace 127.0.0.1 with your Ubuntu server’s IP address. You can also use a domain name.
-
-
+```
 <VirtualHost *:80>
     ServerAdmin webmaster@localhost
     ServerName 127.0.0.1
@@ -130,91 +134,58 @@ group_concat_max_len = 8192
     </Directory>
     Alias /covers /var/www/nZEDb/resources/covers
 </VirtualHost>
+```
+> • Save and close the file
+* sudo a2dissite 000-default
+* sudo a2ensite nzedb.conf
+* sudo a2enmod rewrite
+* sudo systemctl reload apache2
 
-Quote
-•   Save and close the file
-
-
-sudo a2dissite 000-default
-
-sudo a2ensite nzedb.conf
-
-sudo a2enmod rewrite
-
-sudo systemctl reload apache2
-
-Step 10: Change PHP.ini
-
-
-sudo nano /etc/php/7.0/apache2/php.ini
-
-Quote
+## Change PHP.ini
+* sudo vi /etc/php/7.1/apache2/php.ini
+```
 •   Change the value of max_execution_time from 30 to 120.
 o   max_execution_time = 120
 •   Change the value of memory_limit from 128M to 1024M.
 o   memory_limit = 1024M
-•   Define a timezone like Europe/Brussels 
-o   date.timezone = Europe/Brussels
-
-
-sudo nano /etc/php/7.0/cli/php.ini
-
-Quote
+•   Define a timezone like America/Chicago (see http://php.net/manual/en/timezones.php) 
+o   date.timezone = America/Chicago
+```
+* sudo vi /etc/php/7.1/cli/php.ini
+```
 •   Change the value of max_execution_time from 30 to 120.
 o   max_execution_time = 120
 •   Change the value of memory_limit from 128M to 1024M.
 o   memory_limit = 1024M
-•   Define a timezone like Europe/Brussels 
-o   date.timezone = Europe/Brussels
+•   Define a timezone like America/Chicago 
+o   date.timezone = America/Chicago
+```
 
-Step 11: Install tmux version 2
+## Install tmux version 2
+* sudo apt install libevent-dev build-essential git autotools-dev automake pkg-config ncurses-dev -y
+* sudo apt remove tmux -y
+* git clone https://github.com/tmux/tmux.git --branch 2.0 --single-branch
+* cd tmux
+* ./autogen.sh
+* ./configure
+* make -j4
+* sudo make install
+* make clean
 
+## Install Certificates
+* sudo wget -P /etc/ssl/certs/ http://curl.haxx.se/ca/cacert.pem
+* sudo chmod 744 /etc/ssl/certs/cacert.pem
 
-sudo apt install libevent-dev build-essential git autotools-dev automake pkg-config ncurses-dev
+## Run this before configuring nZEDb
+* mysql_tzinfo_to_sql /usr/share/zoneinfo | sudo mysql -u root -p mysql
+* cd /var/www/nZEDb/resources
+* mkdir tmp
+* cd /tmp
+* mkdir unrar
+* chmod 777 /var/www/nZEDb/resources
 
-sudo apt remove tmux
-
-git clone https://github.com/tmux/tmux.git --branch 2.0 --single-branch
-
-cd tmux
-
-./autogen.sh
-
-./configure
-
-make -j4
-
-sudo make install
-
-make clean
-
-Step 13: Install Certificates
-
-
-sudo wget -P /etc/ssl/certs/ http://curl.haxx.se/ca/cacert.pem
-
-sudo chmod 744 /etc/ssl/certs/cacert.pem
-
-Step 14: Run this before configuring nZEDb
-
-
-mysql_tzinfo_to_sql /usr/share/zoneinfo | sudo mysql -u root -p mysql
-
-cd /var/www/nZEDb/resources
-
-mkdir tmp
-
-cd /tmp
-
-mkdir unrar
-
-chmod 777 /var/www/nZEDb/resources
-
-Step 15: Configure nZEDb
-
-your-server-ip/install
-or
-your-domain.com/install
+## Configure nZEDb
+* your-server-ip/install or your-domain.com/install
 
 Step 16: Load PreDB
 
@@ -230,7 +201,7 @@ cd /var/www/nZEDb/
 
 cp configuration/ircscraper_settings_example.php configuration/ircscraper_settings.php
 
-nano configuration/ircscraper_settings.php
+vi configuration/ircscraper_settings.php
 
 Quote
 •   Change $username to the username you want.
