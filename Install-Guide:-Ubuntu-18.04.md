@@ -11,7 +11,7 @@
 ### Upgrade Ubuntu
 * apt update
 * apt upgrade -y
-* apt auto remove -y
+* apt autoremove -y
 * reboot
 
 ### Install Apache Web Server
