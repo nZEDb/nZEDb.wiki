@@ -65,7 +65,10 @@ group_concat_max_len = 8192
 > • If you get an error after the last command, ignore it !!
 
 ## Install some Tools
-* sudo apt install time unrar-free p7zip-full mediainfo lame ffmpeg libav-tools -y
+* sudo apt install time unrar-free p7zip-full mediainfo lame ffmpeg -y
+* wget http://launchpadlibrarian.net/339874908/libav-tools_3.3.4-2_all.deb
+* sudo dpkg -i libav-tools_3.3.4-2_all.deb
+* rm -f libav-tools_3.3.4-2_all.deb
 
 ## Install unrar
 * mkdir -p ~/new_unrar && cd ~/new_unrar
