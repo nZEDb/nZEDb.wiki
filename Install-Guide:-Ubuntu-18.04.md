@@ -147,7 +147,6 @@ www-data:x:33:33:www-data:/var/www:/bin/bash
     Alias /covers /var/www/nZEDb/resources/covers
 </VirtualHost>
 ```
-
 > • Save and close the file
 * sudo a2dissite 000-default
 * sudo a2ensite nzedb.conf
