@@ -48,6 +48,7 @@ innodb_file_per_table = 1
 max_allowed_packet = 16M
 group_concat_max_len = 8192
 ```
+
 * Save and close the file.
 * sudo systemctl restart mysql
 * sudo mysql -u root –p
