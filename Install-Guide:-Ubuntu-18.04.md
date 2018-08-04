@@ -184,12 +184,9 @@ o   date.timezone = "America/Chicago"
 
 ## Run this before configuring nZEDb
 * mysql_tzinfo_to_sql /usr/share/zoneinfo | sudo mysql -u root -p mysql
-* cd /var/www/nZEDb/resources
-* mkdir tmp
-* cd /tmp
-* mkdir unrar
-* chmod -R 777 /var/www/nZEDb/
-* chown -R www-data:www-data /var/www/nZEDb/
+* mkdir -p /var/www/nZEDb/resources/tmp/unrar
+* sudo chmod -R 777 /var/www/nZEDb/
+* sudo chown -R www-data:www-data /var/www/nZEDb/
 
 ## Configure nZEDb
 * your-server-ip/install or your-domain.com/install
