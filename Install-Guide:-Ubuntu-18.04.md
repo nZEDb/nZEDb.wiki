@@ -103,6 +103,9 @@ group_concat_max_len = 8192
 * sudo usermod -aG sudo nZEDb
 * sudo usermod -aG www-data nZEDb
 
+## Install Composer
+* Follow the steps in https://github.com/nZEDb/nZEDb/wiki/Guides:-composer to install composer.  
+
 ## Install nZEDb
 * sudo mkdir /var/www/nZEDb/
 * sudo chown www-data:www-data /var/www/nZEDb -R
