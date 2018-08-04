@@ -95,13 +95,17 @@ group_concat_max_len = 8192
 * wget https://github.com/niel/php-yenc/releases/download/v1.3.0/php7.0-yenc_1.3.0_amd64.deb
 * sudo dpkg -i php7.0-yenc_1.3.0_amd64.deb
 
-## Create nZEDb user
-* sudo useradd -m -d /home/nZEDb -s /bin/bash nZEDb
-* passwd nZEDb
-> Enter a new password
-* newgrp nZEDb
-* sudo usermod -aG sudo nZEDb
-* sudo usermod -aG www-data nZEDb
+## Grant www-data user login rights
+* vi /etc/passwd
+* replace 
+```
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+```
+*  with 
+```
+www-data:x:33:33:www-data:/var/www:/bin/bash
+```
+> • this allows the user to be able to login, there is no PW set (but you can run "sudo passwd www-data" to give it one, as well as "su - www-data" to work)
 
 ## Install Composer
 * Follow the steps in https://github.com/nZEDb/nZEDb/wiki/Guides:-composer to install composer.  
