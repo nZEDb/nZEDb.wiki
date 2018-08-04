@@ -106,6 +106,7 @@ www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
 ```
 www-data:x:33:33:www-data:/var/www:/bin/bash
 ```
+
 > • this allows the user to be able to login, there is no PW set (but you can run "sudo passwd www-data" to give it one, as well as "su - www-data" to work)
 
 ## Install Composer
@@ -146,6 +147,7 @@ www-data:x:33:33:www-data:/var/www:/bin/bash
     Alias /covers /var/www/nZEDb/resources/covers
 </VirtualHost>
 ```
+
 > • Save and close the file
 * sudo a2dissite 000-default
 * sudo a2ensite nzedb.conf
@@ -162,6 +164,7 @@ o   memory_limit = 1024M
 •   Define a timezone like America/Chicago (see http://php.net/manual/en/timezones.php) 
 o   date.timezone = "America/Chicago"
 ```
+
 * sudo vi /etc/php/7.0/cli/php.ini
 ```
 •   Change the value of max_execution_time from 30 to 120.
