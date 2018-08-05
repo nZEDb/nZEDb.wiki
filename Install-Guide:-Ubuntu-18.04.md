@@ -107,10 +107,7 @@ www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
 www-data:x:33:33:www-data:/var/www:/bin/bash
 ```
 
-> • this allows the user to be able to login, there is no PW set (but you can run "sudo passwd www-data" to give it one, as well as "su - www-data" to work)
-
-## Install Composer
-* Follow the steps in https://github.com/nZEDb/nZEDb/wiki/Guides:-composer to install composer.  
+> • this allows the user to be able to login, there is no PW set (but you can run "sudo passwd www-data" to give it one, as well as "su - www-data" to work)  
 
 ## Install nZEDb
 * sudo mkdir /var/www/nZEDb/
@@ -125,10 +122,13 @@ www-data:x:33:33:www-data:/var/www:/bin/bash
 * git clone https://github.com/nZEDb/nZEDb.git
 * su - nZEDb
 * cd /var/www/nZEDb/
-* curl -sS https://getcomposer.org/installer | php
 * sudo chown -R www-data:www-data /var/www/nZEDb
 * sudo chmod -R 777 /var/www/nZEDb
-* php composer.phar install
+
+## Install Composer
+* Follow the steps in https://github.com/nZEDb/nZEDb/wiki/Guides:-composer to install composer.
+
+## Configure Apache2
 * sudo vi /etc/apache2/sites-available/nzedb.conf
 > • Put the following text into the file. Replace 127.0.0.1 with your Ubuntu server’s IP address. You can also use a domain name.
 ```
