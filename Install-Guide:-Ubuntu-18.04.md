@@ -1,3 +1,5 @@
+#### Note: This has been tested and works on my system, feel, it has limited testing outside of that.
+
 ## This has been adapted from the [16.04 install guide](https://forums.nzedb.com/index.php?topic=2464.0)
 
 ### Install Ubuntu 18.04 LTS
