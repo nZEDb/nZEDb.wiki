@@ -175,7 +175,7 @@ o   date.timezone = "America/Chicago"
 ```
 
 ## Install tmux version 2
-* sudo apt install libevent-dev build-essential git autotools-dev automake pkg-config ncurses-dev -y
+* sudo apt install libevent-dev build-essential git autotools-dev automake pkg-config ncurses-dev python -y
 * sudo apt remove tmux -y
 * git clone https://github.com/tmux/tmux.git --branch 2.0 --single-branch
 * cd tmux
@@ -184,6 +184,9 @@ o   date.timezone = "America/Chicago"
 * make -j4
 * sudo make install
 * make clean
+
+## Install Optional Tools
+* apt install python-setuptools python-dev build-essential python-pip -y
 
 ## Install Certificates
 * sudo wget -P /etc/ssl/certs/ http://curl.haxx.se/ca/cacert.pem
