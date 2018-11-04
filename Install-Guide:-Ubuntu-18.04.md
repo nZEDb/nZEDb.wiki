@@ -43,7 +43,7 @@
 * sudo apt install
 
 ### Configure MariaDB
-* sudo vi /etc/mysql/mariadb.conf.d/50-server.cnf
+* sudo nano /etc/mysql/my.cnf
 * Add the following lines under[mysqld] section.
 ```
 ### configurations by nZEDb ####
