@@ -85,6 +85,7 @@ group_concat_max_len = 8192
 * sudo chmod 755 /usr/bin/unrar
 * cd ~/ && rm -rf ~/new_unrar
 
+## you can skip the install of yEnc for PHP7.2 until a new version of yEnc is released
 ## Install yEnc
 * cd ~
 * mkdir yenc
@@ -101,6 +102,7 @@ group_concat_max_len = 8192
 * wget https://github.com/niel/php-yenc/releases/download/v1.3.0/php7.0-yenc_1.3.0_amd64.deb
 * sudo dpkg -i php7.0-yenc_1.3.0_amd64.deb
 
+##continue from here
 ## Grant www-data user login rights
 * vi /etc/passwd
 * replace 
