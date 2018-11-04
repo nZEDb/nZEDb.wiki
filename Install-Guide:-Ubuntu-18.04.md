@@ -54,7 +54,7 @@ group_concat_max_len = 8192
 
 * Save and close the file.
 * sudo systemctl restart mysql
-* sudo mysql -u root –p
+* sudo mysql -u root -p
 ```
 • create database nzedb;
 • grant all privileges on nzedb.* to 'nzedb'@'localhost' identified by 'your-password';
