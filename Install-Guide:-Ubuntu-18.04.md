@@ -102,9 +102,9 @@ group_concat_max_len = 8192
 * wget https://github.com/niel/php-yenc/releases/download/v1.3.0/php7.0-yenc_1.3.0_amd64.deb
 * sudo dpkg -i php7.0-yenc_1.3.0_amd64.deb
 
-##continue from here
+## continue from here
 ## Grant www-data user login rights
-* vi /etc/passwd
+* sudo nano /etc/passwd
 * replace 
 ```
 www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
