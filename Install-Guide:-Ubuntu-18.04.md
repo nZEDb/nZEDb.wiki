@@ -120,7 +120,7 @@ www-data:x:33:33:www-data:/var/www:/bin/bash
 * sudo mkdir /var/www/nZEDb/
 * sudo chown www-data:www-data /var/www/nZEDb -R
 * sudo chmod g+w /var/www/nZEDb/ -R
-* sudo apt install php7.2-mcrypt php-imagick php-pear php7.2-curl php7.2-gd php7.2-json php7.2-dev php7.2-gd php7.2-mbstring php7.2-xml curl -y
+* sudo apt install php-imagick php-pear php7.2-curl php7.2-gd php7.2-json php7.2-dev php7.2-gd php7.2-mbstring php7.2-xml curl -y
 > • Log out for this change to take effect
 * logout
 > • Log in
@@ -136,7 +136,7 @@ www-data:x:33:33:www-data:/var/www:/bin/bash
 * Follow the steps in https://github.com/nZEDb/nZEDb/wiki/Guides:-composer to install composer.
 
 ## Configure Apache2
-* sudo vi /etc/apache2/sites-available/nzedb.conf
+* sudo nano /etc/apache2/sites-available/nzedb.conf
 > • Put the following text into the file. Replace 127.0.0.1 with your Ubuntu server’s IP address. You can also use a domain name.
 ```
 <VirtualHost *:80>
