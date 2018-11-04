@@ -21,6 +21,9 @@
 * sudo chown www-data /var/www/html/ -R
 
 ### Install MariaDB
+* sudo apt-key adv --recv-keys --keyserver hkp://keyserver.ubuntu.com:80 0xF1656F24C74CD1D8
+* sudo add-apt-repository 'deb [arch=amd64] http://mirror.zol.co.zw/mariadb/repo/10.3/ubuntu bionic main'
+* sudo apt update
 * sudo apt install mariadb-server mariadb-client
 * sudo systemctl start mysql
 * sudo rm /etc/systemd/system/mysql.service
