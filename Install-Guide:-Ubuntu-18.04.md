@@ -34,8 +34,8 @@
 ```
 
 ### Install PHP7
-* sudo apt install php7.0-fpm php7.0-mysql php7.0-common php7.0-gd php7.0-json php7.0-cli php7.0-curl libapache2-mod-php7.0 -y
-* sudo a2enmod php7.0
+* sudo apt install php7.2-fpm php7.2-mysql php7.2-common php7.2-gd php7.2-json php7.2-cli php7.2-curl libapache2-mod-php7.2 -y
+* sudo a2enmod php7.2
 * sudo systemctl restart apache2
 * sudo apt install
 
