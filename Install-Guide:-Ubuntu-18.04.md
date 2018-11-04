@@ -7,6 +7,8 @@
 
 ### Adding PHP 7.0 Repository
 * sudo add-apt-repository ppa:ondrej/php
+* sudo apt-add-repository multiverse 
+* sudo apt-get update
 
 ### Upgrade Ubuntu
 * sudo apt update
