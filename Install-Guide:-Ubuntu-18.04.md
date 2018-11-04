@@ -161,7 +161,7 @@ www-data:x:33:33:www-data:/var/www:/bin/bash
 * sudo systemctl restart apache2
 
 ## Change PHP.ini
-* sudo vi /etc/php/7.0/apache2/php.ini
+* sudo nano /etc/php/7.2/apache2/php.ini
 ```
 •   Change the value of max_execution_time from 30 to 120.
 o   max_execution_time = 120
@@ -171,11 +171,11 @@ o   memory_limit = 1024M
 o   date.timezone = "America/Chicago"
 ```
 
-* sudo vi /etc/php/7.0/cli/php.ini
+* sudo nano /etc/php/7.2/cli/php.ini
 ```
 •   Change the value of max_execution_time from 30 to 120.
 o   max_execution_time = 120
-•   Change the value of memory_limit from 128M to 1024M.
+•   Change the value of memory_limit from -1 to 1024M.
 o   memory_limit = 1024M
 •   Define a timezone like America/Chicago 
 o   date.timezone = "America/Chicago"
@@ -193,7 +193,7 @@ o   date.timezone = "America/Chicago"
 * make clean
 
 ## Install Optional Tools
-* apt install python-setuptools python-dev build-essential python-pip -y
+* sudo apt install python-setuptools python-dev build-essential python-pip -y
 
 ## Install Certificates
 * sudo wget -P /etc/ssl/certs/ http://curl.haxx.se/ca/cacert.pem
