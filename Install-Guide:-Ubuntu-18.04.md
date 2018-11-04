@@ -62,7 +62,7 @@ group_concat_max_len = 8192
 • flush privileges;
 • exit;
 ```
-* mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root mysql
+* mysql_tzinfo_to_sql /usr/share/zoneinfo | sudo mysql -u root MySQL -p
 > • Ignore the "Unable to load '/usr/share/zoneinfo/leap-seconds.list' as time zone. Skipping it." warning.
 * sudo apt install apparmor-utils
 * sudo aa-complain /usr/sbin/mysqld
