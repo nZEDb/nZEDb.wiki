@@ -44,6 +44,12 @@
 * sudo systemctl restart apache2
 * sudo apt install
 
+### Add your user to the www-data group
+Regardless of which web server you use, you should add your user to the www-data group so that you may create/edit files belonging to the group. Replace $USER for your username, if you will not use the current user for nzedb.
+* sudo usermod -a -G www-data $USER
+This requires you to log back in before it takes effect. Do so now or before the Aquiring nZEDb step.
+* sudo reboot
+
 ### Configure MariaDB
 * sudo nano /etc/mysql/my.cnf
 * Add the following lines under[mysqld] section.
@@ -59,7 +65,7 @@ group_concat_max_len = 8192
 * sudo mysql -u root -p
 ```
 • create database nzedb;
-• grant all privileges on nzedb.* to 'nzedb'@'localhost' identified by 'your-password';
+• grant all on nzedb.* to 'nzedb'@'localhost' identified by 'your-password';
 • grant file on *.* TO 'nzedb'@'localhost';
 • flush privileges;
 • exit;
