@@ -226,4 +226,4 @@ o   date.timezone = "America/Chicago"
 
 ## Run the Scripts in tmux
 * cd /var/www/nZEDb/misc/update/nix/tmux/
-* php start.ph
+* php start.php
