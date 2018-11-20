@@ -133,7 +133,6 @@ www-data:x:33:33:www-data:/var/www:/bin/bash
 * sudo apt install git
 * cd /var/www/
 * git clone https://github.com/nZEDb/nZEDb.git
-* su - nZEDb
 * cd /var/www/nZEDb/
 * sudo chown -R www-data:www-data /var/www/nZEDb
 * sudo chmod -R 777 /var/www/nZEDb
