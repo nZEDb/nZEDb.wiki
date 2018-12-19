@@ -102,10 +102,13 @@ Replace the placeholders (\<path-to-nzedb-directory>, \<table-name>, \<table-fie
 
 If you find the need to fix/replace a routine or procedure you can do so as follows:
 
-* Copy the Procedure creation SQL (found in the file .../resources/db/schema/mysql-ddl.sql) into a temporary text file "temp.sql". Alternatively, you may be able to use a patch file (.../resources/db/patches/mysql/) if the procedure was added later.
+* Find the patch file (.../resources/db/patches/mysql/) that add the procedure you need to (re)create.
 
-* Use the following commands to run it:
+* Use the commands for restoring the database (top of this page) to run the patch file. Replace the 
 ```
-mysql -u nzedb -p --default-character-set=utf8 nzedb
-mysql> SET names 'utf8'
-mysql> SOURCE /<path-to>/temp.sql
+SOURCE /PATH/nzedb-2017-04-26.sql 
+```
+with 
+```
+SOURCE /<path-to>/<patch>.sql
+```
