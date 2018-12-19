@@ -6,7 +6,7 @@ To dump the database:
 ```
 mysqldump --routines -u nzedb -p nzedb -r /PATH/nzedb-$(date +"%Y-%m-%d").sql
 ```
-The `--routines` parameter saves the stored procedures. The `-r` option is used instead of `>` as it is UTF8 safe. The optional `$(date +"%Y-%m-%d")` string appends today's date to the filename.
+The `--routines` parameter saves the stored procedures. The `-r` option is used instead of `>` as it is UTF-8 safe. The optional `$(date +"%Y-%m-%d")` string appends today's date to the filename.
 
 To restore the database:
 ```
