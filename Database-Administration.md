@@ -102,7 +102,7 @@ Replace the placeholders (\<path-to-nzedb-directory>, \<table-name>, \<table-fie
 
 If you find the need to fix/replace a routine or procedure you can do so as follows:
 
-* Find the patch file (.../resources/db/patches/mysql/) that add the procedure you need to (re)create.
+* Find the patch file (.../resources/db/patches/mysql/) that added the procedure you need to (re)create.
 
 * Use the commands for restoring the database (top of this page) to run the patch file. Replace the 
 ```
