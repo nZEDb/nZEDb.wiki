@@ -1,6 +1,6 @@
 ## Database Backup and Restore
 
-nZEDb uses the UTF8 character set and stored procedures. These two features require special handling in order to correctly dump and restore the database. 
+nZEDb uses the UTF-8 character set and stored procedures. These two features require special handling in order to correctly dump and restore the database. 
 
 To dump the database:
 ```
