@@ -97,3 +97,15 @@ LOAD DATA LOCAL INFILE <path-to-nzedb-directory>/resources/db/schema/data/10-<ta
  IGNORE 1 LINES (<table-fields>);
 ```
 Replace the placeholders (\<path-to-nzedb-directory>, \<table-name>, \<table-fields>) with the appropriate values. The \<table-fields> can be found by opening the file you will be loading from, and copying the first line (be sure not to change/save the file accidentally).
+
+## Fix missing procedures, etc.
+
+If you find the need to fix/replace a routine or procedure you can do so as follows:
+
+* Copy the Procedure creation SQL (found in the file .../resources/db/schema/mysql-ddl.sql) into a temporary text file "temp.sql". Alternatively, you may be able to use a patch file (.../resources/db/patches/mysql/) if the procedure was added later.
+
+* Use the following commands to run it:
+```
+mysql -u nzedb -p --default-character-set=utf8 nzedb
+mysql> SET names 'utf8'
+mysql> SOURCE /<path-to>/temp.sql
