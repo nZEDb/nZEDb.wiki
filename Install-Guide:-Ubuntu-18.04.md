@@ -56,6 +56,7 @@ This requires you to log back in before it takes effect. Do so now or before the
 ```
 ### configurations by nZEDb ####
 innodb_file_per_table = 1
+innodb_large_prefix = 1 // Only needed if version < 10.2.2
 max_allowed_packet = 16M
 group_concat_max_len = 8192
 ```
