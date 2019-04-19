@@ -52,7 +52,7 @@ This requires you to log back in before it takes effect. Do so now or before the
 
 ### Configure MariaDB
 * sudo nano /etc/mysql/my.cnf
-* Add the following lines under[mysqld] section.
+* Add the following lines under[mysqld] section. If there is no [mysqld] section, add it above the lines below or the service will not start
 ```
 ### configurations by nZEDb ####
 innodb_file_per_table = 1
