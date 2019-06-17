@@ -8,7 +8,7 @@ _Regardless of whether you're a Novice or FreeNAS Guru, do not be intimidated by
 
 `pkg upgrade -y`
 
-`pkg install -y nano git nginx php-composer pear`
+`pkg install -y nano git nginx php72-composer hp72-pear`
 
 **_Installing PHP Prerequisites:_**
 
