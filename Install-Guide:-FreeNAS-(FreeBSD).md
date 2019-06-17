@@ -12,7 +12,7 @@ _Regardless of whether you're a Novice or FreeNAS Guru, do not be intimidated by
 
 **_Installing PHP Prerequisites:_**
 
-`pkg install -y php56-curl php56-mcrypt php56-ctype php56-dba php56-exif php56-filter php56-gd php56-hash php56-iconv php56-json php56-mbstring php56-openssl php56-posix php56-session php56-simplexml php56-sockets php56-zlib php56-xml php56-pdo_mysql php56-xmlwriter`
+`pkg install -y php72-curl libmcrypt php72-ctype php72-dba php72-exif php72-filter php72-gd php72-hash php72-iconv php72-json php72-mbstring php72-openssl php72-posix php72-session php72-simplexml php72-sockets php72-zlib php72-xml php72-pdo_mysql php72-xmlwriter`
 
 **_Enable Service Startup_**
 `sysrc nginx_enable=YES`
