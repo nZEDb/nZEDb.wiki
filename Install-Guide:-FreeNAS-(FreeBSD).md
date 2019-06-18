@@ -20,7 +20,7 @@ _Regardless of whether you're a Novice or FreeNAS Guru, do not be intimidated by
 
 **_Installing Optional Prerequisites:_**
 
-`pkg install -y unrar p7zip ffmpeg mediainfo screen yydecode pecl-imagick`
+`pkg install -y unrar p7zip ffmpeg mediainfo screen yydecode php72-pecl-imagick`
 
 **_Configure PHP options:_**
 
