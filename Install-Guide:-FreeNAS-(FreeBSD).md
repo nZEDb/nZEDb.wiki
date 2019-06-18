@@ -109,7 +109,7 @@ _**Deploying the nZEDb code from GitHub:**_
 
 `chown -R www:www /usr/local/www/nZEDb`
 
-`cd /usr/local/www/nZEDb ; composer install --prefer-source --no-dev`
+`cd /usr/local/www/nZEDb ; composer install ----prefer-dist --no-dev`
 
 `ln -s /usr/local/bin/git /usr/bin/git`
 
@@ -117,7 +117,7 @@ _**Deploying the nZEDb code from GitHub:**_
 
 **_Installing Prerequisites:_**
 
-`pkg install -y mariadb100-server`
+`pkg install -y mariadb101-server`
 
 `sysrc mysql_enable=YES`
 
