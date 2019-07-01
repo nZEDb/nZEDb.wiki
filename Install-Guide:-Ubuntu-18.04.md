@@ -212,6 +212,7 @@ o   date.timezone = "America/Chicago"
 
 ## Configure nZEDb
 * your-server-ip/install or your-domain.com/install
+* use /etc/ssl/certs/ca-certificates.crt as the ca bundle path
 
 ## Load PreDB
 * cd /var/www/nZEDb/cli
