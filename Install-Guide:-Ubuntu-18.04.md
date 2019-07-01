@@ -5,7 +5,7 @@
 ### Install Ubuntu 18.04 LTS
 * Nothing special, just install it
 
-### Adding PHP 7.0 Repository
+### Adding PHP 7.2 Repository
 * sudo add-apt-repository ppa:ondrej/php
 * sudo apt-add-repository multiverse 
 * sudo apt-get update
