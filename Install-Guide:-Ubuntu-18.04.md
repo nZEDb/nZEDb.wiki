@@ -202,8 +202,7 @@ o   date.timezone = "America/Chicago"
 * sudo apt install python-setuptools python-dev build-essential python-pip -y
 
 ## Install Certificates
-* sudo wget -P /etc/ssl/certs/ http://curl.haxx.se/ca/cacert.pem
-* sudo chmod 644 /etc/ssl/certs/cacert.pem
+* sudo apt install ca-certificates
 
 ## Run this before configuring nZEDb
 * mysql_tzinfo_to_sql /usr/share/zoneinfo | sudo mysql -u root -p mysql
