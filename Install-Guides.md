@@ -1,6 +1,7 @@
 New nZEDb users should install the stable 0.x branch. The development branch is for experienced users who intend to contribute source updates. 
 
 **OS Specific Install Guides**
+Note: These are user contributed guides, not officially endorsed by nZEDb devs.
 
 * [General install guide](https://github.com/nZEDb/nZEDb/wiki/install-guide:--General) 
 * [Arch](https://github.com/nZEDb/nZEDb/wiki/Install-Guide:-Arch-Linux) 
