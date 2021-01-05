@@ -7,7 +7,7 @@
 
 Now it is time to install Composer_.  We **strongly** recommend the global method, as we do not provide the composer.phar file in our repo.
 
-.. We do need composer v1 so after global install do 
+We do need composer v1 so after global install do 
 .. code:: bash
 
    sudo -H composer self-update 1.10.19
